@@ -1,0 +1,9 @@
+# Prompt per la copertina
+
+Modello: **Nano Banana 2.1**, risoluzione **2K** (serve qualità per la stampa), formato **3:4** verticale.
+Riferimenti da allegare: `riferimenti/luce.jpg` e `riferimenti/virgola.jpg` (tutti e due).
+Nome del file da mandare: `copertina`. Il titolo, l'autore e il logo li mettiamo noi sopra, in alto.
+
+```
+Book cover illustration for an Italian school grammar textbook, vertical 3:4. Keep exactly the same two characters as in the reference images. Luce, a small female Shiba Inu dog with orange-red fur, cream chest, cheeks and paws, pointy ears with pink inside, curly fluffy tail, wears thin round black glasses, clever cheerful face. Virgola, the school cat: an orange-ginger tabby cat with darker orange stripes, white muzzle and white paws, big green eyes, a long tail always curled at the tip in the shape of a comma, a bit cheeky and know-it-all expression. Scene: Luce (left, sitting) holds a big magnifying glass and examines a giant colorful word made of 3D letters lying on the ground; Virgola (right, standing on hind legs) points at one letter with a know-it-all smile, as if arguing 'chi fa cosa?'. Around them float a few big colorful wooden letter blocks and small punctuation marks (comma, question mark, exclamation mark) like toys. Background: soft simple Sicilian landscape, the Etna volcano with a little smoke and the blue sea of Taormina, light sky. Leave the TOP 35% of the image as calm light sky with no objects (space for the title). No real readable words, no text, no letters forming words, no watermark. Style: modern flat vector cartoon illustration in the style of contemporary Italian school textbooks for 12-year-olds: simple rounded shapes, big round white eyes with small black dot pupils, small pink cheek dots, light freckles, flat bright colors with very soft subtle shading, thin dark brown outlines, clean white background, friendly and expressive, no text, no letters, no watermark.
+```
