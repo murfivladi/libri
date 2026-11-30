@@ -269,3 +269,36 @@ h3.sotto { font-size: 14.5pt; margin-top: 6mm; }
 .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin: 2mm 0; } .chips span { font: 700 10pt var(--sans); border-radius: 5mm; padding: 1mm 3.5mm; border: .5mm solid currentColor; }
 .verifica .es { margin-bottom: 8mm; } .verifica .righe li { margin-bottom: 3.5mm; } .verifica .riga { height: 9mm; }
 .errori td { padding: 2mm 1.5mm; } .mappa-vuota .righe-mappa { gap: 4mm 4mm; }
+
+/* ---------- pagine iniziali ---------- */
+.frontespizio { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 34mm; }
+.frontespizio .editore { font: 800 10pt var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--rosso); }
+.frontespizio h1 { font: 900 54pt/1 var(--titoli); margin: 14mm 0 4mm; letter-spacing: -.02em; }
+.frontespizio .sotto { font: 600 15pt var(--sans); color: var(--muto); }
+.frontespizio .autore { font: italic 600 15pt var(--serif); margin-top: 10mm; }
+.frontespizio .figure { display: flex; align-items: flex-end; gap: 4mm; margin-top: 18mm; } .frontespizio .figure img { height: 62mm; }
+.frontespizio .parti { display: flex; gap: 4mm; margin-top: 12mm; } .frontespizio .parti span { font: 800 10pt var(--sans); color: #fff; border-radius: 3mm; padding: 2mm 5mm; }
+.colophon { font: 9.6pt/1.6 var(--sans); color: var(--muto); position: absolute; left: 16mm; right: 19mm; bottom: 26mm; }
+.colophon b { color: var(--testo); }
+.ciao h1, .titolo-iniziale { font: 900 26pt var(--titoli); color: var(--rosso); margin-bottom: 6mm; }
+.lettera { font: 11.6pt/1.65 var(--serif); } .lettera p { margin-bottom: 3.5mm; }
+.firma { font: italic 700 13pt var(--serif); text-align: right; margin-top: 4mm; }
+.schede { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.scheda { display: grid; grid-template-columns: 30mm 1fr; gap: 3mm; align-items: center; background: #f6f7fa; border-radius: 4mm; padding: 3mm; min-height: 50mm; }
+.scheda img { width: 30mm; max-height: 46mm; object-fit: contain; }
+.scheda h3 { font: 900 13pt var(--titoli); color: var(--rosso); margin-bottom: 1mm; } .scheda p { font: 9.6pt/1.4 var(--sans); margin: 0; }
+.scheda.larga { grid-column: span 2; grid-template-columns: 30mm 1fr 30mm; }
+.legenda { display: grid; gap: 4.5mm; }
+.legenda .voce { display: grid; grid-template-columns: 58mm 1fr; gap: 5mm; align-items: center; font: 10.4pt/1.45 var(--sans); }
+.legenda .voce > div:first-child .box, .legenda .voce > div:first-child .es { margin: 0; }
+.indice { font: 10.6pt var(--sans); }
+.indice .parte { font: 900 11pt var(--sans); color: #fff; border-radius: 2.5mm; padding: 1.8mm 4mm; margin: 4mm 0 2mm; text-transform: uppercase; letter-spacing: .05em; }
+.indice .voce { display: flex; align-items: baseline; gap: 2mm; padding: 1.1mm 0; border-bottom: .3mm dotted #c3c9d4; }
+.indice .voce b { color: var(--rosso); min-width: 7mm; } .indice .voce span.p { margin-left: auto; font-weight: 800; }
+.indice .voce .s { color: var(--muto); font-size: 9pt; }
+.legenda { gap: 8mm; margin-top: 8mm; } .legenda .voce { font-size: 11pt; }
+.legenda .approfondire { min-height: 0; padding-right: 4mm; }
+.indice { font-size: 11.4pt; } .indice .voce { padding: 2.3mm 0; } .indice .parte { margin: 6mm 0 3mm; }
+.lettera { font-size: 12.6pt; line-height: 1.75; } .ciao .dialogo img { height: 55mm; }
+.colophon + .piede .sez { display: none; }
+.indice .voce { padding: 1.9mm 0; }
