@@ -42,6 +42,7 @@ if (!$trovato): ?>
   <?php if ($genere === 'esercizio'): $stud = studente_corrente(); ?>
     <?php if ($stud): ?><p class="banner-studente">👤 <b><?= e($stud['nick']) ?></b> · classe <?= e($stud['classe']) ?> — il risultato arriva al tuo prof.</p><?php endif; ?>
     <div id="esercizio"<?= $stud ? ' data-api="api-scuola.php" data-csrf="' . e(csrf()) . '"' : '' ?>></div>
+    <?php if ($r['tipo'] === 'codice'): ?><script src="assets/codice.js"></script><?php endif; ?>
     <script src="assets/esercizi.js"></script>
     <script>VSEsercizio.monta(document.getElementById('esercizio'), <?= $json(['codice' => $r['codice'], 'tipo' => $r['tipo'], 'titolo' => $r['titolo'], 'consegna' => $r['consegna'], 'dati' => dati_esercizio($r)]) ?>);</script>
     <?php if ($stud): ?><script src="assets/scuola-invia.js"></script><?php endif; ?>

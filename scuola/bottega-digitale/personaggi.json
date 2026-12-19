@@ -1,0 +1,37 @@
+{
+  "stile": "modern flat vector cartoon illustration for a contemporary Italian middle-school computer science textbook: simple rounded geometric shapes, big round expressive eyes, small pink cheek dots, flat bright colors with very soft subtle shading, thin dark navy outlines, clean white background, friendly, playful and modern, no text, no letters, no numbers, no watermark",
+  "personaggi": {
+    "nina": {
+      "descrizione": "Nina, a 12-year-old creative girl with a short black bob haircut with straight bangs and a small yellow hair clip, dark brown eyes, light olive skin; mint green oversized t-shirt with a small paint-splash print, denim overall shorts over black tights, colorful sneakers, a stylus pen tucked behind her ear",
+      "riferimento": "riferimenti/nina.jpg"
+    },
+    "rocco": {
+      "descrizione": "Rocco, a 13-year-old tall thin thoughtful boy with neat short wavy red-brown hair, many freckles, light skin, square black glasses; navy blue sweater with a small white chess knight on the chest over a white collared shirt, grey chinos, brown shoes",
+      "riferimento": "riferimenti/rocco.jpg"
+    },
+    "amira": {
+      "descrizione": "Amira, a 12-year-old energetic girl with warm brown skin, dark curly hair in two puffy buns, dark eyes, big confident grin; purple hoodie with the sleeves pushed up, black joggers, white high-top sneakers, small headphones around her neck",
+      "riferimento": "riferimenti/amira.jpg"
+    },
+    "leo": {
+      "descrizione": "Leo, an 11-year-old small curious boy with messy spiky blond hair, blue eyes, light skin, a plaster on his nose; orange t-shirt with a small lightning bolt, olive green cargo shorts with many pockets, a screwdriver and a cable sticking out of his pockets, red sneakers",
+      "riferimento": "riferimenti/leo.jpg"
+    },
+    "zia_pina": {
+      "descrizione": "Zia Pina, a lively Sicilian woman aged about 68, short silver-grey hair styled in a neat bob, round red glasses, warm smile; colorful ceramic-patterned blouse with blue and yellow Sicilian majolica motifs, long dark teal skirt, a vintage floppy disk hanging as a pendant on her necklace",
+      "riferimento": "riferimenti/zia_pina.jpg"
+    },
+    "bug": {
+      "descrizione": "Bug, a tiny cute robot ladybug made of shiny red tin with black round spots shaped like little screws, a round black head with two big glowing cyan LED eyes, two thin antennas with tiny green lights, six small metal legs, very expressive",
+      "riferimento": "riferimenti/bug.jpg"
+    },
+    "turi": {
+      "descrizione": "Signor Turi, a round jolly Sicilian granita seller aged about 55, bald head with a thick grey moustache, rosy cheeks; white short-sleeved shirt, red-and-white striped apron, white paper hat",
+      "riferimento": "riferimenti/turi.jpg"
+    },
+    "granitino": {
+      "descrizione": "Granitino, a small retro kiosk robot shaped like a white and lemon-yellow box on two little wheels, a round glass dome head with two simple black dot eyes and a small smile shown on a screen, two bendy arms with spoon-shaped hands, a little lemon on top of the dome",
+      "riferimento": "riferimenti/granitino.jpg"
+    }
+  }
+}

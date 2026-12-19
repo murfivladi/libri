@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bottega Digitale · capitolo 2 · Sequenze, cicli e condizioni</title>
+<link rel="stylesheet" href="../stile.css">
+</head>
+<body data-parte="1" data-sito="https://vladinc.ru/libri/">
+
+<!-- ============ PAGINA 17 · apertura ============ -->
+<section class="pagina dispari apertura">
+  <div class="testata">
+    <div class="parte">Parte 1 · Pensare come un computer</div>
+    <h1>Sequenze, cicli e condizioni</h1>
+    <p class="sotto">Ripetere senza annoiarsi, scegliere senza sbagliare.</p>
+    <span class="n">02</span>
+  </div>
+  <div class="scena">
+    <svg class="fondo" viewBox="0 0 210 104" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="210" height="104" fill="#fbf7ef"/>
+      <g fill="none" stroke="#2c5fae" stroke-width=".5" opacity=".35">
+        <path d="M0 18h210M0 36h210M18 0v40M36 0v40M54 0v40M144 0v40M162 0v40M180 0v40M198 0v40"/>
+      </g>
+      <g opacity=".5"><circle cx="9" cy="9" r="4" fill="#f2b705"/><circle cx="27" cy="27" r="4" fill="#f2b705"/><circle cx="45" cy="9" r="4" fill="#f2b705"/>
+        <circle cx="153" cy="27" r="4" fill="#f2b705"/><circle cx="171" cy="9" r="4" fill="#f2b705"/><circle cx="189" cy="27" r="4" fill="#f2b705"/></g>
+      <!-- lavagna della Bottega con il programma di Rocco -->
+      <rect x="66" y="5" width="72" height="42" fill="#2a3b2f" stroke="#6b4a2b" stroke-width="1.6"/>
+      <g font-family="monospace" font-size="4" fill="#e8f3e0">
+        <text x="71" y="14">RIPETI 10 VOLTE</text>
+        <text x="76" y="21">chiedi il gusto</text>
+        <text x="76" y="28">SE limone…</text>
+        <text x="76" y="35">ALTRIMENTI…</text>
+        <text x="76" y="42">servi</text>
+      </g>
+      <path d="M72 16 V43" stroke="#f2b705" stroke-width=".6"/>
+      <rect x="146" y="44" width="56" height="2" fill="#a9774a"/>
+      <circle cx="154" cy="38" r="6" fill="#f2b705" stroke="#2c5fae" stroke-width="1.2"/><circle cx="168" cy="38" r="6" fill="#fff" stroke="#e0383e" stroke-width="1.2"/>
+      <rect x="178" y="30" width="20" height="14" rx="1.5" fill="#d9d4c7" stroke="#555" stroke-width=".8"/><rect x="181" y="33" width="14" height="8" fill="#2a2d48"/>
+      <text x="183" y="39" font-family="monospace" font-size="4" fill="#7fd6ff">&gt;_</text>
+      <rect x="8" y="44" width="50" height="2" fill="#a9774a"/>
+      <rect x="12" y="33" width="10" height="11" fill="#6c4bd8"/><rect x="24" y="36" width="8" height="8" fill="#1f9d5c"/><rect x="34" y="30" width="6" height="14" fill="#f0782a"/>
+      <!-- pavimento a quadretti: il percorso di Granitino -->
+      <rect x="0" y="80" width="210" height="24" fill="#e9dcc4"/>
+      <g stroke="#c9b48f" stroke-width=".5"><path d="M0 86h210M0 93h210M0 100h210"/>
+        <path d="M14 80v24M28 80v24M42 80v24M56 80v24M70 80v24M84 80v24M98 80v24M112 80v24M126 80v24M140 80v24M154 80v24M168 80v24M182 80v24M196 80v24"/></g>
+    </svg>
+    <img data-posa="turi-chiede" src="../figure/turi-chiede.png" style="left:6mm;height:76mm" alt="Il signor Turi">
+    <img data-posa="granitino-serve" src="../figure/granitino-serve.png" style="left:46mm;height:44mm" alt="Granitino">
+    <img src="../figure/rocco.png" style="left:84mm;height:72mm" alt="Rocco">
+    <img src="../figure/amira.png" style="left:110mm;height:67mm" alt="Amira">
+    <img src="../figure/nina.png" style="left:138mm;height:66mm" alt="Nina">
+    <img src="../figure/leo.png" style="left:164mm;height:61mm" alt="Leo">
+    <img src="../figure/bug.png" style="left:192mm;height:14mm;bottom:20mm" alt="Bug">
+    <div class="nuvola" style="left:6mm;top:4mm;max-width:56mm">Alla Festa della scuola ci saranno cento ragazzi in fila. Granitino ce la farà?</div>
+    <div class="nuvola dx" style="left:124mm;top:4mm;max-width:52mm">Non scriveremo cento volte gli stessi passi: useremo un <b>ciclo</b>!</div>
+  </div>
+  <div class="intro">
+    <p>Una settimana dopo, il signor Turi torna alla Bottega con una notizia: la scuola media gli ha chiesto le granite per la <b>Festa di fine anno</b>. E la preside ha chiesto alla Bottega di occuparsi di tutta la <b>parte digitale</b> della festa!</p>
+    <p style="margin:0">Granitino adesso serve bene una granita. Ma alla festa dovrà servirne tantissime, chiedere a ognuno «limone o mandorla?» e girare tra i tavoli senza urtare niente. Rocco prende il gesso: «Ci servono tre attrezzi nuovi.»</p>
+  </div>
+  <div class="obiettivi">
+    <h3>In questo capitolo impari a…</h3>
+    <div class="griglia">
+      <div><b>1</b><span>riconoscere la <u>sequenza</u>, il <u>ciclo</u> e la <u>condizione</u></span></div>
+      <div><b>2</b><span>usare un ciclo per <u>ripetere</u> dei passi</span></div>
+      <div><b>3</b><span>usare una condizione per <u>scegliere</u> che cosa fare</span></div>
+      <div><b>4</b><span>disegnare cicli e condizioni nel <u>diagramma di flusso</u></span></div>
+    </div>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="num">17</span></div>
+</section>
+
+<!-- ============ PAGINA 18 · mappa e per cominciare ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="mappa">
+    <h3>La mappa del capitolo</h3>
+    <svg viewBox="0 0 170 62" aria-label="Mappa del capitolo">
+      <rect x="50" y="2" width="70" height="12" class="pieno"/>
+      <text x="85" y="10" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">LE TRE STRUTTURE</text>
+      <text x="85" y="19.5" text-anchor="middle" font-size="3.6" fill="#555">con queste tre si può scrivere qualunque algoritmo</text>
+      <path d="M85 22 V27 M25 27 H145 M25 27 V31 M85 27 V31 M145 27 V31" class="tratto" stroke-width=".6" fill="none"/>
+      <rect x="3" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="25" y="38.5" text-anchor="middle" font-size="4.4" font-weight="700">SEQUENZA</text>
+      <rect x="63" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="85" y="38.5" text-anchor="middle" font-size="4.4" font-weight="700">CICLO</text>
+      <rect x="123" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="145" y="38.5" text-anchor="middle" font-size="4.4" font-weight="700">CONDIZIONE</text>
+      <g font-size="3.8" fill="#333" text-anchor="middle">
+        <text x="25" y="50">un passo dopo l'altro</text><text x="25" y="55.5">l'ordine conta</text>
+        <text x="85" y="50">ripetere dei passi</text><text x="85" y="55.5">RIPETI 3 VOLTE · FINO A QUANDO</text>
+        <text x="145" y="50">scegliere tra due strade</text><text x="145" y="55.5">SE … ALLORA … ALTRIMENTI</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="inizio" style="margin-top:6mm">per COMINCIARE <span>· senza computer</span></div>
+  <div class="con-figura">
+    <div>
+      <p><b>Il ballo del robot.</b> In piedi, tutta la classe. L'insegnante legge questo «programma» e voi lo eseguite, tutti insieme:</p>
+      <div class="pseudo" style="margin:1.5mm 0 3mm">
+        <span class="kw">RIPETI 3 VOLTE</span>
+        <ol style="list-style:none;padding-left:6mm">
+          <li>batti le mani</li>
+          <li>batti le mani</li>
+          <li>salta sul posto</li>
+        </ol>
+        <span class="kw">SE</span> porti gli occhiali <span class="kw">ALLORA</span> alza la mano destra<br>
+        <span class="kw">ALTRIMENTI</span> alza la mano sinistra
+      </div>
+      <ol class="sans" style="font-size:10pt;margin:0;padding-left:5mm">
+        <li>Quante volte avete battuto le mani? Quante volte siete saltati?</li>
+        <li>Alla fine, tutti hanno alzato la stessa mano? Perché?</li>
+        <li>Riscrivete il ballo <b>senza</b> la parola RIPETI. Quante righe servono?</li>
+      </ol>
+    </div>
+    <img src="../figure/rocco.png" style="height:70mm" alt="Rocco">
+  </div>
+  <div class="box pensa ha-chi">
+    <span class="tit">Pensa come un computer</span>
+    <p>Con <b>RIPETI</b> avete fatto la stessa cosa più volte scrivendola <b>una volta sola</b>. Con <b>SE</b> ognuno ha scelto da solo che cosa fare, secondo una <b>domanda</b> con risposta sì o no. Sono i due attrezzi nuovi di questo capitolo.</p>
+    <img class="chi" src="../figure/rocco.png" alt="Rocco">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">18</span></span></div>
+</section>
+
+<!-- ============ PAGINA 19 · unità 1 · sequenza ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">1</span><h2>La sequenza<small>un passo dopo l'altro, nell'ordine giusto</small></h2></div>
+  <p>Gli algoritmi del capitolo 1 erano tutti fatti allo stesso modo: un passo, poi il successivo, poi un altro, dall'inizio alla fine. Questo modo di mettere in fila le istruzioni si chiama <b>sequenza</b>. È la struttura più semplice, e c'è in ogni programma.</p>
+  <p>Il signor Turi porta Granitino nella Bottega per allenarlo. Il pavimento è a quadretti, come quello del chiosco. Granitino ha già in mano una granita e deve portarla al <b>tavolino ★</b>. Le caselle nere sono gli scaffali delle ceramiche.</p>
+  <div class="due larga" style="align-items:start">
+    <svg class="griglia-robot" data-griglia="6x3" viewBox="0 0 62 32" aria-label="Pavimento della Bottega">
+      <g transform="translate(1,1)">
+        <rect class="muro" x="30" y="0" width="10" height="10"/><rect class="muro" x="30" y="10" width="10" height="10"/>
+        <path d="M2.5 25 H8 M5.5 22.5 L8 25 L5.5 27.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+        <text x="55" y="7.5" text-anchor="middle" font-size="7">★</text>
+      </g>
+    </svg>
+    <div>
+      <p class="sans" style="font-size:9.6pt;margin-bottom:1.5mm">L'algoritmo di Amira è una <b>sequenza</b> di 9 comandi:</p>
+      <div class="pseudo" style="margin:0"><ol><li>AVANTI</li><li>AVANTI</li><li>AVANTI</li><li>AVANTI</li><li>AVANTI</li><li>SINISTRA</li><li>AVANTI</li><li>AVANTI</li><li>LASCIA</li></ol></div>
+    </div>
+  </div>
+  <p style="margin-top:3mm">Funziona. Ma Rocco storce il naso: «Hai scritto AVANTI <b>cinque volte</b> di fila. E se il tavolino fosse a cinquanta caselle?» Ha ragione: quando un algoritmo diventa lungo, scrivere tutto in sequenza è faticoso e si sbaglia facilmente. Servono altri attrezzi.</p>
+  <h3 class="sotto">Le tre strutture</h3>
+  <table class="semplice">
+    <tr><th style="width:30mm">Struttura</th><th>Che cosa fa</th><th style="width:52mm">Parole chiave</th></tr>
+    <tr><td><b>Sequenza</b></td><td>esegue i passi uno dopo l'altro</td><td>(nessuna: basta l'elenco)</td></tr>
+    <tr><td><b>Ciclo</b></td><td><b>ripete</b> uno o più passi</td><td><code>RIPETI … VOLTE</code>, <code>RIPETI FINO A QUANDO</code></td></tr>
+    <tr><td><b>Condizione</b></td><td><b>sceglie</b> che cosa fare</td><td><code>SE … ALLORA … ALTRIMENTI</code></td></tr>
+  </table>
+  <div class="box sap ha-chi">
+    <span class="tit">Lo sapevi?</span>
+    <p>Nel 1966 due informatici italiani, <b>Corrado Böhm</b> e <b>Giuseppe Jacopini</b>, dimostrarono che <b>qualunque algoritmo</b> si può scrivere usando soltanto queste tre strutture: sequenza, ciclo e condizione. È un risultato famoso in tutto il mondo e si studia ancora oggi all'università.</p>
+    <img class="chi" src="../figure/leo.png" alt="Leo">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">19</span></span></div>
+</section>
+
+<!-- ============ PAGINA 20 · unità 2 · ciclo ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">2</span><h2>Ripetere: il ciclo<small>scrivi una volta, fai tante volte</small></h2></div>
+  <p>Amira riscrive il suo algoritmo con una parola nuova: <b>RIPETI</b>. I comandi da ripetere stanno <b>dentro</b> il ciclo, spostati un po' a destra: così si vede subito che cosa si ripete e che cosa no.</p>
+  <div class="due" style="align-items:start">
+    <div class="pseudo" style="margin:0">
+      <span class="kw">RIPETI 5 VOLTE</span>
+      <div style="padding-left:6mm">AVANTI</div>
+      SINISTRA<br>
+      <span class="kw">RIPETI 2 VOLTE</span>
+      <div style="padding-left:6mm">AVANTI</div>
+      LASCIA
+    </div>
+    <p class="sans" style="font-size:9.6pt;margin:0">Fa <b>esattamente</b> le stesse cose della sequenza di pagina 19, ma è più corto e più facile da cambiare: se il tavolino si sposta di tre caselle, basta scrivere <b>8</b> al posto di 5.</p>
+  </div>
+  <div class="box def ha-chi" style="margin-top:4mm">
+    <span class="tit">Definizione</span>
+    <p><span class="parola">Ciclo</span> · una struttura che fa <b>ripetere</b> all'esecutore un gruppo di istruzioni. Le istruzioni ripetute sono il <b>corpo</b> del ciclo; ogni giro si chiama <b>iterazione</b>. In inglese il ciclo si chiama <i>loop</i>.</p>
+    <img class="chi" src="../figure/zia_pina.png" alt="Zia Pina">
+  </div>
+  <div class="due larga" style="margin-top:3mm;align-items:start">
+    <div>
+      <h3 class="sotto" style="margin-top:0">Un ciclo per la festa</h3>
+      <p>Alla festa Granitino deve servire 10 granite. Invece di scrivere dieci volte gli stessi passi, Amira scrive:</p>
+      <div class="pseudo" style="margin:0 0 2mm">
+        <span class="kw">RIPETI 10 VOLTE</span>
+        <div style="padding-left:6mm">prendi un bicchiere<br>riempilo di granita<br>dallo al cliente</div>
+        di' «Granite finite!»
+      </div>
+      <p class="sans" style="font-size:9.4pt;margin:0">Il corpo ha 3 istruzioni e si ripete 10 volte: Granitino fa <b>30</b> azioni, più l'ultima frase, che sta <b>fuori</b> dal ciclo e si fa una volta sola.</p>
+    </div>
+    <svg viewBox="0 0 76 82" aria-label="Diagramma di flusso con un ciclo" style="width:100%">
+      <defs><marker id="f1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+      <g font-family="Inter" font-size="4.1" text-anchor="middle">
+        <rect x="26" y="2" width="30" height="10" rx="5" class="riempi tratto" stroke-width=".8"/><text x="41" y="8.4" font-weight="800">INIZIO</text>
+        <path d="M41 12 V19" stroke="#333" stroke-width=".7" marker-end="url(#f1)"/>
+        <rect x="16" y="20" width="50" height="11" class="riempi tratto" stroke-width=".8"/><text x="41" y="26.8">servi una granita</text>
+        <path d="M41 31 V37" stroke="#333" stroke-width=".7" marker-end="url(#f1)"/>
+        <path d="M41 38 L68 48 L41 58 L14 48 Z" class="riempi tratto" stroke-width=".8"/><text x="41" y="47">servite</text><text x="41" y="51.6">10 granite?</text>
+        <path d="M14 48 H6 V25.5 H15" stroke="#333" stroke-width=".7" fill="none" marker-end="url(#f1)"/><text x="9" y="45" font-size="3.4" font-weight="800">NO</text>
+        <path d="M41 58 V65" stroke="#333" stroke-width=".7" marker-end="url(#f1)"/><text x="45.5" y="63" font-size="3.4" font-weight="800">SÌ</text>
+        <rect x="26" y="66" width="30" height="10" rx="5" class="riempi tratto" stroke-width=".8"/><text x="41" y="72.4" font-weight="800">FINE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="box pensa ha-chi" style="margin-top:3mm">
+    <span class="tit">Pensa come un computer</span>
+    <p>Prima di scrivere un algoritmo, cerca lo <b>schema che si ripete</b>. Nel diagramma il ciclo si vede bene: una freccia <b>torna indietro</b> verso un passo già fatto, finché la risposta alla domanda non diventa SÌ.</p>
+    <img class="chi" src="../figure/rocco.png" alt="Rocco">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">20</span></span></div>
+</section>
+
+<!-- ============ PAGINA 21 · esercizi unità 1-2 ============ -->
+<section class="pagina dispari esercizi">
+  <div class="pixel"></div>
+  <div class="esercizi-tit">ESERCIZI <span>· unità 1 e 2</span></div>
+
+  <div class="es"><span class="num">1</span>
+    <span class="digitale"><span>online<b>BD-201</b></span><span class="qr" data-qr="apri.php?c=BD-201"></span></span>
+    <div class="cons">Vero o falso? <span class="liv">●<i>●●</i></span></div>
+    <div class="vf">
+      <span class="q">a. In una sequenza i passi si eseguono uno dopo l'altro.</span>
+      <span class="q">b. Un ciclo serve a scegliere tra due strade.</span>
+      <span class="q">c. Il corpo del ciclo è l'insieme delle istruzioni che si ripetono.</span>
+      <span class="q">d. Un'istruzione scritta dopo il ciclo si ripete anche lei.</span>
+      <span class="q">e. In inglese il ciclo si chiama «loop».</span>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">2</span>
+    <span class="digitale"><span>online<b>BD-202</b></span><span class="qr" data-qr="apri.php?c=BD-202"></span></span>
+    <div class="cons">Conta. Leggi il programma e rispondi. <span class="liv">●<i>●●</i></span></div>
+    <div class="due" style="align-items:center">
+      <div class="pseudo" style="margin:0"><span class="kw">RIPETI 4 VOLTE</span><div style="padding-left:6mm">batti le mani<br>batti le mani<br>salta</div>di' «Fatto!»</div>
+      <ol type="a" style="margin:0">
+        <li>Quante volte batti le mani? <span class="spazio" style="min-width:12mm"></span></li>
+        <li>Quante volte salti? <span class="spazio" style="min-width:12mm"></span></li>
+        <li>Quante volte dici «Fatto!»? <span class="spazio" style="min-width:12mm"></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">3</span>
+    <span class="digitale"><span>online<b>BD-203</b></span><span class="qr" data-qr="apri.php?c=BD-203"></span></span>
+    <div class="cons">Accorcia. Quale ciclo fa le stesse cose di questa sequenza? <span class="liv">●●<i>●</i></span></div>
+    <div class="pseudo" style="margin:0 0 1.5mm">AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA</div>
+    <ol type="a" class="pseudo" style="padding-left:9mm">
+      <li>RIPETI 4 VOLTE [ AVANTI, DESTRA ]</li>
+      <li>RIPETI 4 VOLTE [ AVANTI, AVANTI, DESTRA ]</li>
+      <li>RIPETI 2 VOLTE [ AVANTI, AVANTI, DESTRA ]</li>
+    </ol>
+  </div>
+
+  <div class="es"><span class="num">4</span>
+    <span class="digitale"><span>online<b>BD-204</b></span><span class="qr" data-qr="apri.php?c=BD-204"></span></span>
+    <div class="cons">Dove arriva Granitino? Parte dalla freccia e guarda a destra. Attento: a ogni giro del ciclo continua a guardare dove guardava alla fine del giro prima! <span class="liv">●●●</span></div>
+    <div class="due larga" style="align-items:center">
+      <svg class="griglia-robot" data-griglia="5x4" viewBox="0 0 52 42" width="56mm">
+        <g transform="translate(1,1)">
+          <path d="M2.5 35 H8 M5.5 32.5 L8 35 L5.5 37.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+          <g font-size="4" fill="#888" font-family="Inter"><text x="44" y="15">A</text><text x="14" y="5">B</text><text x="24" y="5">C</text></g>
+        </g>
+      </svg>
+      <div class="pseudo" style="margin:0"><span class="kw">RIPETI 2 VOLTE</span><div style="padding-left:6mm">AVANTI<br>AVANTI<br>SINISTRA<br>AVANTI</div><span class="sans" style="font-size:9pt">Arriva nella casella: A ☐ &nbsp; B ☐ &nbsp; C ☐</span></div>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">5</span>
+    <div class="cons">Scrivi tu. Usa <b>RIPETI</b> per scrivere un programma che faccia camminare Granitino lungo il bordo di un quadrato di 3 caselle per lato, fino a tornare al punto di partenza. <span class="liv">●●●</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">21</span></span></div>
+</section>
+
+<!-- ============ PAGINA 22 · unità 3 · condizione ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">3</span><h2>Scegliere: la condizione<small>una domanda, due strade</small></h2></div>
+  <p>Alla festa non tutti vogliono la stessa granita. Qualcuno chiede <b>limone</b>, qualcuno <b>mandorla</b>. Granitino deve fare una cosa diversa a seconda della risposta. Nina disegna alla lavagna:</p>
+  <div class="due larga" style="align-items:start">
+    <div>
+      <div class="pseudo" style="margin:0 0 3mm">
+        chiedi al cliente il gusto<br>
+        <span class="kw">SE</span> il gusto è limone <span class="kw">ALLORA</span>
+        <div style="padding-left:6mm">riempi il bicchiere di granita al limone</div>
+        <span class="kw">ALTRIMENTI</span>
+        <div style="padding-left:6mm">riempi il bicchiere di granita alla mandorla</div>
+        dai il bicchiere al cliente
+      </div>
+      <p>«Il gusto è limone?» è una <b>condizione</b>: una domanda che ha solo due risposte, <b>sì</b> (vero) o <b>no</b> (falso). Se la risposta è sì, Granitino fa i passi dopo ALLORA; se è no, fa quelli dopo ALTRIMENTI. Mai tutti e due!</p>
+      <p style="margin:0">Dopo la scelta le due strade si <b>riuniscono</b>: in tutti e due i casi Granitino dà il bicchiere al cliente.</p>
+    </div>
+    <svg viewBox="0 0 100 100" aria-label="Diagramma di flusso con una condizione" style="width:100%">
+      <defs><marker id="f3" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+      <g font-family="Inter" font-size="4.1" text-anchor="middle">
+        <rect x="35" y="1" width="30" height="9" rx="4.5" class="riempi tratto" stroke-width=".8"/><text x="50" y="7" font-weight="800">INIZIO</text>
+        <path d="M50 10 V15" stroke="#333" stroke-width=".7" marker-end="url(#f3)"/>
+        <path d="M30 16 H76 L71 26 H25 Z" class="riempi tratto" stroke-width=".8"/><text x="50" y="22.5">chiedi il gusto</text>
+        <path d="M50 26 V31" stroke="#333" stroke-width=".7" marker-end="url(#f3)"/>
+        <path d="M50 32 L76 43 L50 54 L24 43 Z" class="riempi tratto" stroke-width=".8"/><text x="50" y="42">il gusto</text><text x="50" y="46.6">è limone?</text>
+        <path d="M24 43 H20 V59" stroke="#333" stroke-width=".7" fill="none" marker-end="url(#f3)"/><text x="17" y="40" font-size="3.4" font-weight="800">SÌ</text>
+        <path d="M76 43 H80 V59" stroke="#333" stroke-width=".7" fill="none" marker-end="url(#f3)"/><text x="84" y="40" font-size="3.4" font-weight="800">NO</text>
+        <rect x="1" y="60" width="38" height="12" class="riempi tratto" stroke-width=".8"/><text x="20" y="65">granita</text><text x="20" y="69.4">al limone</text>
+        <rect x="61" y="60" width="38" height="12" class="riempi tratto" stroke-width=".8"/><text x="80" y="65">granita</text><text x="80" y="69.4">alla mandorla</text>
+        <path d="M20 72 V77 H50 M80 72 V77 H50 V81" stroke="#333" stroke-width=".7" fill="none" marker-end="url(#f3)"/>
+        <rect x="35" y="82" width="30" height="9" rx="4.5" class="riempi tratto" stroke-width=".8"/><text x="50" y="88" font-weight="800">FINE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="box def ha-chi" style="margin-top:3mm">
+    <span class="tit">Definizione</span>
+    <p><span class="parola">Condizione</span> · una domanda che ha come risposta solo <b>vero</b> o <b>falso</b> (sì o no). La struttura <b>SE … ALLORA … ALTRIMENTI</b> fa scegliere all'esecutore che cosa fare secondo la risposta. Si chiama anche <b>selezione</b>.</p>
+    <img class="chi" src="../figure/zia_pina.png" alt="Zia Pina">
+  </div>
+  <div class="box design ha-chi">
+    <span class="tit">Occhio al design</span>
+    <p>Nel diagramma la condizione è un <b>rombo</b> con una sola freccia che entra e <b>due</b> che escono. Scrivi sempre <b>SÌ</b> e <b>NO</b> sulle due frecce, se no nessuno capisce quale strada è quale. La parte ALTRIMENTI si può anche non mettere: «SE piove ALLORA prendi l'ombrello» va benissimo.</p>
+    <img class="chi" src="../figure/nina.png" alt="Nina">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">22</span></span></div>
+</section>
+
+<!-- ============ PAGINA 23 · unità 4 · cicli e condizioni insieme ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">4</span><h2>Ripetere finché serve<small>il ciclo che si ferma da solo</small></h2></div>
+  <p>Leo monta su Granitino un <b>sensore</b>: un occhio elettronico che vede se davanti c'è un ostacolo. Adesso il robot può rispondere a una domanda: <b>«c'è un muro davanti?»</b>. È una condizione, e si può usare anche per fermare un ciclo.</p>
+  <div class="due larga" style="align-items:center">
+    <svg class="griglia-robot" data-griglia="6x2" viewBox="0 0 62 22" aria-label="Corridoio della Bottega">
+      <g transform="translate(1,1)">
+        <rect class="muro" x="0" y="0" width="10" height="10"/><rect class="muro" x="10" y="0" width="10" height="10"/><rect class="muro" x="20" y="0" width="10" height="10"/><rect class="muro" x="30" y="0" width="10" height="10"/>
+        <rect class="muro" x="50" y="10" width="10" height="10"/>
+        <path d="M2.5 15 H8 M5.5 12.5 L8 15 L5.5 17.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+      </g>
+    </svg>
+    <div class="pseudo" style="margin:0">
+      <span class="kw">RIPETI FINO A QUANDO</span> c'è un muro davanti
+      <div style="padding-left:6mm">AVANTI</div>
+      SINISTRA<br>AVANTI
+    </div>
+  </div>
+  <p style="margin-top:3mm">Granitino non sa quanto è lungo il corridoio: va avanti, e prima di ogni passo controlla il sensore. Quando vede il muro, il ciclo finisce e lui gira. Il bello è che <b>lo stesso programma</b> funziona in un corridoio di 4 caselle o di 400. Con <code>RIPETI 4 VOLTE</code> invece funzionerebbe solo nel corridoio di 4.</p>
+  <h3 class="sotto">Tutto insieme: il servizio alla festa</h3>
+  <p>Alla festa nessuno sa quanti ragazzi ci saranno in fila. Rocco mette insieme le tre strutture: un ciclo, con dentro una condizione, con dentro delle sequenze.</p>
+  <div class="pseudo">
+    <span class="kw">RIPETI FINO A QUANDO</span> la fila è vuota
+    <div style="padding-left:6mm">chiedi il gusto al primo della fila<br>
+      <span class="kw">SE</span> il gusto è limone <span class="kw">ALLORA</span> riempi di granita al limone<br>
+      <span class="kw">ALTRIMENTI</span> riempi di granita alla mandorla<br>
+      dai il bicchiere e di' «Buona festa!»</div>
+    di' «Granite finite, ci vediamo l'anno prossimo!»
+  </div>
+  <div class="box bug ha-chi">
+    <span class="tit">Trova il bug!</span>
+    <p>Il signor Turi ha scritto questo ciclo per riempire il bicchiere. Che cosa succede?</p>
+    <div class="pseudo" style="margin:1.5mm 0;background:#fff"><span class="kw">RIPETI FINO A QUANDO</span> il bicchiere è pieno<div style="padding-left:6mm">aspetta un secondo</div></div>
+    <p class="sans" style="font-size:9.4pt">Bug dice: «Bzz! Nessuno preme il pulsante della macchina: il bicchiere non si riempie mai e Granitino aspetta <b>per sempre</b>. È un <b>ciclo infinito</b>: l'algoritmo non è <b>finito</b>. Dentro il ciclo deve succedere qualcosa che, prima o poi, fa diventare vera la condizione.»</p>
+    <img class="chi" src="../figure/bug.png" style="height:20mm" alt="Bug">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">23</span></span></div>
+</section>
+
+<!-- ============ PAGINA 24 · esercizi unità 3-4 ============ -->
+<section class="pagina pari esercizi">
+  <div class="pixel"></div>
+  <div class="esercizi-tit">ESERCIZI <span>· unità 3 e 4</span></div>
+
+  <div class="es"><span class="num">6</span>
+    <span class="digitale"><span>online<b>BD-205</b></span><span class="qr" data-qr="apri.php?c=BD-205"></span></span>
+    <div class="cons">Sequenza, ciclo o condizione? Scrivi S, CI o CO accanto a ogni frase. <span class="liv">●<i>●●</i></span></div>
+    <ol type="a" style="columns:2;column-gap:6mm">
+      <li>Se piove, prendi l'ombrello. <span class="spazio" style="min-width:8mm"></span></li>
+      <li>Fai 10 piegamenti. <span class="spazio" style="min-width:8mm"></span></li>
+      <li>Apri il quaderno, scrivi la data, scrivi il titolo. <span class="spazio" style="min-width:8mm"></span></li>
+      <li>Mescola finché lo zucchero si scioglie. <span class="spazio" style="min-width:8mm"></span></li>
+      <li>Se il semaforo è rosso fermati, altrimenti attraversa. <span class="spazio" style="min-width:8mm"></span></li>
+      <li>Accendi il computer, poi apri il browser. <span class="spazio" style="min-width:8mm"></span></li>
+    </ol>
+  </div>
+
+  <div class="es"><span class="num">7</span>
+    <span class="digitale"><span>online<b>BD-206</b></span><span class="qr" data-qr="apri.php?c=BD-206"></span></span>
+    <div class="cons">Segui la condizione. Granitino usa il programma di pagina 22. Che cosa riceve ogni cliente? <span class="liv">●●<i>●</i></span></div>
+    <ol type="a">
+      <li>Sara chiede «limone». → <span class="spazio"></span></li>
+      <li>Marco chiede «mandorla». → <span class="spazio"></span></li>
+      <li>Giulia chiede «gelsi». → <span class="spazio"></span> &nbsp;È giusto? Perché?</li>
+    </ol>
+  </div>
+
+  <div class="es"><span class="num">8</span>
+    <span class="digitale"><span>online<b>BD-207</b></span><span class="qr" data-qr="apri.php?c=BD-207"></span></span>
+    <div class="cons">Granitino parte dalla freccia e guarda a destra. Quanti passi AVANTI fa? <span class="liv">●●<i>●</i></span></div>
+    <div class="due larga" style="align-items:center">
+      <svg class="griglia-robot" data-griglia="6x2" viewBox="0 0 62 22" width="62mm">
+        <g transform="translate(1,1)">
+          <rect class="muro" x="40" y="10" width="10" height="10"/>
+          <path d="M2.5 15 H8 M5.5 12.5 L8 15 L5.5 17.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+        </g>
+      </svg>
+      <div class="pseudo" style="margin:0"><span class="kw">RIPETI FINO A QUANDO</span> c'è un muro davanti<div style="padding-left:6mm">AVANTI</div><span class="sans" style="font-size:9pt">Passi AVANTI: 3 ☐ &nbsp; 4 ☐ &nbsp; 5 ☐</span></div>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">9</span>
+    <span class="digitale"><span>online<b>BD-208</b></span><span class="qr" data-qr="apri.php?c=BD-208"></span></span>
+    <div class="cons">Metti in ordine. Numera i passi da 1 a 5. <span class="liv">●●<i>●</i></span></div>
+    <p style="margin:0 0 1.5mm">Algoritmo «Attraversare sulle strisce».</p>
+    <div class="passi"><div>aspetta fino a quando il semaforo dei pedoni è verde</div><div>sei dall'altra parte: continua a camminare</div><div>arriva sul marciapiede davanti alle strisce</div><div>attraversa sulle strisce</div><div>controlla che le auto siano ferme</div></div>
+  </div>
+
+  <div class="es"><span class="num">10</span>
+    <div class="cons">Disegna tu. Sul quaderno disegna il diagramma di flusso di «SE piove ALLORA prendi l'ombrello ALTRIMENTI prendi il cappello». Non dimenticare SÌ e NO sulle frecce! <span class="liv">●●<i>●</i></span></div>
+  </div>
+
+  <div class="es"><span class="num">11</span>
+    <div class="cons">Sfida di Rocco. Nel programma della festa (pagina 23) aggiungi la granita ai <b>gelsi</b>, senza togliere le altre. Suggerimento: dentro ALTRIMENTI ci può essere un altro SE. <span class="liv">●●●</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">24</span></span></div>
+</section>
+
+<!-- ============ PAGINA 25 · laboratorio senza computer ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="lab">
+    <div class="lab-tit">Laboratorio · Il percorso nella Bottega</div>
+    <p class="sans" style="font-size:9.8pt">Attività in palestra o in classe, a gruppi di quattro. Serve: nastro adesivo di carta, 10 cartoncini, un pennarello, tre zaini (gli «scaffali»), un astuccio (la «granita»).</p>
+    <div class="passo"><b>1</b><div><b>Le carte-comando.</b> Su 6 cartoncini scrivete AVANTI, DESTRA, SINISTRA, PRENDI, LASCIA. Su altri 4 scrivete <b>RIPETI ___ VOLTE</b> (il numero lo aggiungete con il pennarello quando serve). Le carte che stanno <b>dentro</b> un ciclo si mettono spostate a destra, sotto la carta RIPETI.</div></div>
+    <div class="passo"><b>2</b><div><b>La Bottega.</b> Fate sul pavimento una griglia di <b>6 × 6 caselle</b>. Mettete gli zaini in tre caselle: sono gli scaffali, non si attraversano. Scegliete la casella di partenza del robot e quella del tavolino.</div></div>
+    <div class="passo"><b>3</b><div><b>Il programma.</b> Il <b>programmatore</b> mette in fila le carte sul banco: il robot deve prendere la granita e portarla al tavolino. Regola d'oro: usate <b>meno carte possibile</b>. Ogni ciclo fa risparmiare carte!</div></div>
+    <div class="passo"><b>4</b><div><b>Il collaudo.</b> Il <b>robot</b> esegue a voce alta, il <b>controllore</b> legge le carte una per una, il <b>contatore</b> scrive sul foglio quante carte avete usato e quanti bug avete trovato.</div></div>
+    <div class="passo"><b>5</b><div><b>Il sensore.</b> Ultimo giro: il controllore sposta uno zaino all'ultimo momento! Il robot può usare solo una regola in più: <b>SE c'è uno scaffale davanti ALLORA DESTRA</b>. Riuscite lo stesso ad arrivare?</div></div>
+  </div>
+  <table class="semplice" style="margin-top:4mm">
+    <tr><th>Gruppo</th><th style="width:30mm">Carte usate</th><th style="width:30mm">Bug trovati</th><th style="width:34mm">Arrivati? (sì / no)</th></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+    <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="con-figura" style="margin-top:4mm">
+    <div class="box pensa" style="margin:0">
+      <span class="tit">Pensa come un computer</span>
+      <p>Il gruppo che vince non è quello più veloce, ma quello con il programma <b>più corto che funziona</b>. Anche i programmatori veri cercano il codice più semplice: si legge meglio e ha meno bug.</p>
+    </div>
+    <img src="../figure/rocco.png" style="height:46mm" alt="Rocco">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">25</span></span></div>
+</section>
+
+<!-- ============ PAGINA 26 · laboratorio al computer ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="inizio" style="margin-top:0">Uno sguardo al codice <span>· anteprima della Parte 4</span></div>
+  <p>Amira mostra come si scrivono un ciclo e una condizione in <b>Python</b>. Le righe che stanno <b>dentro</b> sono spostate a destra di 4 spazi, proprio come nel nostro pseudocodice: in Python questo spazio è <b>obbligatorio</b>.</p>
+  <div class="due" style="align-items:start">
+    <div>
+      <div class="codice"><span class="lingua">python</span><span class="riga"><span class="c"># Granitino serve 3 granite</span></span><span class="riga"><span class="k">for</span> numero <span class="k">in</span> <span class="f">range</span>(<span class="n">1</span>, <span class="n">4</span>):</span><span class="riga">    <span class="f">print</span>(<span class="s">"Ecco la granita numero"</span>, numero)</span><span class="riga"><span class="f">print</span>(<span class="s">"Finito!"</span>)</span></div>
+      <div class="uscita">Ecco la granita numero 1<br>Ecco la granita numero 2<br>Ecco la granita numero 3<br>Finito!</div>
+    </div>
+    <p class="sans" style="font-size:9.4pt;margin:0"><code>for</code> è il ciclo: <code>range(1, 4)</code> conta 1, 2, 3 (si ferma <b>prima</b> del 4). A ogni giro la variabile <code>numero</code> prende il valore successivo. <code>print("Finito!")</code> non è spostato a destra: sta fuori dal ciclo e si esegue una volta sola.</p>
+  </div>
+  <div class="es" style="margin-top:2mm"><span class="num">12</span>
+    <span class="digitale"><span>prova<b>BD-209</b></span><span class="qr" data-qr="apri.php?c=BD-209"></span></span>
+    <div class="cons">Al computer. Apri il programma con il QR (o il codice <b>BD-209</b>). Cambia <b>un solo numero</b> perché Granitino serva <b>10</b> granite, poi premi <b>▶ Esegui</b>. <span class="liv">●<i>●●</i></span></div>
+  </div>
+  <div class="due" style="align-items:start;margin-top:3mm">
+    <div>
+      <div class="codice"><span class="lingua">python</span><span class="riga">gusto = <span class="f">input</span>(<span class="s">"Che gusto vuoi? "</span>)</span><span class="riga"><span class="k">if</span> gusto == <span class="s">"limone"</span>:</span><span class="riga">    <span class="f">print</span>(<span class="s">"Ecco la granita al limone!"</span>)</span><span class="riga"><span class="k">else</span>:</span><span class="riga">    <span class="f">print</span>(<span class="s">"Ecco la granita alla mandorla!"</span>)</span></div>
+      <div class="uscita">Che gusto vuoi? limone<br>Ecco la granita al limone!</div>
+    </div>
+    <p class="sans" style="font-size:9.4pt;margin:0"><code>input</code> chiede una risposta a chi usa il programma. <code>if</code> vuol dire SE, <code>else</code> vuol dire ALTRIMENTI. Il doppio uguale <code>==</code> fa la <b>domanda</b> «è uguale a…?»: la risposta è vero o falso.</p>
+  </div>
+  <div class="es" style="margin-top:2mm"><span class="num">13</span>
+    <span class="digitale"><span>prova<b>BD-210</b></span><span class="qr" data-qr="apri.php?c=BD-210"></span></span>
+    <div class="cons">Al computer. Con il codice <b>BD-210</b> Giulia chiede «gelsi» e riceve… la mandorla! Aggiungi prima di <code>else</code> le righe <code>elif gusto == "gelsi":</code> e <code>print("Ecco la granita ai gelsi!")</code> (<code>elif</code> vuol dire «altrimenti, se»). <span class="liv">●●●</span></div>
+  </div>
+  <div class="box app ha-chi">
+    <span class="tit">PER approfondire</span>
+    <p>Ogni <b>videogioco</b> è costruito intorno a un ciclo, il <i>game loop</i>: circa 60 volte al secondo il gioco legge i pulsanti, sposta i personaggi, controlla le condizioni («il personaggio tocca un nemico?») e ridisegna lo schermo. Lo ripete finché non premi «esci».</p>
+    <img class="chi" src="../figure/amira.png" alt="Amira">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">26</span></span></div>
+</section>
+
+<!-- ============ PAGINA 27 · verifica ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="verifica-tit"><span>VERIFICA FINALE</span><span>…/20</span></div>
+  <div class="es"><span class="num">1</span>
+    <span class="digitale"><span>online<b>BD-211</b></span><span class="qr" data-qr="apri.php?c=BD-211"></span></span>
+    <div class="cons">Scegli la risposta giusta. <span class="punti">…/6</span></div>
+    <ol type="a">
+      <li>Un ciclo serve a… <div class="scelte"><span>ripetere delle istruzioni</span><span>scegliere tra due strade</span><span>finire l'algoritmo</span></div></li>
+      <li>Una condizione è… <div class="scelte"><span>una domanda con risposta sì o no</span><span>un comando del robot</span><span>un errore</span></div></li>
+      <li>Nel diagramma di flusso la condizione si disegna con… <div class="scelte"><span>il rettangolo</span><span>il rombo</span><span>l'ovale</span></div></li>
+      <li>«RIPETI 5 VOLTE [ AVANTI ]» fa fare… <div class="scelte"><span>5 passi avanti</span><span>1 passo avanti</span><span>6 passi avanti</span></div></li>
+      <li>«SE piove ALLORA prendi l'ombrello». Se non piove… <div class="scelte"><span>prendi l'ombrello lo stesso</span><span>non prendi l'ombrello</span><span>ti fermi per sempre</span></div></li>
+      <li>Un ciclo che non finisce mai si chiama… <div class="scelte"><span>ciclo infinito</span><span>ciclo perfetto</span><span>condizione</span></div></li>
+    </ol>
+  </div>
+  <div class="es"><span class="num">2</span>
+    <div class="cons">Conta. Quante volte Granitino dice «grazie»? Quante azioni fa in tutto? <span class="punti">…/4</span></div>
+    <div class="due" style="align-items:center">
+      <div class="pseudo" style="margin:0"><span class="kw">RIPETI 4 VOLTE</span><div style="padding-left:6mm">servi una granita<br>di' «grazie»</div>di' «Chiuso!»</div>
+      <div><p class="sans" style="font-size:9.6pt;margin:0 0 1mm">«grazie»: <span class="spazio" style="min-width:14mm"></span></p><p class="sans" style="font-size:9.6pt;margin:0">azioni in tutto: <span class="spazio" style="min-width:14mm"></span></p></div>
+    </div>
+  </div>
+  <div class="es"><span class="num">3</span>
+    <div class="cons">Granitino parte dalla freccia e guarda a destra. Scrivi un programma che lo porti alla stella ★ usando <b>almeno un RIPETI</b>. <span class="punti">…/6</span></div>
+    <div class="due larga" style="align-items:start">
+      <svg class="griglia-robot" data-griglia="5x3" viewBox="0 0 52 32" width="56mm">
+        <g transform="translate(1,1)">
+          <path d="M2.5 25 H8 M5.5 22.5 L8 25 L5.5 27.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+          <text x="45" y="7.5" text-anchor="middle" font-size="7">★</text>
+        </g>
+      </svg>
+      <div><span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span></div>
+    </div>
+  </div>
+  <div class="es"><span class="num">4</span>
+    <div class="cons">Rispondi. Perché «RIPETI FINO A QUANDO c'è un muro davanti» è più utile di «RIPETI 4 VOLTE» quando il robot non conosce la stanza? <span class="punti">…/4</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">27</span></span></div>
+</section>
+
+<!-- ============ PAGINA 28 · mappa da completare e commissione ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="mappa">
+    <h3>Completa la mappa</h3>
+    <svg viewBox="0 0 170 58">
+      <rect x="50" y="2" width="70" height="12" class="pieno"/><text x="85" y="10" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">LE TRE STRUTTURE</text>
+      <path d="M85 14 V19 M25 19 H145 M25 19 V23 M85 19 V23 M145 19 V23" class="tratto" stroke-width=".6" fill="none"/>
+      <g font-size="4" font-weight="700" text-anchor="middle">
+        <rect x="3" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="25" y="29.5">SEQUENZA</text>
+        <rect x="63" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="85" y="29.5">…………</text>
+        <rect x="123" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="145" y="29.5">…………</text>
+      </g>
+      <g font-size="3.4" fill="#555" text-anchor="middle"><text x="25" y="38">che cosa fa?</text><text x="85" y="38">che cosa fa? parole chiave?</text><text x="145" y="38">che cosa fa? quale forma?</text></g>
+      <g stroke="#999" stroke-width=".4">
+        <path d="M5 44 H45 M5 50 H45 M65 44 H105 M65 50 H105 M65 56 H105 M125 44 H165 M125 50 H165 M125 56 H165"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="consegna" style="margin-top:5mm">
+    <h3>La commissione è consegnata!</h3>
+    <p>Granitino gira per la Bottega senza urtare niente e chiede a ognuno il gusto. Adesso deve imparare il <b>cortile della scuola</b>, dove si farà la festa. <b>Tocca a voi</b>, in gruppi da quattro.</p>
+    <div class="passo"><b>1</b><div><b>La pianta.</b> Disegnate su un foglio a quadretti il cortile (almeno 8 × 8 caselle) con il chiosco, tre tavoli e la porta della scuola.</div></div>
+    <div class="passo"><b>2</b><div><b>Il programma.</b> Scrivete il programma di Granitino: parte dal chiosco, porta una granita a ognuno dei tre tavoli e torna. Usate <b>almeno un ciclo</b> e <b>almeno una condizione</b>.</div></div>
+    <div class="passo"><b>3</b><div><b>Il collaudo.</b> Un altro gruppo esegue il programma con il dito sulla pianta, <b>alla lettera</b>, e segna ogni bug.</div></div>
+    <div class="passo"><b>4</b><div><b>La consegna.</b> Presentate pianta, programma e diagramma di flusso. Vince il programma più corto che funziona!</div></div>
+  </div>
+  <div class="con-figura" style="margin-top:4mm;align-items:flex-start">
+    <div>
+      <table class="autoval">
+        <tr><th>Come è andata?</th><th class="f">😀</th><th class="f">🙂</th><th class="f">😕</th></tr>
+        <tr><td>Riconosco sequenza, ciclo e condizione</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So usare RIPETI per accorciare un algoritmo</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So scrivere una condizione con SE … ALTRIMENTI</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So disegnare il rombo nel diagramma di flusso</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So riconoscere un ciclo infinito</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+      </table>
+    </div>
+    <img src="../figure/amira.png" style="height:52mm" alt="Amira">
+  </div>
+  <div class="box sap" style="margin-top:4mm">
+    <span class="tit">Nel prossimo capitolo</span>
+    <p>Per la festa Rocco vuole nascondere un <b>messaggio segreto</b> fatto solo di 0 e 1. Che cosa c'entrano i numeri con le lettere? Nel capitolo 3 scoprirai i <b>bit</b>, il sistema <b>binario</b> e la logica del <b>vero e falso</b>.</p>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>2.</b> Sequenze, cicli e condizioni <span class="num">28</span></span></div>
+</section>
+
+<script src="../../../sito/assets/vendor/qrcode.min.js"></script>
+<script>
+// griglie del robot: le caselle si disegnano qui (data-griglia="colonne x righe"), sotto muri e frecce
+document.querySelectorAll('svg[data-griglia]').forEach(function (s) {
+  var p = s.dataset.griglia.split('x'), g = s.querySelector('g'), primo = g.firstChild, ns = 'http://www.w3.org/2000/svg';
+  for (var y = 0; y < +p[1]; y++) for (var x = 0; x < +p[0]; x++) {
+    var r = document.createElementNS(ns, 'rect');
+    r.setAttribute('class', 'cella'); r.setAttribute('x', x * 10); r.setAttribute('y', y * 10); r.setAttribute('width', 10); r.setAttribute('height', 10);
+    g.insertBefore(r, primo);
+  }
+});
+// pose non ancora disegnate (data-posa): al loro posto un riquadro tratteggiato con il nome del file da fare
+function segnaposti() {
+  document.querySelectorAll('img[data-posa]').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    var d = document.createElement('div'); d.className = 'manca-posa'; d.style.cssText = im.style.cssText;
+    d.style.width = (parseFloat(im.style.height) * 0.45) + 'mm'; d.textContent = 'posa da fare: ' + im.dataset.posa;
+    im.replaceWith(d);
+  });
+}
+window.addEventListener('load', segnaposti);
+(function () {
+  var base = document.body.dataset.sito;
+  document.querySelectorAll('[data-qr]').forEach(function (el) {
+    new QRCode(el, { text: base + el.dataset.qr, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M, colorDark: '#000000', colorLight: '#ffffff' });
+  });
+})();
+</script>
+</body>
+</html>

@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pw = (string)($_POST['password'] ?? '');
             if (codice_prof() === '') $errore = 'La registrazione dei prof è chiusa.';
             elseif (!limite_ok('prof-reg:' . ip_client(), 10, 3600)) $errore = 'Troppi tentativi: riprova più tardi.';
-            elseif (!hash_equals(strtoupper(codice_prof()), strtoupper(trim((string)($_POST['codice'] ?? ''))))) $errore = 'Il codice per i prof non è giusto. Chiedilo a Vlad Editore.';
+            elseif (!hash_equals(strtoupper(codice_prof()), strtoupper(trim((string)($_POST['codice'] ?? ''))))) $errore = 'Il codice per i prof non è giusto. Chiedilo a ' . impost('nome_sito') . '.';
             elseif (mb_strlen($nome) < 2 || mb_strlen($nome) > 80) $errore = 'Scrivi il tuo nome (come vuoi farti chiamare).';
             elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errore = 'Email non valida.';
             elseif (strlen($pw) < 10) $errore = 'La password deve avere almeno 10 caratteri.';
@@ -117,7 +117,7 @@ if (!$p):
   <?php if ($errore): ?><p class="errore"><?= e($errore) ?></p><?php endif; ?>
   <form method="post" action="prof.php?a=<?= $reg ? 'registrati' : 'accedi' ?>" class="form-scuola"><?= csrf_campo() ?>
     <?php if ($reg): ?>
-      <p class="meta">Per registrarti serve il <b>codice per i prof</b> che ti ha dato Vlad Editore.</p>
+      <p class="meta">Per registrarti serve il <b>codice per i prof</b> che ti ha dato <?= e(impost('nome_sito')) ?>.</p>
       <label>Codice per i prof <input type="text" name="codice" required class="mono" autocomplete="off" value="<?= e($_POST['codice'] ?? '') ?>"></label>
       <label>Il tuo nome <small>(es. Prof. Rossi)</small><input type="text" name="nome" required maxlength="80" value="<?= e($_POST['nome'] ?? '') ?>"></label>
     <?php endif; ?>
@@ -136,8 +136,19 @@ $libri = db()->query("SELECT id, slug, titolo FROM libri WHERE sezione = 'scuola
 $titolo_libro = array_column($libri, 'titolo', 'id');
 $menu = function (string $att) use ($p) { ?>
   <div class="testata-studente"><div><h1>🍎 <?= e($p['nome']) ?></h1><p class="meta">Area prof · <?= e($p['email']) ?></p></div>
-    <p class="schede-mini"><a href="prof.php"<?= $att === 'home' ? ' class="att"' : '' ?>>Le mie classi</a><a href="prof.php?a=lavagna"<?= $att === 'lavagna' ? ' class="att"' : '' ?>>🎬 Video</a><a href="prof.php?a=soluzioni"<?= $att === 'soluzioni' ? ' class="att"' : '' ?>>Soluzioni</a><a href="prof.php?a=account"<?= $att === 'account' ? ' class="att"' : '' ?>>Account</a></p></div>
+    <p class="schede-mini"><a href="prof.php"<?= $att === 'home' ? ' class="att"' : '' ?>>Le mie classi</a><a href="prof.php?a=lavagna"<?= $att === 'lavagna' ? ' class="att"' : '' ?>>🎬 Video</a><a href="prof.php?a=soluzioni"<?= $att === 'soluzioni' ? ' class="att"' : '' ?>>Soluzioni</a><a href="prof.php?a=stampa"<?= $att === 'stampa' ? ' class="att"' : '' ?>>🖨 Stampa</a><a href="prof.php?a=account"<?= $att === 'account' ? ' class="att"' : '' ?>>Account</a></p></div>
 <?php };
+
+// ---------- PDF per la stampa (bianco e nero, solo prof) ----------
+if ($a === 'stampa'):
+    $menu('stampa');
+    $st = db()->query("SELECT slug, titolo, pdf_stampa FROM libri WHERE sezione = 'scuola' AND pdf_stampa != '' AND " . sql_visibile() . ' ORDER BY ordine, numero, id'); $da_stampare = $st->fetchAll(); ?>
+  <div class="pannello-scuola"><h2>🖨 PDF per la stampa</h2>
+    <p class="meta">Versione in <b>bianco e nero economica</b> dei libri: niente fondi colorati, poco inchiostro. È riservata ai prof: puoi stamparla e fotocopiarla per le tue classi. I QR code e i codici degli esercizi funzionano anche su carta.</p>
+    <?php if (!$da_stampare): ?><p class="meta">Per ora nessun libro ha la versione per la stampa.</p>
+    <?php else: ?><ul class="elenco-contenuti"><?php foreach ($da_stampare as $l): ?><li><a class="bottone arancio" href="stampa.php?s=<?= e($l['slug']) ?>">⬇ <?= e($l['titolo']) ?> · bianco e nero (PDF)</a></li><?php endforeach; ?></ul><?php endif; ?>
+  </div>
+<?php piede(); exit; endif;
 
 // ---------- soluzioni ----------
 if ($a === 'soluzioni'):

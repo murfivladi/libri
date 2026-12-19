@@ -1,0 +1,407 @@
+{
+ "versione": 1,
+ "esercizi": [
+  {
+   "codice": "BD-201",
+   "pagina": 21,
+   "titolo": "Vero o falso su sequenze e cicli",
+   "consegna": "Decidi se ogni frase è vera o falsa.",
+   "tipo": "vf",
+   "dati": {
+    "domande": [
+     {
+      "testo": "In una sequenza i passi si eseguono uno dopo l'altro.",
+      "vero": true,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Un ciclo serve a scegliere tra due strade.",
+      "vero": false,
+      "spiegazione": "Il ciclo RIPETE. Per scegliere serve la condizione."
+     },
+     {
+      "testo": "Il corpo del ciclo è l'insieme delle istruzioni che si ripetono.",
+      "vero": true,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Un'istruzione scritta dopo il ciclo si ripete anche lei.",
+      "vero": false,
+      "spiegazione": "Quello che sta fuori dal ciclo si fa una volta sola."
+     },
+     {
+      "testo": "In inglese il ciclo si chiama «loop».",
+      "vero": true,
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-202",
+   "pagina": 21,
+   "titolo": "Conta le ripetizioni",
+   "consegna": "RIPETI 4 VOLTE [ batti le mani, batti le mani, salta ], poi di' «Fatto!». Rispondi.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Quante volte batti le mani?",
+      "opzioni": [
+       "2",
+       "4",
+       "8",
+       "12"
+      ],
+      "giusta": 2,
+      "spiegazione": "2 volte a ogni giro × 4 giri = 8."
+     },
+     {
+      "testo": "Quante volte salti?",
+      "opzioni": [
+       "1",
+       "4",
+       "8"
+      ],
+      "giusta": 1,
+      "spiegazione": "Una volta a ogni giro."
+     },
+     {
+      "testo": "Quante volte dici «Fatto!»?",
+      "opzioni": [
+       "1",
+       "4",
+       "5"
+      ],
+      "giusta": 0,
+      "spiegazione": "«Fatto!» sta fuori dal ciclo: si dice una volta sola."
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-203",
+   "pagina": 21,
+   "titolo": "Accorcia con un ciclo",
+   "consegna": "Quale ciclo fa le stesse cose della sequenza AVANTI, AVANTI, DESTRA ripetuta 4 volte?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA, AVANTI, AVANTI, DESTRA",
+      "opzioni": [
+       "RIPETI 4 VOLTE [ AVANTI, DESTRA ]",
+       "RIPETI 4 VOLTE [ AVANTI, AVANTI, DESTRA ]",
+       "RIPETI 2 VOLTE [ AVANTI, AVANTI, DESTRA ]"
+      ],
+      "giusta": 1,
+      "spiegazione": "Lo schema che si ripete è AVANTI, AVANTI, DESTRA, e si ripete 4 volte."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-204",
+   "pagina": 21,
+   "titolo": "Dove arriva Granitino?",
+   "consegna": "Granitino parte in basso a sinistra e guarda a destra. Esegue: RIPETI 2 VOLTE [ AVANTI, AVANTI, SINISTRA, AVANTI ].",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "In quale casella arriva? (guarda la griglia a pagina 21)",
+      "opzioni": [
+       "A",
+       "B",
+       "C"
+      ],
+      "giusta": 1,
+      "spiegazione": "Primo giro: due a destra, gira verso l'alto, uno su. Secondo giro: guarda in alto, quindi sale di due, gira a sinistra e fa un passo: casella B."
+     }
+    ]
+   },
+   "livello": 3,
+   "extra": 0
+  },
+  {
+   "codice": "BD-205",
+   "pagina": 24,
+   "titolo": "Sequenza, ciclo o condizione?",
+   "consegna": "Trascina ogni frase nel gruppo giusto.",
+   "tipo": "gruppi",
+   "dati": {
+    "gruppi": [
+     {
+      "nome": "Sequenza",
+      "elementi": [
+       "Apri il quaderno, scrivi la data, scrivi il titolo.",
+       "Accendi il computer, poi apri il browser."
+      ]
+     },
+     {
+      "nome": "Ciclo",
+      "elementi": [
+       "Fai 10 piegamenti.",
+       "Mescola finché lo zucchero si scioglie."
+      ]
+     },
+     {
+      "nome": "Condizione",
+      "elementi": [
+       "Se piove, prendi l'ombrello.",
+       "Se il semaforo è rosso fermati, altrimenti attraversa."
+      ]
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-206",
+   "pagina": 24,
+   "titolo": "Segui la condizione",
+   "consegna": "SE il gusto è limone ALLORA granita al limone, ALTRIMENTI granita alla mandorla. Che cosa riceve ogni cliente?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Sara chiede «limone».",
+      "opzioni": [
+       "granita al limone",
+       "granita alla mandorla",
+       "niente"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Marco chiede «mandorla».",
+      "opzioni": [
+       "granita al limone",
+       "granita alla mandorla",
+       "niente"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Giulia chiede «gelsi».",
+      "opzioni": [
+       "granita al limone",
+       "granita alla mandorla",
+       "niente"
+      ],
+      "giusta": 1,
+      "spiegazione": "ALTRIMENTI prende TUTTO quello che non è limone: Giulia riceve la mandorla. Un bug! Serve un altro SE."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-207",
+   "pagina": 24,
+   "titolo": "Fino al muro",
+   "consegna": "Granitino parte dalla freccia e guarda a destra. Esegue: RIPETI FINO A QUANDO c'è un muro davanti [ AVANTI ].",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Quanti passi AVANTI fa? (guarda la griglia a pagina 24)",
+      "opzioni": [
+       "3",
+       "4",
+       "5"
+      ],
+      "giusta": 0,
+      "spiegazione": "Dopo 3 passi il muro è proprio davanti: il ciclo si ferma."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-208",
+   "pagina": 24,
+   "titolo": "Attraversare sulle strisce",
+   "consegna": "Metti i passi nell'ordine giusto con le frecce ↑ ↓.",
+   "tipo": "passi",
+   "dati": {
+    "sequenze": [
+     {
+      "titolo": "Algoritmo «Attraversare sulle strisce»",
+      "passi": [
+       "arriva sul marciapiede davanti alle strisce",
+       "aspetta fino a quando il semaforo dei pedoni è verde",
+       "controlla che le auto siano ferme",
+       "attraversa sulle strisce",
+       "sei dall'altra parte: continua a camminare"
+      ],
+      "spiegazione": "Prima aspetti il verde, poi controlli le auto, e solo allora attraversi."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-209",
+   "pagina": 26,
+   "titolo": "Dieci granite",
+   "consegna": "Premi ▶ Esegui. Poi cambia UN SOLO numero perché Granitino serva 10 granite (numero 1 … numero 10). Esegui di nuovo e premi Controlla.",
+   "tipo": "codice",
+   "dati": {
+    "linguaggio": "python",
+    "iniziale": "# Granitino serve 3 granite\nfor numero in range(1, 4):\n    print(\"Ecco la granita numero\", numero)\nprint(\"Finito!\")\n",
+    "soluzione": "# Granitino serve 10 granite\nfor numero in range(1, 11):\n    print(\"Ecco la granita numero\", numero)\nprint(\"Finito!\")\n",
+    "controlli": [
+     {
+      "tipo": "contiene_codice",
+      "valore": "for",
+      "messaggio": "Usi ancora il ciclo for.",
+      "aiuto": "Non scrivere dieci print: cambia il numero dentro range()."
+     },
+     {
+      "tipo": "uscita_uguale",
+      "valore": "Ecco la granita numero 1\nEcco la granita numero 2\nEcco la granita numero 3\nEcco la granita numero 4\nEcco la granita numero 5\nEcco la granita numero 6\nEcco la granita numero 7\nEcco la granita numero 8\nEcco la granita numero 9\nEcco la granita numero 10\nFinito!",
+      "messaggio": "Granitino serve le granite da 1 a 10, poi dice «Finito!».",
+      "aiuto": "range(1, 4) conta 1, 2, 3: si ferma PRIMA del secondo numero. Per arrivare a 10 che numero ti serve?"
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-210",
+   "pagina": 26,
+   "titolo": "La granita ai gelsi",
+   "consegna": "Nei «Dati da tastiera» c'è già «gelsi». Premi ▶ Esegui: Giulia riceve la mandorla! Aggiungi prima di else:\nelif gusto == \"gelsi\":\n    print(\"Ecco la granita ai gelsi!\")\nEsegui di nuovo e premi Controlla.",
+   "tipo": "codice",
+   "dati": {
+    "linguaggio": "python",
+    "ingresso": "gelsi",
+    "iniziale": "gusto = input(\"Che gusto vuoi? \")\nif gusto == \"limone\":\n    print(\"Ecco la granita al limone!\")\nelse:\n    print(\"Ecco la granita alla mandorla!\")\n",
+    "soluzione": "gusto = input(\"Che gusto vuoi? \")\nif gusto == \"limone\":\n    print(\"Ecco la granita al limone!\")\nelif gusto == \"gelsi\":\n    print(\"Ecco la granita ai gelsi!\")\nelse:\n    print(\"Ecco la granita alla mandorla!\")\n",
+    "controlli": [
+     {
+      "tipo": "uscita_contiene",
+      "valore": "Ecco la granita ai gelsi!",
+      "messaggio": "Chi chiede «gelsi» riceve la granita ai gelsi.",
+      "aiuto": "Controlla che nei «Dati da tastiera» ci sia gelsi, e che print sia spostato a destra di 4 spazi sotto elif."
+     },
+     {
+      "tipo": "contiene_codice",
+      "valore": "\"limone\"",
+      "messaggio": "Il limone c'è ancora.",
+      "aiuto": "Non cancellare il caso del limone: aggiungi il tuo."
+     },
+     {
+      "tipo": "contiene_codice",
+      "valore": "else",
+      "messaggio": "La mandorla (else) c'è ancora.",
+      "aiuto": "Lascia else alla fine: serve per tutti gli altri gusti."
+     }
+    ]
+   },
+   "livello": 3,
+   "extra": 0
+  },
+  {
+   "codice": "BD-211",
+   "pagina": 27,
+   "titolo": "Verifica: scegli la risposta giusta",
+   "consegna": "Scegli la risposta giusta.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Un ciclo serve a…",
+      "opzioni": [
+       "ripetere delle istruzioni",
+       "scegliere tra due strade",
+       "finire l'algoritmo"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Una condizione è…",
+      "opzioni": [
+       "una domanda con risposta sì o no",
+       "un comando del robot",
+       "un errore"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Nel diagramma di flusso la condizione si disegna con…",
+      "opzioni": [
+       "il rettangolo",
+       "il rombo",
+       "l'ovale"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "«RIPETI 5 VOLTE [ AVANTI ]» fa fare…",
+      "opzioni": [
+       "5 passi avanti",
+       "1 passo avanti",
+       "6 passi avanti"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "«SE piove ALLORA prendi l'ombrello». Se non piove…",
+      "opzioni": [
+       "prendi l'ombrello lo stesso",
+       "non prendi l'ombrello",
+       "ti fermi per sempre"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Un ciclo che non finisce mai si chiama…",
+      "opzioni": [
+       "ciclo infinito",
+       "ciclo perfetto",
+       "condizione"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-212",
+   "pagina": 26,
+   "titolo": "Palestra: disegna con i cicli",
+   "consegna": "Esegui il programma: disegna una scala di stelle. Prova a cambiare i numeri o il carattere \"*\" e inventa il tuo disegno.",
+   "tipo": "codice",
+   "dati": {
+    "linguaggio": "python",
+    "iniziale": "# Una scala di stelle\nfor riga in range(1, 6):\n    print(\"*\" * riga)\n",
+    "controlli": []
+   },
+   "livello": 3,
+   "extra": 1
+  }
+ ]
+}

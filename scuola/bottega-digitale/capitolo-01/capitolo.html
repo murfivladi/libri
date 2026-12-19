@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bottega Digitale · capitolo 1 · Che cos'è un algoritmo</title>
+<link rel="stylesheet" href="../stile.css">
+</head>
+<body data-parte="1" data-sito="https://vladinc.ru/libri/">
+
+<!-- ============ PAGINA 6 · apertura (sinistra) ============ -->
+<section class="pagina pari apertura">
+  <div class="testata">
+    <div class="parte">Parte 1 · Pensare come un computer</div>
+    <h1>Che cos'è un algoritmo</h1>
+    <p class="sotto">Una macchina fa esattamente quello che le dici. Proprio tutto.</p>
+    <span class="n">01</span>
+  </div>
+  <div class="scena">
+    <svg class="fondo" viewBox="0 0 210 104" preserveAspectRatio="none" aria-hidden="true">
+      <!-- muro con piastrelle di maiolica e finestra sul mare con l'Etna -->
+      <rect x="0" y="0" width="210" height="104" fill="#fbf7ef"/>
+      <g fill="none" stroke="#2c5fae" stroke-width=".5" opacity=".35">
+        <path d="M0 18h210M0 36h210M18 0v40M36 0v40M54 0v40M144 0v40M162 0v40M180 0v40M198 0v40"/>
+      </g>
+      <g opacity=".5"><circle cx="9" cy="9" r="4" fill="#f2b705"/><circle cx="27" cy="27" r="4" fill="#f2b705"/><circle cx="45" cy="9" r="4" fill="#f2b705"/>
+        <circle cx="153" cy="27" r="4" fill="#f2b705"/><circle cx="171" cy="9" r="4" fill="#f2b705"/><circle cx="189" cy="27" r="4" fill="#f2b705"/></g>
+      <rect x="66" y="6" width="70" height="44" fill="#bfe3ff" stroke="#6b4a2b" stroke-width="1.6"/>
+      <path d="M66 36 L92 18 L104 26 L114 20 L136 36 Z" fill="#8c8ba3"/><path d="M88 21 L92 18 L96 21 L93 23 Z" fill="#fff"/>
+      <rect x="66" y="36" width="70" height="14" fill="#3e8ed0"/>
+      <path d="M101 6v44M66 28h70" stroke="#6b4a2b" stroke-width="1.2"/>
+      <!-- mensole con piatti di ceramica e vecchio computer -->
+      <rect x="146" y="44" width="56" height="2" fill="#a9774a"/>
+      <circle cx="154" cy="38" r="6" fill="#f2b705" stroke="#2c5fae" stroke-width="1.2"/><circle cx="168" cy="38" r="6" fill="#fff" stroke="#e0383e" stroke-width="1.2"/>
+      <rect x="178" y="30" width="20" height="14" rx="1.5" fill="#d9d4c7" stroke="#555" stroke-width=".8"/><rect x="181" y="33" width="14" height="8" fill="#2a2d48"/>
+      <text x="183" y="39" font-family="monospace" font-size="4" fill="#7fd6ff">&gt;_</text>
+      <rect x="8" y="44" width="50" height="2" fill="#a9774a"/>
+      <rect x="12" y="33" width="10" height="11" fill="#6c4bd8"/><rect x="24" y="36" width="8" height="8" fill="#1f9d5c"/><rect x="34" y="30" width="6" height="14" fill="#f0782a"/>
+      <!-- banco da lavoro -->
+      <rect x="0" y="84" width="210" height="20" fill="#d7b48a"/><rect x="0" y="84" width="210" height="2.5" fill="#a9774a"/>
+    </svg>
+    <img data-posa="turi-chiede" src="../figure/turi-chiede.png" style="left:8mm;height:78mm" alt="Il signor Turi">
+    <img src="../figure/zia_pina.png" style="left:50mm;height:76mm" alt="Zia Pina">
+    <img src="../figure/rocco.png" style="left:86mm;height:72mm" alt="Rocco">
+    <img src="../figure/amira.png" style="left:111mm;height:67mm" alt="Amira">
+    <img src="../figure/nina.png" style="left:139mm;height:66mm" alt="Nina">
+    <img src="../figure/leo.png" style="left:164mm;height:61mm" alt="Leo">
+    <img src="../figure/bug.png" style="left:192mm;height:14mm;bottom:20mm" alt="Bug">
+    <div class="nuvola" style="left:8mm;top:4mm;max-width:52mm">Ho comprato un robot per servire le granite… ma combina solo disastri!</div>
+    <div class="nuvola dx" style="left:118mm;top:6mm;max-width:50mm">Il robot non è cattivo: gli servono istruzioni <b>precise</b>!</div>
+  </div>
+  <div class="intro">
+    <p>Sabato mattina, Taormina. Nella vecchia bottega di ceramiche di <b>Zia Pina</b> c'è un cartello nuovo: <b>BOTTEGA DIGITALE · siti, giochi e programmi su ordinazione</b>. Dentro lavorano quattro ragazzi: Nina, Rocco, Amira e Leo.</p>
+    <p style="margin:0">Entra il signor <b>Turi</b>, quello del chiosco delle granite in piazza. Ha comprato <b>Granitino</b>, un piccolo robot, ma il robot versa la granita sul pavimento, mette la brioche nel bicchiere e gira su se stesso. «Mi aiutate?» È la <b>prima commissione</b> della Bottega.</p>
+  </div>
+  <div class="obiettivi">
+    <h3>In questo capitolo impari a…</h3>
+    <div class="griglia">
+      <div><b>1</b>spiegare che cos'è un <u>algoritmo</u></div>
+      <div><b>2</b>riconoscere un algoritmo buono da uno sbagliato</div>
+      <div><b>3</b>scrivere istruzioni per un <u>esecutore</u></div>
+      <div><b>4</b>leggere e disegnare un <u>diagramma di flusso</u></div>
+    </div>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="num">6</span></div>
+</section>
+
+<!-- ============ PAGINA 7 · mappa e per cominciare ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="mappa">
+    <h3>La mappa del capitolo</h3>
+    <svg viewBox="0 0 170 66" aria-label="Mappa del capitolo">
+      <rect x="60" y="2" width="50" height="12" class="pieno"/>
+      <text x="85" y="10" text-anchor="middle" font-size="5.4" font-weight="800" fill="#fff">ALGORITMO</text>
+      <text x="85" y="19.5" text-anchor="middle" font-size="3.6" fill="#555">una sequenza di istruzioni per risolvere un problema</text>
+      <path d="M85 22 V27 M25 27 H145 M25 27 V31 M85 27 V31 M145 27 V31" class="tratto" stroke-width=".6" fill="none"/>
+      <rect x="3" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="25" y="38.5" text-anchor="middle" font-size="4.2" font-weight="700">deve essere…</text>
+      <rect x="63" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="85" y="38.5" text-anchor="middle" font-size="4.2" font-weight="700">lo esegue…</text>
+      <rect x="123" y="31" width="44" height="12" class="riempi tratto" stroke-width=".6"/><text x="145" y="38.5" text-anchor="middle" font-size="4.2" font-weight="700">si scrive con…</text>
+      <g font-size="3.8" fill="#333">
+        <text x="25" y="50" text-anchor="middle">preciso · finito</text><text x="25" y="55.5" text-anchor="middle">ordinato · eseguibile</text>
+        <text x="85" y="50" text-anchor="middle">un esecutore</text><text x="85" y="55.5" text-anchor="middle">(persona, robot, computer)</text>
+        <text x="145" y="50" text-anchor="middle">parole (pseudocodice)</text><text x="145" y="55.5" text-anchor="middle">disegni (diagramma di flusso)</text>
+        <text x="145" y="61" text-anchor="middle">linguaggi di programmazione</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="inizio" style="margin-top:6mm">per COMINCIARE <span>· senza computer</span></div>
+  <div class="con-figura">
+    <div>
+      <p><b>Il disegno dettato.</b> Lavorate in coppia, seduti schiena contro schiena. Uno dei due guarda la figura qui sotto e la <b>descrive solo a parole</b>, senza dire che cosa rappresenta. L'altro disegna su un foglio quello che sente, senza fare domande.</p>
+      <svg viewBox="0 0 60 40" width="58mm" style="display:block;margin:2mm 0 3mm" aria-label="Figura da dettare">
+        <rect x="8" y="16" width="24" height="18" fill="none" stroke="#222" stroke-width="1.2"/>
+        <path d="M6 17 L20 5 L34 17" fill="none" stroke="#222" stroke-width="1.2"/>
+        <circle cx="46" cy="10" r="5" fill="none" stroke="#222" stroke-width="1.2"/>
+        <rect x="17" y="24" width="6" height="10" fill="none" stroke="#222" stroke-width="1"/>
+        <path d="M2 34 H58" stroke="#222" stroke-width="1"/>
+      </svg>
+      <p>Poi confrontate i due disegni. Sono uguali? Dove sono diversi?</p>
+      <ol class="sans" style="font-size:10pt;margin:0;padding-left:5mm">
+        <li>Quali parole hanno aiutato chi disegnava?</li>
+        <li>Quali istruzioni erano poco chiare («un po' più in là», «piccolo»…)?</li>
+        <li>Riscrivete insieme le istruzioni in modo che <b>chiunque</b> possa fare lo stesso disegno.</li>
+      </ol>
+    </div>
+    <img src="../figure/nina.png" style="height:72mm" alt="Nina">
+  </div>
+  <div class="box pensa ha-chi">
+    <span class="tit">Pensa come un computer</span>
+    <p>Chi disegnava è stato il vostro <b>esecutore</b>: ha fatto <b>solo</b> quello che ha sentito. Un computer è un esecutore ancora più «obbediente»: non indovina, non immagina, non chiede. Per questo le istruzioni devono essere <b>perfette</b>.</p>
+    <img class="chi" src="../figure/rocco.png" alt="Rocco">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">7</span></span></div>
+</section>
+
+<!-- ============ PAGINA 8 · unità 1 ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">1</span><h2>Istruzioni per una macchina<small>Granitino non è stupido: è solo molto obbediente</small></h2></div>
+  <p>Leo apre Granitino con il cacciavite e trova la scheda con le istruzioni che il signor Turi gli ha dato. C'è scritto soltanto: <b>«Fai una granita con la brioche.»</b></p>
+  <p>Per una persona questa frase basta: sappiamo già che cosa fare, in che ordine, con quali oggetti. Il robot invece non lo sa. Non sa dove sono i bicchieri, quanta granita mettere, che la brioche va <b>sul piattino</b> e non dentro il bicchiere. Allora prova a caso… e combina disastri.</p>
+  <p>Amira scrive le istruzioni in un altro modo, <b>passo per passo</b>:</p>
+  <div class="pseudo">
+    <span class="kw">INIZIO</span>
+    <ol>
+      <li>prendi un bicchiere dalla pila</li>
+      <li>metti il bicchiere sotto la macchina della granita</li>
+      <li>premi il pulsante per 3 secondi</li>
+      <li>prendi una brioche dalla vetrina</li>
+      <li>metti la brioche sul piattino accanto al bicchiere</li>
+      <li>dai il bicchiere e il piattino al cliente</li>
+    </ol>
+    <span class="kw">FINE</span>
+  </div>
+  <p>Questa volta Granitino serve una granita perfetta. Le istruzioni di Amira sono un <b>algoritmo</b>.</p>
+  <div class="box def ha-chi">
+    <span class="tit">Definizione</span>
+    <p><span class="parola">Algoritmo</span> · una <b>sequenza finita di istruzioni precise</b>, in un <b>ordine</b> stabilito, che porta a <b>risolvere un problema</b> o a fare un compito.</p>
+    <p>Chi segue le istruzioni si chiama <b>esecutore</b>: può essere una persona, un robot o un computer.</p>
+    <img class="chi" src="../figure/zia_pina.png" alt="Zia Pina">
+  </div>
+  <h3 class="sotto">Gli algoritmi sono dappertutto</h3>
+  <p>Non servono solo ai computer. Una <b>ricetta</b> è un algoritmo per cucinare; le <b>istruzioni dei mattoncini</b> sono un algoritmo per costruire; anche il modo in cui fai una divisione in colonna è un algoritmo che hai imparato alle elementari. Ogni volta che segui dei passi in ordine per arrivare a un risultato, stai eseguendo un algoritmo.</p>
+  <div class="box sap ha-chi">
+    <span class="tit">Lo sapevi?</span>
+    <p>La parola <b>algoritmo</b> viene dal nome di <b>al-Khwārizmī</b>, un matematico che lavorava a Baghdad più di mille anni fa (circa nell'anno 820). I suoi libri spiegavano passo per passo come fare i calcoli, e arrivarono in Europa tradotti in latino. Anche la parola <i>algebra</i> viene da un suo libro.</p>
+    <img class="chi" src="../figure/leo.png" alt="Leo">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">8</span></span></div>
+</section>
+
+<!-- ============ PAGINA 9 · unità 2 ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">2</span><h2>Com'è fatto un buon algoritmo<small>quattro regole da controllare ogni volta</small></h2></div>
+  <p>Rocco, che gioca a scacchi e ama le regole, scrive alla lavagna della Bottega le quattro <b>qualità</b> che ogni algoritmo deve avere. Se ne manca anche una sola, l'esecutore si blocca o sbaglia.</p>
+  <table class="semplice">
+    <tr><th style="width:27mm">Qualità</th><th>Che cosa vuol dire</th><th style="width:52mm">Esempio sbagliato</th></tr>
+    <tr><td><b>Precisa</b></td><td>Ogni istruzione ha <b>un solo significato</b>: nessun dubbio su che cosa fare.</td><td>«metti <i>un po'</i> di granita»</td></tr>
+    <tr><td><b>Finita</b></td><td>Le istruzioni sono un numero limitato e prima o poi si arriva alla <b>fine</b>.</td><td>«continua a servire granite» (fino a quando?)</td></tr>
+    <tr><td><b>Ordinata</b></td><td>I passi sono in un <b>ordine</b> preciso: prima uno, poi l'altro.</td><td>«dai il bicchiere al cliente» prima di riempirlo</td></tr>
+    <tr><td><b>Eseguibile</b></td><td>L'esecutore è <b>capace</b> di fare ogni istruzione.</td><td>«vola sul tetto a prendere i limoni»</td></tr>
+  </table>
+  <p>C'è poi un'altra cosa importante: un algoritmo <b>parte da qualcosa</b> e <b>arriva a qualcosa</b>. Quello che entra si chiama <b>input</b> (in italiano: <i>dati in ingresso</i>), quello che esce si chiama <b>output</b> (<i>risultato</i>).</p>
+  <div class="due" style="align-items:center">
+    <svg viewBox="0 0 100 30" aria-label="Input, algoritmo, output">
+      <rect x="1" y="9" width="24" height="12" class="riempi tratto" stroke-width=".7"/><text x="13" y="14.3" text-anchor="middle" font-size="3.1" font-family="Inter">bicchiere,</text><text x="13" y="18.3" text-anchor="middle" font-size="3.1" font-family="Inter">granita, brioche</text><text x="13" y="27" text-anchor="middle" font-size="3.4" font-weight="800" font-family="Inter" class="testo-p">INPUT</text>
+      <path d="M26 15 H35" class="tratto" stroke-width="1" marker-end="url(#f)"/>
+      <rect x="37" y="7" width="26" height="16" class="pieno"/><text x="50" y="16.4" text-anchor="middle" font-size="3.6" font-weight="800" fill="#fff" font-family="Inter">ALGORITMO</text>
+      <path d="M64 15 H73" class="tratto" stroke-width="1" marker-end="url(#f)"/>
+      <rect x="75" y="9" width="24" height="12" class="riempi tratto" stroke-width=".7"/><text x="87" y="16.3" text-anchor="middle" font-size="3.1" font-family="Inter">granita servita</text><text x="87" y="27" text-anchor="middle" font-size="3.4" font-weight="800" font-family="Inter" class="testo-p">OUTPUT</text>
+      <defs><marker id="f" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#555"/></marker></defs>
+    </svg>
+    <p class="sans" style="font-size:9.6pt;margin:0">Nella divisione in colonna l'<b>input</b> sono due numeri, l'<b>output</b> è il risultato. In un navigatore l'input è dove sei e dove vuoi andare, l'output è la strada.</p>
+  </div>
+  <div class="box bug ha-chi">
+    <span class="tit">Trova il bug!</span>
+    <p>Un <b>bug</b> è un errore in un algoritmo o in un programma. Questo è l'algoritmo che il signor Turi aveva scritto per lavare i bicchieri. Dov'è l'errore?</p>
+    <div class="pseudo" style="margin:1.5mm 0;background:#fff"><ol><li>prendi un bicchiere sporco</li><li>asciugalo con il panno</li><li>mettilo sotto l'acqua con il sapone</li><li>rimettilo nella pila</li></ol></div>
+    <p class="sans" style="font-size:9.4pt">Bug dice: «Bzz! Il passo 2 e il passo 3 sono <b>nell'ordine sbagliato</b>: il bicchiere torna bagnato nella pila. L'algoritmo non è <b>ordinato</b>.»</p>
+    <img class="chi" src="../figure/bug.png" style="height:20mm" alt="Bug">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">9</span></span></div>
+</section>
+
+<!-- ============ PAGINA 10 · esercizi unità 1-2 ============ -->
+<section class="pagina pari esercizi">
+  <div class="pixel"></div>
+  <div class="esercizi-tit">ESERCIZI <span>· unità 1 e 2</span></div>
+
+  <div class="es"><span class="num">1</span>
+    <span class="digitale"><span>online<b>BD-101</b></span><span class="qr" data-qr="apri.php?c=BD-101"></span></span>
+    <div class="cons">Vero o falso? <span class="liv">●<i>●●</i></span></div>
+    <div class="vf">
+      <span class="q">a. Un algoritmo può avere istruzioni infinite.</span>
+      <span class="q">b. Una ricetta di cucina è un algoritmo.</span>
+      <span class="q">c. Il computer capisce da solo che cosa volevi dire.</span>
+      <span class="q">d. L'esecutore può essere anche una persona.</span>
+      <span class="q">e. In un algoritmo l'ordine dei passi non conta.</span>
+      <span class="q">f. Un bug è un errore in un algoritmo o in un programma.</span>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">2</span>
+    <span class="digitale"><span>online<b>BD-102</b></span><span class="qr" data-qr="apri.php?c=BD-102"></span></span>
+    <div class="cons">È un algoritmo? Segna con una crocetta quelli che lo sono. <span class="liv">●<i>●●</i></span></div>
+    <div class="scelte" style="display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm">
+      <span>le istruzioni per montare un armadio</span><span>una poesia sul mare</span>
+      <span>i passi per fare la divisione in colonna</span><span>la foto di una granita</span>
+      <span>la ricetta della pasta alla Norma</span><span>le regole per allacciare le scarpe</span>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">3</span>
+    <span class="digitale"><span>online<b>BD-103</b></span><span class="qr" data-qr="apri.php?c=BD-103"></span></span>
+    <div class="cons">Rimetti in ordine i passi: scrivi i numeri da 1 a 5 nei quadratini. <span class="liv">●●<i>●</i></span></div>
+    <p style="margin:0 0 1.5mm">Algoritmo «Lavarsi i denti».</p>
+    <div class="passi"><div>sciacqua la bocca con l'acqua</div><div>prendi lo spazzolino e il dentifricio</div><div>spazzola i denti per due minuti</div><div>metti il dentifricio sullo spazzolino</div><div>lava lo spazzolino e rimettilo a posto</div></div>
+  </div>
+
+  <div class="es"><span class="num">4</span>
+    <span class="digitale"><span>online<b>BD-104</b></span><span class="qr" data-qr="apri.php?c=BD-104"></span></span>
+    <div class="cons">Quale qualità manca? Scegli tra <i>precisa, finita, ordinata, eseguibile</i>. <span class="liv">●●<i>●</i></span></div>
+    <ol type="a">
+      <li>«Aggiungi zucchero quanto basta.» → <span class="spazio"></span></li>
+      <li>«Ripeti: salta sul posto.» (senza dire quando fermarsi) → <span class="spazio"></span></li>
+      <li>«Robot, prepara il caffè leggendo nel pensiero del cliente.» → <span class="spazio"></span></li>
+      <li>«Chiudi la porta. Esci dalla stanza.» → <span class="spazio"></span></li>
+    </ol>
+  </div>
+
+  <div class="es"><span class="num">5</span>
+    <div class="cons">Scrivi tu. Scrivi un algoritmo di <b>almeno 6 passi</b> per preparare lo zaino per la scuola. Poi fallo leggere a un compagno: riesce a seguirlo senza fare domande? <span class="liv">●●●</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">10</span></span></div>
+</section>
+
+<!-- ============ PAGINA 11 · unità 3 ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">3</span><h2>L'esecutore e il suo linguaggio<small>ogni macchina capisce solo poche parole</small></h2></div>
+  <p>Leo scopre una cosa importante nel manuale di Granitino: il robot non capisce l'italiano. Capisce solo <b>cinque comandi</b>. Sono le sue <b>istruzioni elementari</b>, cioè le azioni più semplici che sa fare da solo.</p>
+  <table class="semplice">
+    <tr><th style="width:40mm">Comando</th><th>Che cosa fa Granitino</th></tr>
+    <tr><td><code>AVANTI</code></td><td>va avanti di <b>una casella</b> nella direzione in cui guarda</td></tr>
+    <tr><td><code>DESTRA</code> / <code>SINISTRA</code></td><td>gira di un quarto di giro sul posto (non si sposta)</td></tr>
+    <tr><td><code>PRENDI</code></td><td>prende l'oggetto che c'è nella sua casella</td></tr>
+    <tr><td><code>LASCIA</code></td><td>lascia l'oggetto che ha in mano nella sua casella</td></tr>
+  </table>
+  <p>Con questi comandi bisogna scrivere ogni algoritmo. Il pavimento del chiosco è diviso in caselle: Granitino parte dalla casella con la freccia e guarda verso destra.</p>
+  <div class="due larga" style="align-items:start">
+    <svg class="griglia-robot" viewBox="0 0 62 32" aria-label="Pavimento del chiosco">
+      <g transform="translate(1,1)">
+        <rect class="cella" x="0" y="0" width="10" height="10"/><rect class="cella" x="10" y="0" width="10" height="10"/><rect class="cella" x="20" y="0" width="10" height="10"/><rect class="cella" x="30" y="0" width="10" height="10"/><rect class="cella" x="40" y="0" width="10" height="10"/><rect class="cella" x="50" y="0" width="10" height="10"/>
+        <rect class="cella" x="0" y="10" width="10" height="10"/><rect class="cella" x="10" y="10" width="10" height="10"/><rect class="cella" x="20" y="10" width="10" height="10"/><rect class="cella" x="30" y="10" width="10" height="10"/><rect class="cella" x="40" y="10" width="10" height="10"/><rect class="cella" x="50" y="10" width="10" height="10"/>
+        <rect class="cella" x="0" y="20" width="10" height="10"/><rect class="cella" x="10" y="20" width="10" height="10"/><rect class="cella" x="20" y="20" width="10" height="10"/><rect class="cella" x="30" y="20" width="10" height="10"/><rect class="cella" x="40" y="20" width="10" height="10"/><rect class="cella" x="50" y="20" width="10" height="10"/>
+        <rect class="muro" x="20" y="10" width="10" height="10"/>
+        <path d="M2.5 25 H8 M5.5 22.5 L8 25 L5.5 27.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+        <text x="35" y="27.5" text-anchor="middle" font-size="7">🍋</text>
+        <text x="55" y="7.5" text-anchor="middle" font-size="7">🥤</text>
+      </g>
+    </svg>
+    <div>
+      <p class="sans" style="font-size:9.6pt;margin-bottom:1.5mm"><b>Problema:</b> portare il limone 🍋 nella casella del bicchiere 🥤. La casella nera è il frigorifero: non si può attraversare.</p>
+      <div class="pseudo" style="margin:0"><ol><li>AVANTI</li><li>AVANTI</li><li>AVANTI</li><li>PRENDI</li><li>SINISTRA</li><li>AVANTI</li><li>AVANTI</li><li>DESTRA</li><li>AVANTI</li><li>AVANTI</li><li>LASCIA</li></ol></div>
+    </div>
+  </div>
+  <p style="margin-top:3mm">Prova a seguire l'algoritmo con il dito sulla griglia. Funziona? Esistono anche <b>altri algoritmi</b> che risolvono lo stesso problema: per esempio uno più corto. Spesso i programmatori cercano l'algoritmo <b>più semplice</b> o <b>più veloce</b>.</p>
+  <div class="box def ha-chi">
+    <span class="tit">Definizione</span>
+    <p><span class="parola">Linguaggio</span> · l'insieme delle istruzioni che un esecutore capisce. Un <b>programma</b> è un algoritmo scritto nel linguaggio di un computer: per esempio Python o JavaScript, che imparerai in questo libro.</p>
+    <img class="chi" src="../figure/zia_pina.png" alt="Zia Pina">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">11</span></span></div>
+</section>
+
+<!-- ============ PAGINA 12 · unità 4 ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="unita"><span class="n">4</span><h2>Il diagramma di flusso<small>un algoritmo si può anche disegnare</small></h2></div>
+  <p>Nina preferisce disegnare. «Le liste sono noiose», dice, «io l'algoritmo lo faccio vedere!» E disegna un <b>diagramma di flusso</b>: un disegno fatto di <b>forme</b> collegate da <b>frecce</b>. Le frecce mostrano l'ordine in cui si fanno i passi.</p>
+  <div class="due larga">
+    <div>
+      <h3 class="sotto" style="margin-top:0">Le forme da sapere</h3>
+      <table class="semplice">
+        <tr><td style="width:24mm"><svg viewBox="0 0 30 12" width="20mm"><rect x="1" y="1" width="28" height="10" rx="5" class="riempi tratto" stroke-width=".8"/></svg></td><td><b>Ovale</b>: INIZIO e FINE. C'è un solo inizio.</td></tr>
+        <tr><td><svg viewBox="0 0 30 12" width="20mm"><rect x="1" y="1" width="28" height="10" class="riempi tratto" stroke-width=".8"/></svg></td><td><b>Rettangolo</b>: un'<b>azione</b> da fare («prendi un bicchiere»).</td></tr>
+        <tr><td><svg viewBox="0 0 30 12" width="20mm"><path d="M6 1 H29 L24 11 H1 Z" class="riempi tratto" stroke-width=".8"/></svg></td><td><b>Parallelogramma</b>: <b>input</b> o <b>output</b> (dati che entrano o escono, per esempio «leggi l'ordine del cliente»).</td></tr>
+        <tr><td><svg viewBox="0 0 30 12" width="20mm"><path d="M15 .5 L29 6 L15 11.5 L1 6 Z" class="riempi tratto" stroke-width=".8"/></svg></td><td><b>Rombo</b>: una <b>domanda</b> con risposta sì o no. La vedrai bene nel capitolo 2.</td></tr>
+        <tr><td><svg viewBox="0 0 30 12" width="20mm"><path d="M3 6 H26 M22 3 L26 6 L22 9" stroke="#333" stroke-width="1" fill="none"/></svg></td><td><b>Freccia</b>: dice qual è il passo successivo.</td></tr>
+      </table>
+      <div class="box design ha-chi" style="margin-top:5mm">
+        <span class="tit">Occhio al design</span>
+        <p>Un diagramma si legge <b>dall'alto in basso</b>. Usa frecce dritte, scrivi poche parole in ogni forma e non incrociare le frecce: chi lo legge deve capirlo in un attimo.</p>
+        <img class="chi" src="../figure/nina.png" alt="Nina">
+      </div>
+    </div>
+    <svg viewBox="0 0 60 150" aria-label="Diagramma di flusso della granita" style="width:100%">
+      <defs><marker id="f2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#333"/></marker></defs>
+      <g font-family="Inter" font-size="4.1" text-anchor="middle">
+        <rect x="15" y="2" width="30" height="10" rx="5" class="riempi tratto" stroke-width=".8"/><text x="30" y="8.4" font-weight="800">INIZIO</text>
+        <path d="M30 12 V18" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <path d="M9 19 H56 L51 31 H4 Z" class="riempi tratto" stroke-width=".8"/><text x="30" y="24">leggi l'ordine</text><text x="30" y="28.6">del cliente</text>
+        <path d="M30 31 V37" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <rect x="5" y="38" width="50" height="11" class="riempi tratto" stroke-width=".8"/><text x="30" y="44.8">prendi un bicchiere</text>
+        <path d="M30 49 V55" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <rect x="5" y="56" width="50" height="13" class="riempi tratto" stroke-width=".8"/><text x="30" y="61.5">riempilo con la granita</text><text x="30" y="66.2">scelta dal cliente</text>
+        <path d="M30 69 V75" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <rect x="5" y="76" width="50" height="13" class="riempi tratto" stroke-width=".8"/><text x="30" y="81.5">metti la brioche</text><text x="30" y="86.2">sul piattino</text>
+        <path d="M30 89 V95" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <path d="M9 96 H56 L51 108 H4 Z" class="riempi tratto" stroke-width=".8"/><text x="30" y="101">servi e di'</text><text x="30" y="105.6">«Buona colazione!»</text>
+        <path d="M30 108 V114" stroke="#333" stroke-width=".7" marker-end="url(#f2)"/>
+        <rect x="15" y="115" width="30" height="10" rx="5" class="riempi tratto" stroke-width=".8"/><text x="30" y="121.4" font-weight="800">FINE</text>
+      </g>
+      <image href="../figure/bug.png" x="40" y="128" width="16" height="20"/>
+    </svg>
+  </div>
+  <p style="margin-top:2mm">Pseudocodice e diagramma di flusso dicono <b>la stessa cosa</b> in due modi: uno con le parole, l'altro con un disegno. Il <b>pseudocodice</b> è un modo di scrivere gli algoritmi con parole semplici, a metà tra l'italiano e un linguaggio di programmazione.</p>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">12</span></span></div>
+</section>
+
+<!-- ============ PAGINA 13 · esercizi unità 3-4 ============ -->
+<section class="pagina dispari esercizi">
+  <div class="pixel"></div>
+  <div class="esercizi-tit">ESERCIZI <span>· unità 3 e 4</span></div>
+
+  <div class="es"><span class="num">6</span>
+    <span class="digitale"><span>online<b>BD-105</b></span><span class="qr" data-qr="apri.php?c=BD-105"></span></span>
+    <div class="cons">Granitino parte dalla freccia e guarda a destra. Dove arriva? Segui i comandi e fai una ✗ nella casella finale. <span class="liv">●<i>●●</i></span></div>
+    <div class="due larga" style="align-items:center">
+      <svg class="griglia-robot" viewBox="0 0 52 42" width="62mm">
+        <g transform="translate(1,1)">
+          <rect class="cella" x="0" y="0" width="10" height="10"/><rect class="cella" x="10" y="0" width="10" height="10"/><rect class="cella" x="20" y="0" width="10" height="10"/><rect class="cella" x="30" y="0" width="10" height="10"/><rect class="cella" x="40" y="0" width="10" height="10"/><rect class="cella" x="0" y="10" width="10" height="10"/><rect class="cella" x="10" y="10" width="10" height="10"/><rect class="cella" x="20" y="10" width="10" height="10"/><rect class="cella" x="30" y="10" width="10" height="10"/><rect class="cella" x="40" y="10" width="10" height="10"/><rect class="cella" x="0" y="20" width="10" height="10"/><rect class="cella" x="10" y="20" width="10" height="10"/><rect class="cella" x="20" y="20" width="10" height="10"/><rect class="cella" x="30" y="20" width="10" height="10"/><rect class="cella" x="40" y="20" width="10" height="10"/><rect class="cella" x="0" y="30" width="10" height="10"/><rect class="cella" x="10" y="30" width="10" height="10"/><rect class="cella" x="20" y="30" width="10" height="10"/><rect class="cella" x="30" y="30" width="10" height="10"/><rect class="cella" x="40" y="30" width="10" height="10"/>
+          <path d="M2.5 35 H8 M5.5 32.5 L8 35 L5.5 37.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+          <g font-size="4" fill="#888" font-family="Inter"><text x="44" y="5">A</text><text x="24" y="15">B</text><text x="34" y="5">C</text></g>
+        </g>
+      </svg>
+      <div class="pseudo" style="margin:0">AVANTI, AVANTI, AVANTI, SINISTRA, AVANTI, AVANTI, AVANTI<br><span class="sans" style="font-size:9pt">Arriva nella casella: A ☐ &nbsp; B ☐ &nbsp; C ☐</span></div>
+    </div>
+  </div>
+
+  <div class="es"><span class="num">7</span>
+    <span class="digitale"><span>online<b>BD-106</b></span><span class="qr" data-qr="apri.php?c=BD-106"></span></span>
+    <div class="cons">Collega ogni forma del diagramma di flusso al suo significato. <span class="liv">●<i>●●</i></span></div>
+    <table class="semplice" style="width:auto">
+      <tr><td>ovale ●</td><td style="width:20mm"></td><td>● una domanda (sì / no)</td></tr>
+      <tr><td>rettangolo ●</td><td></td><td>● inizio o fine</td></tr>
+      <tr><td>rombo ●</td><td></td><td>● dati che entrano o escono</td></tr>
+      <tr><td>parallelogramma ●</td><td></td><td>● un'azione da fare</td></tr>
+    </table>
+  </div>
+
+  <div class="es"><span class="num">8</span>
+    <span class="digitale"><span>online<b>BD-107</b></span><span class="qr" data-qr="apri.php?c=BD-107"></span></span>
+    <div class="cons">Il comando nuovo. Leo insegna a Granitino il comando <code>INDIETRO</code>. Quale di questi algoritmi riporta Granitino nella casella di partenza, guardando ancora a destra? <span class="liv">●●<i>●</i></span></div>
+    <ol type="a" class="pseudo" style="padding-left:9mm">
+      <li>AVANTI, AVANTI, DESTRA, DESTRA, AVANTI, AVANTI</li>
+      <li>AVANTI, AVANTI, INDIETRO, INDIETRO</li>
+      <li>AVANTI, DESTRA, AVANTI, DESTRA</li>
+    </ol>
+  </div>
+
+  <div class="es"><span class="num">9</span>
+    <div class="cons">Disegna tu. Sul quaderno, trasforma in diagramma di flusso l'algoritmo «Lavarsi i denti» dell'esercizio 3. Usa le forme giuste. <span class="liv">●●<i>●</i></span></div>
+  </div>
+
+  <div class="es"><span class="num">10</span>
+    <div class="cons">Sfida di Rocco. Nella griglia di pagina 11 scrivi un algoritmo <b>più corto</b> di quello di Amira (meno di 11 comandi) che porti il limone al bicchiere. <span class="liv">●●●</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">13</span></span></div>
+</section>
+
+<!-- ============ PAGINA 14 · laboratorio ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="lab">
+    <div class="lab-tit">Laboratorio · Il robot umano</div>
+    <p class="sans" style="font-size:9.8pt">Attività in palestra o in corridoio, a gruppi di tre. Serve: nastro adesivo di carta, un oggetto qualunque (un astuccio è il «limone»), un foglio.</p>
+    <div class="passo"><b>1</b><div>Con il nastro fate sul pavimento una griglia di <b>5 × 5 caselle</b>, grandi come un passo. Mettete il «limone» in una casella e un «frigorifero» (uno zaino) in un'altra.</div></div>
+    <div class="passo"><b>2</b><div>Decidete i ruoli: il <b>programmatore</b> scrive l'algoritmo sul foglio con i comandi AVANTI, DESTRA, SINISTRA, PRENDI, LASCIA; il <b>robot</b> esegue; il <b>controllore</b> controlla che il robot faccia <b>solo</b> quello che c'è scritto.</div></div>
+    <div class="passo"><b>3</b><div>Il robot esegue i comandi a voce alta, uno alla volta. Se sbatte contro il frigorifero o si ferma nel posto sbagliato… avete trovato un <b>bug</b>!</div></div>
+    <div class="passo"><b>4</b><div>Correggete l'algoritmo e riprovate. Poi scambiatevi i ruoli.</div></div>
+  </div>
+
+  <div class="inizio">Uno sguardo al codice <span>· anteprima della Parte 4</span></div>
+  <div class="con-figura">
+    <div>
+      <p>Amira non resiste: scrive l'algoritmo della granita in <b>Python</b>, un vero linguaggio di programmazione. Ogni riga con <code>print</code> fa comparire una frase sullo schermo. Non serve ancora capire tutto: guarda come ogni passo diventa <b>una riga</b> di codice.</p>
+      <div class="codice"><span class="lingua">python</span><span class="riga"><span class="c"># Algoritmo di Granitino</span></span><span class="riga"><span class="f">print</span>(<span class="s">"Prendo un bicchiere"</span>)</span><span class="riga"><span class="f">print</span>(<span class="s">"Riempio il bicchiere di granita"</span>)</span><span class="riga"><span class="f">print</span>(<span class="s">"Metto la brioche sul piattino"</span>)</span><span class="riga"><span class="f">print</span>(<span class="s">"Buona colazione!"</span>)</span></div>
+      <div class="uscita">Prendo un bicchiere<br>Riempio il bicchiere di granita<br>Metto la brioche sul piattino<br>Buona colazione!</div>
+    </div>
+    <img src="../figure/amira.png" style="height:70mm" alt="Amira">
+  </div>
+  <div class="es" style="margin-top:2mm"><span class="num">11</span>
+    <span class="digitale"><span>prova<b>BD-108</b></span><span class="qr" data-qr="apri.php?c=BD-108"></span></span>
+    <div class="cons">Al computer. Inquadra il QR (o scrivi il codice <b>BD-108</b> sul sito): si apre il programma di Amira. Premi <b>▶ Esegui</b>, poi aggiungi una riga che fa dire a Granitino <code>"Torno al lavoro"</code> alla fine. <span class="liv">●●<i>●</i></span></div>
+  </div>
+  <div class="box app ha-chi">
+    <span class="tit">PER approfondire</span>
+    <p>Gli algoritmi decidono tante cose della tua giornata: il <b>navigatore</b> calcola la strada più veloce, un <b>motore di ricerca</b> sceglie quali pagine mostrarti per prime, un'app di video decide quale video proporti dopo. Anche l'<b>intelligenza artificiale</b> funziona grazie ad algoritmi scritti da persone. Per questo è utile sapere come sono fatti: per usarli bene e non farsi usare da loro.</p>
+    <img class="chi" src="../figure/amira.png" alt="Amira">
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">14</span></span></div>
+</section>
+
+<!-- ============ PAGINA 15 · verifica ============ -->
+<section class="pagina dispari">
+  <div class="pixel"></div>
+  <div class="verifica-tit"><span>VERIFICA FINALE</span><span>…/20</span></div>
+  <div class="es"><span class="num">1</span>
+    <span class="digitale"><span>online<b>BD-109</b></span><span class="qr" data-qr="apri.php?c=BD-109"></span></span>
+    <div class="cons">Scegli la risposta giusta. <span class="punti">…/6</span></div>
+    <ol type="a">
+      <li>Un algoritmo è… <div class="scelte"><span>un tipo di computer</span><span>una sequenza di istruzioni per risolvere un problema</span><span>un gioco</span></div></li>
+      <li>Chi esegue un algoritmo si chiama… <div class="scelte"><span>esecutore</span><span>programmatore</span><span>input</span></div></li>
+      <li>Nel diagramma di flusso l'azione si disegna con… <div class="scelte"><span>l'ovale</span><span>il rombo</span><span>il rettangolo</span></div></li>
+      <li>I dati che entrano in un algoritmo sono… <div class="scelte"><span>l'output</span><span>l'input</span><span>il bug</span></div></li>
+      <li>«Metti un po' di sale» non va bene perché l'istruzione non è… <div class="scelte"><span>precisa</span><span>finita</span><span>eseguibile</span></div></li>
+      <li>Un programma è… <div class="scelte"><span>un disegno</span><span>un algoritmo scritto in un linguaggio per computer</span><span>un errore</span></div></li>
+    </ol>
+  </div>
+  <div class="es"><span class="num">2</span>
+    <div class="cons">Trova il bug e correggilo. Algoritmo «Telefonare alla nonna». <span class="punti">…/4</span></div>
+    <div class="pseudo" style="margin:0 0 1.5mm"><ol><li>parla con la nonna</li><li>prendi il telefono</li><li>cerca il numero della nonna</li><li>premi il pulsante verde</li><li>saluta e chiudi</li></ol></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="es"><span class="num">3</span>
+    <div class="cons">Granitino parte dalla freccia, guarda a destra. Scrivi l'algoritmo per portargli il bicchiere 🥤 nella casella della stella ★. <span class="punti">…/6</span></div>
+    <div class="due larga" style="align-items:start">
+      <svg class="griglia-robot" viewBox="0 0 42 32" width="52mm">
+        <g transform="translate(1,1)">
+          <rect class="cella" x="0" y="0" width="10" height="10"/><rect class="cella" x="10" y="0" width="10" height="10"/><rect class="cella" x="20" y="0" width="10" height="10"/><rect class="cella" x="30" y="0" width="10" height="10"/><rect class="cella" x="0" y="10" width="10" height="10"/><rect class="cella" x="10" y="10" width="10" height="10"/><rect class="cella" x="20" y="10" width="10" height="10"/><rect class="cella" x="30" y="10" width="10" height="10"/><rect class="cella" x="0" y="20" width="10" height="10"/><rect class="cella" x="10" y="20" width="10" height="10"/><rect class="cella" x="20" y="20" width="10" height="10"/><rect class="cella" x="30" y="20" width="10" height="10"/>
+          <rect class="muro" x="10" y="10" width="10" height="10"/>
+          <path d="M2.5 25 H8 M5.5 22.5 L8 25 L5.5 27.5" stroke="#1f6fd1" stroke-width="1.2" fill="none"/>
+          <text x="25" y="27.5" text-anchor="middle" font-size="7">🥤</text>
+          <text x="35" y="7.5" text-anchor="middle" font-size="7">★</text>
+        </g>
+      </svg>
+      <div><span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span></div>
+    </div>
+  </div>
+  <div class="es"><span class="num">4</span>
+    <div class="cons">Rispondi. Perché un computer ha bisogno di istruzioni più precise di quelle che daresti a un amico? <span class="punti">…/4</span></div>
+    <span class="riga-scrivi"></span><span class="riga-scrivi"></span><span class="riga-scrivi"></span>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">15</span></span></div>
+</section>
+
+<!-- ============ PAGINA 16 · mappa da completare e commissione ============ -->
+<section class="pagina pari">
+  <div class="pixel"></div>
+  <div class="mappa">
+    <h3>Completa la mappa</h3>
+    <svg viewBox="0 0 170 58">
+      <rect x="60" y="2" width="50" height="12" class="pieno"/><text x="85" y="10" text-anchor="middle" font-size="5.4" font-weight="800" fill="#fff">ALGORITMO</text>
+      <path d="M85 14 V19 M25 19 H145 M25 19 V23 M85 19 V23 M145 19 V23" class="tratto" stroke-width=".6" fill="none"/>
+      <g font-size="4" font-weight="700" text-anchor="middle">
+        <rect x="3" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="25" y="29.5">4 qualità</text>
+        <rect x="63" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="85" y="29.5">chi lo esegue</text>
+        <rect x="123" y="23" width="44" height="10" class="riempi tratto" stroke-width=".6"/><text x="145" y="29.5">come si scrive</text>
+      </g>
+      <g stroke="#999" stroke-width=".4">
+        <path d="M5 40 H45 M5 46 H45 M5 52 H45 M65 40 H105 M65 46 H105 M125 40 H165 M125 46 H165 M125 52 H165"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="consegna" style="margin-top:5mm">
+    <h3>La commissione è consegnata!</h3>
+    <p>Il signor Turi è felice: Granitino serve granite perfette. Ma ora vuole di più. <b>Tocca a voi</b>, in gruppi da quattro, come la Bottega.</p>
+    <div class="passo"><b>1</b><div><b>Il menù.</b> Scegliete tre cose che Granitino deve saper fare: per esempio servire una granita al limone, pulire il bancone, dare il resto.</div></div>
+    <div class="passo"><b>2</b><div><b>Gli algoritmi.</b> Per ognuna scrivete l'algoritmo in pseudocodice (almeno 6 passi) e disegnate il diagramma di flusso.</div></div>
+    <div class="passo"><b>3</b><div><b>Il collaudo.</b> Scambiate gli algoritmi con un altro gruppo: uno fa il robot e li esegue <b>alla lettera</b>. Annotate ogni bug trovato.</div></div>
+    <div class="passo"><b>4</b><div><b>La consegna.</b> Correggete e presentate alla classe il «manuale di Granitino» su un cartellone.</div></div>
+  </div>
+  <div class="con-figura" style="margin-top:4mm;align-items:flex-start">
+    <div>
+      <table class="autoval">
+        <tr><th>Come è andata?</th><th class="f">😀</th><th class="f">🙂</th><th class="f">😕</th></tr>
+        <tr><td>So spiegare che cos'è un algoritmo</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>Riconosco le quattro qualità di un buon algoritmo</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So scrivere istruzioni per un esecutore</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>So leggere e disegnare un diagramma di flusso</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+        <tr><td>Ho trovato e corretto un bug</td><td class="f">☐</td><td class="f">☐</td><td class="f">☐</td></tr>
+      </table>
+    </div>
+    <img src="../figure/leo.png" style="height:52mm" alt="Leo">
+  </div>
+  <div class="box sap" style="margin-top:4mm">
+    <span class="tit">Nel prossimo capitolo</span>
+    <p>Granitino deve servire <b>dieci</b> granite di fila e chiedere ogni volta «limone o mandorla?». Scrivere dieci volte gli stessi passi è noioso… Nel capitolo 2 scoprirai i <b>cicli</b> (ripetere) e le <b>condizioni</b> (scegliere).</p>
+  </div>
+  <div class="piede"><span class="sez">Pensare come un computer</span><span class="cap"><b>1.</b> Che cos'è un algoritmo <span class="num">16</span></span></div>
+</section>
+
+<script src="../../../sito/assets/vendor/qrcode.min.js"></script>
+<script>
+// pose non ancora disegnate (data-posa): al loro posto un riquadro tratteggiato con il nome del file da fare
+function segnaposti() {
+  document.querySelectorAll('img[data-posa]').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    var d = document.createElement('div'); d.className = 'manca-posa'; d.style.cssText = im.style.cssText;
+    d.style.width = (parseFloat(im.style.height) * 0.45) + 'mm'; d.textContent = 'posa da fare: ' + im.dataset.posa;
+    im.replaceWith(d);
+  });
+}
+window.addEventListener('load', segnaposti);
+(function () {
+  var base = document.body.dataset.sito;
+  document.querySelectorAll('[data-qr]').forEach(function (el) {
+    new QRCode(el, { text: base + el.dataset.qr, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M, colorDark: '#000000', colorLight: '#ffffff' });
+  });
+})();
+</script>
+</body>
+</html>

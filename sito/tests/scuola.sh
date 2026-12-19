@@ -322,6 +322,38 @@ chk "importa: esercizi del capitolo caricati" "$(sql "SELECT COUNT(*) FROM eserc
 chk "importa: punti come nel PDF (CFC-8: 18)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"CFC-8\"")->fetch());')" 18
 chk "esporta: JSON" "$(curl -s -b "$J" "$B/admin/esercizi.php?esporta=$LID" | conta '"codice": "CFC-15"')" 1
 
+# «Bottega Digitale»: esercizi del capitolo 1 (passi, codice Python) e laboratorio di codice
+Tk=$(tok "admin/esercizi.php")
+post admin/esercizi.php -F csrf=$Tk -F azione=importa -F libro_id=$LID -F "file=@$REPO/scuola/bottega-digitale/capitolo-01/esercizi.json" >/dev/null
+chk "bottega: 10 esercizi importati" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice LIKE 'BD-%'")" 10
+chk "bottega: punti dei passi (3 sequenze)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-103\"")->fetch());')" 3
+chk "bottega: punti del codice (2 controlli)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-108\"")->fetch());')" 2
+chk "bottega: palestra senza controlli accettata" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice = 'BD-110'")" 1
+post admin/esercizi.php -F csrf=$Tk -F azione=importa -F libro_id=$LID -F "file=@$REPO/scuola/bottega-digitale/capitolo-02/esercizi.json" >/dev/null
+chk "bottega cap. 2: 12 esercizi importati" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice LIKE 'BD-2%'")" 12
+chk "bottega cap. 2: punti (gruppi 6, codice 2 e 3, verifica 6)" "$(php -r 'require "inc/scuola.php"; foreach (["BD-205","BD-209","BD-210","BD-211"] as $c) echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"$c\"")->fetch()), " ";')" "6 2 3 6 "
+for c in BD-204 BD-208 BD-210; do chk "apri $c" "$(code "apri.php?c=$c")" 200; senza_errori "apri $c"; done
+for c in BD-103 BD-108; do chk "apri $c" "$(code "apri.php?c=$c")" 200; senza_errori "apri $c"; done
+chk "apri BD-108: carica l'editor del codice" "$(conta 'assets/codice.js' < "$T/out.html")" 1
+chk "laboratorio.php" "$(code laboratorio.php)" 200; senza_errori laboratorio.php
+chk "scuola.php: link al laboratorio" "$(curl -s "$B/scuola.php" | conta 'href="laboratorio.php"')" 1
+chk "admin: editor dei nuovi tipi" "$(curl -s -b "$J" "$B/admin/esercizi.php?nuovo=1" | grep -cE 'value="(passi|codice)"')" 2
+chk "soluzioni prof: passi e codice" "$(php -r 'require "inc/classi.php"; foreach (["BD-103","BD-108"] as $c) echo count(soluzione_righe(db()->query("SELECT * FROM esercizi WHERE codice = \"$c\"")->fetch()));')" 33
+if [ -z "${SENZA_BROWSER:-}" ]; then
+  BASE="$B" node "$REPO/sito/tests/codice-browser.js" && ok=$((ok+1)) || { ko=$((ko+1)); echo "FAIL: test del codice nel browser"; }
+fi
+
+# PDF per la stampa in bianco e nero: solo i prof (e l'admin) lo scaricano
+chk "admin: campo PDF per la stampa" "$(curl -s -b "$J" "$B/admin/libro.php?id=$LID" | conta 'name="pdf_stampa"')" 1
+php -r 'require "inc/bootstrap.php"; db()->exec("UPDATE libri SET pdf_stampa = pdf WHERE id = " . (int)$argv[1]);' "$LID"
+chk "stampa: anonimo respinto" "$(curl -s -o /dev/null -w '%{http_code}' "$B/stampa.php?s=$SLUG")" 403
+chk "stampa: studente respinto" "$(curl -s -b "$JS" -o /dev/null -w '%{http_code}' "$B/stampa.php?s=$SLUG")" 403
+chk "stampa: il prof scarica il PDF" "$(curl -s -b "$JP" "$B/stampa.php?s=$SLUG" | head -c 4)" "%PDF"
+chk "stampa: come allegato" "$(curl -s -b "$JP" -D - -o /dev/null "$B/stampa.php?s=$SLUG" | grep -ci 'content-disposition: attachment')" 1
+chk "stampa: elencato nell'area prof" "$(curl -s -b "$JP" "$B/prof.php?a=stampa" | conta "stampa.php?s=$SLUG")" 1
+chk "stampa: libro inesistente" "$(curl -s -b "$JP" -o /dev/null -w '%{http_code}' "$B/stampa.php?s=nessuno")" 404
+chk "stampa: niente link pubblici" "$(curl -s "$B/libro.php?s=$SLUG" | conta 'stampa.php')" 0
+
 # lo studente cancella il suo profilo; il prof elimina il suo account
 Tk=$(tokj "$JS" studente.php)
 postj "$JS" "studente.php?a=cancella" -d "csrf=$Tk" >/dev/null

@@ -7,6 +7,7 @@ on:
       - 'sito/**'
       - 'libro-*/build/*.pdf'
       - 'libro-*/immagini/copertina.jpg'
+      - 'scuola/*/capitolo-*/esercizi.json'
       - '.github/workflows/test-sito.yml'
   pull_request:
     paths:
@@ -67,6 +68,8 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q python3-reportlab
           SENZA_BROWSER=1 bash sito/tests/scuola.sh
+      - name: Test del sito di un corso (Bottega Digitale)
+        run: bash sito/tests/corso.sh
 
   browser:
     name: Browser (lettore PDF, trascinamento, telefono, secondo sito)

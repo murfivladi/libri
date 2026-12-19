@@ -5,6 +5,7 @@ name: Pubblica il sito su FTP
 #   ./libri.vladinc.ru/www   -> sito secondario (stesso database, i file stanno sul principale)
 # Le cartelle si possono cambiare con le variabili del repository FTP_DIR_PRINCIPALE e FTP_DIR_SECONDARIO.
 # Il file data/config.php (database e ruolo di ciascun sito) e la cartella uploads non vengono mai toccati.
+# Il sito del corso «Bottega Digitale» ha il suo workflow: deploy-corso.yml.
 
 on:
   push:

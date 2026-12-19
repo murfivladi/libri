@@ -1,6 +1,7 @@
 <?php
 // Elenco pubblico delle collane (solo quelle visibili e con almeno un libro pubblicato).
 require __DIR__ . '/inc/pubblico.php';
+if (sito_corso()) { header('Location: index.php', true, 301); exit; }   // il sito di un corso non ha collane
 
 $collane = db()->query('SELECT c.* FROM collane c WHERE c.visibile = 1 AND EXISTS (SELECT 1 FROM libri l WHERE l.collana_id = c.id AND ' . sql_visibile('l') . ') ORDER BY c.ordine, c.nome')->fetchAll();
 

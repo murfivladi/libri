@@ -203,6 +203,40 @@
     }, 'gruppo'));
   };
 
+  EDITOR.passi = function (d) {
+    d.sequenze = d.sequenze || [{ titolo: '', passi: [], spiegazione: '' }];
+    editor.appendChild(el('p', 'muto', 'Scrivi i passi dell\'algoritmo nell\'ordine giusto, uno per riga: allo studente arriveranno mescolati.'));
+    editor.appendChild(elenco(d.sequenze, function () { return { titolo: '', passi: [], spiegazione: '' }; }, function (riga, q) {
+      riga.appendChild(campoTesto('Titolo (facoltativo)', q.titolo, function (v) { q.titolo = v; }, { placeholder: 'es. Algoritmo «Lavarsi i denti»' }));
+      riga.appendChild(campoTesto('Passi nell\'ordine giusto (uno per riga)', (q.passi || []).join('\n'), function (v) { q.passi = v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }, { area: true, righe: 6 }));
+      riga.appendChild(campoTesto('Spiegazione', q.spiegazione, function (v) { q.spiegazione = v; }));
+    }, 'sequenza'));
+  };
+
+  EDITOR.codice = function (d) {
+    d.linguaggio = d.linguaggio || 'python'; d.controlli = d.controlli || [];
+    var CONTROLLI = { uscita_contiene: 'Python: l\'uscita contiene…', uscita_uguale: 'Python: l\'uscita è esattamente…', testo_pagina: 'Web: nella pagina compare il testo…', selettore: 'Web: c\'è l\'elemento (selettore CSS, es. h1, button, img)…', contiene_codice: 'Nel codice c\'è…' };
+    editor.appendChild(el('p', 'muto', 'Lo studente scrive e prova il codice nel browser. Ogni controllo vale un punto; senza controlli è una palestra libera.'));
+    var l = el('label', '', 'Linguaggio '), sel = el('select');
+    [['python', 'Python'], ['web', 'HTML · CSS · JavaScript']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; op.selected = d.linguaggio === o[0]; sel.appendChild(op); });
+    sel.addEventListener('change', function () { d.linguaggio = sel.value; cambiato(); });
+    l.appendChild(sel); editor.appendChild(l);
+    var mono = { area: true, righe: 8, cls: 'campo-codice' };
+    editor.appendChild(campoTesto('Codice di partenza (quello che lo studente trova)', d.iniziale, function (v) { d.iniziale = v; }, mono));
+    editor.appendChild(campoTesto('Soluzione (si vede con «Mostra le soluzioni» e nell\'area prof)', d.soluzione, function (v) { d.soluzione = v; }, mono));
+    editor.appendChild(campoTesto('Python: dati da tastiera per input(), uno per riga (facoltativo)', d.ingresso, function (v) { d.ingresso = v; }, { area: true, righe: 2 }));
+    editor.appendChild(el('h4', '', 'Controlli automatici'));
+    editor.appendChild(elenco(d.controlli, function () { return { tipo: d.linguaggio === 'python' ? 'uscita_contiene' : 'testo_pagina', valore: '', messaggio: '', aiuto: '' }; }, function (riga, c) {
+      var lt = el('label', '', 'Tipo '), st = el('select');
+      Object.keys(CONTROLLI).forEach(function (k) { var op = el('option', '', CONTROLLI[k]); op.value = k; op.selected = c.tipo === k; st.appendChild(op); });
+      st.addEventListener('change', function () { c.tipo = st.value; cambiato(); });
+      lt.appendChild(st); riga.appendChild(lt);
+      riga.appendChild(campoTesto('Valore', c.valore, function (v) { c.valore = v; }, { area: true, righe: 2, placeholder: 'es. Torno al lavoro' }));
+      riga.appendChild(campoTesto('Cosa deve fare lo studente (si vede nell\'elenco)', c.messaggio, function (v) { c.messaggio = v; }, { placeholder: 'es. Granitino dice «Torno al lavoro».' }));
+      riga.appendChild(campoTesto('Aiuto se sbaglia', c.aiuto, function (v) { c.aiuto = v; }));
+    }, 'controllo'));
+  };
+
   EDITOR.aperta = function (d) {
     d.domande = d.domande || [{ testo: '', esempio: '' }];
     editor.appendChild(elenco(d.domande, function () { return { testo: '', esempio: '' }; }, function (riga, q) {

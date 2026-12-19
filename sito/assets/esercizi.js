@@ -1,4 +1,5 @@
-// Vlad Editore Scuola: esercizi interattivi (crocette, vero/falso, completa, tocca le parole, riordina, gruppi, risposta libera).
+// Vlad Editore Scuola: esercizi interattivi (crocette, vero/falso, completa, tocca le parole, riordina, gruppi, risposta libera,
+// passi di un algoritmo, codice HTML/CSS/JS o Python: quest'ultimo usa anche assets/codice.js).
 // Uso: VSEsercizio.monta(contenitore, { codice, tipo, titolo, consegna, dati }, { salva: true })
 // Correzione subito con spiegazione, punteggio «7 su 8», riprova, soluzioni. Funziona con mouse e dita.
 // Il miglior risultato resta sul dispositivo (localStorage); l'evento «vs-risultato» permette di inviarlo alla classe.
@@ -296,6 +297,87 @@
     };
   };
 
+  // Passi: i passi di un algoritmo arrivano mescolati; si mettono in ordine con ↑ ↓ (o trascinando). Un punto per sequenza.
+  TIPI.passi = function (box, d) {
+    var voci = (d.sequenze || []).map(function (sq, n) {
+      var r = riquadroVoce(box, n + 1);
+      if (sq.titolo) r.corpo.appendChild(el('p', 'testo-voce', sq.titolo));
+      var lista = el('ol', 'lista-passi'), giusti = sq.passi.slice(), ordine = mescola(giusti), prove = 0;
+      while (ordine.join('\n') === giusti.join('\n') && giusti.length > 1 && prove++ < 10) ordine = mescola(giusti);
+      function riga(testo) {
+        var li = el('li', 'passo-es'); li.dataset.testo = testo;
+        var su = el('button', 'sposta', '↑'), giu = el('button', 'sposta', '↓');
+        su.type = giu.type = 'button'; su.setAttribute('aria-label', 'Sposta su'); giu.setAttribute('aria-label', 'Sposta giù');
+        su.addEventListener('click', function () { if (box.classList.contains('bloccato')) return; if (li.previousElementSibling) lista.insertBefore(li, li.previousElementSibling); su.focus(); });
+        giu.addEventListener('click', function () { if (box.classList.contains('bloccato')) return; if (li.nextElementSibling) lista.insertBefore(li.nextElementSibling, li); giu.focus(); });
+        li.appendChild(el('span', 'testo-passo', testo)); li.appendChild(su); li.appendChild(giu);
+        li.draggable = true;
+        li.addEventListener('dragstart', function (e) { lista.trascinato = li; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', testo); } catch (x) {} });
+        li.addEventListener('dragover', function (e) { var t = lista.trascinato; if (!t || t === li || box.classList.contains('bloccato')) return; e.preventDefault(); var b = li.getBoundingClientRect(); lista.insertBefore(t, e.clientY < b.top + b.height / 2 ? li : li.nextSibling); });
+        li.addEventListener('dragend', function () { lista.trascinato = null; });
+        return li;
+      }
+      ordine.forEach(function (t) { lista.appendChild(riga(t)); });
+      r.corpo.appendChild(lista);
+      return { r: r, lista: lista, giusti: giusti, spiegazione: sq.spiegazione };
+    });
+    return {
+      verifica: function () {
+        return voci.map(function (v) {
+          var dati = Array.prototype.map.call(v.lista.children, function (li) { return li.dataset.testo; });
+          var ok = dati.join('\n') === v.giusti.join('\n');
+          Array.prototype.forEach.call(v.lista.children, function (li, i) { li.classList.toggle('giusta', li.dataset.testo === v.giusti[i]); li.classList.toggle('sbagliata', li.dataset.testo !== v.giusti[i]); });
+          return { ok: ok, spiegazione: v.spiegazione, nodo: v.r };
+        });
+      },
+      soluzioni: function () {
+        voci.forEach(function (v) {
+          var per = {}; Array.prototype.forEach.call(v.lista.children, function (li) { (per[li.dataset.testo] = per[li.dataset.testo] || []).push(li); });
+          v.giusti.forEach(function (t) { var li = per[t].shift(); v.lista.appendChild(li); li.classList.remove('sbagliata'); li.classList.add('giusta'); });
+        });
+      },
+    };
+  };
+
+  // Codice: editor + ▶ Esegui. linguaggio «web» (HTML, CSS e JavaScript con anteprima dal vivo) o «python» (Pyodide in un worker).
+  // controlli: [{tipo, valore, messaggio}] · tipi: uscita_contiene, uscita_uguale (python), testo_pagina, selettore (web), contiene_codice (tutti).
+  // Un punto per controllo; senza controlli è una palestra libera (niente punteggio).
+  TIPI.codice = function (box, d, es) {
+    var ling = d.linguaggio === 'python' ? 'python' : 'web', controlli = d.controlli || [];
+    if (!window.VSCodice) { box.appendChild(el('p', 'errore', 'Manca l\'editor del codice (assets/codice.js).')); return { verifica: function () { return []; }, soluzioni: function () {} }; }
+    var ed = window.VSCodice.editor(box, { linguaggio: ling, codice: d.iniziale || '', ingresso: d.ingresso || '', chiave: es && es.codice ? 'vs-codice-' + es.codice : null,
+      selettori: controlli.filter(function (c) { return c.tipo === 'selettore'; }).map(function (c) { return c.valore; }) });
+    var voci = controlli.map(function (c, n) {
+      var r = riquadroVoce(box, n + 1); r.corpo.appendChild(el('p', 'testo-voce', c.messaggio || descriviControllo(c)));
+      return { c: c, r: r };
+    });
+    function descriviControllo(c) {
+      return { uscita_contiene: 'Il programma scrive «' + c.valore + '».', uscita_uguale: 'Il programma scrive esattamente il testo richiesto.',
+        testo_pagina: 'Nella pagina compare «' + c.valore + '».', selettore: 'La pagina contiene ' + c.valore + '.', contiene_codice: 'Nel codice usi «' + c.valore + '».' }[c.tipo] || 'Controllo';
+    }
+    function norm2(s) { return String(s || '').replace(/\r/g, '').replace(/[ \t]+$/gm, '').trim(); }
+    var ctl = {
+      palestra: !controlli.length, haSoluzione: !!d.soluzione,
+      // la verifica usa l'ultima esecuzione: se il codice è cambiato dopo, chiede di rieseguire
+      verifica: function () {
+        var u = ed.ultimo();
+        return voci.map(function (v) {
+          var c = v.c, ok = false, sp = '';
+          if (!u || u.codice !== ed.valore()) { sp = 'Premi prima ▶ Esegui (il codice è cambiato dall\'ultima prova).'; }
+          else if (c.tipo === 'contiene_codice') ok = u.codice.indexOf(c.valore) >= 0;
+          else if (c.tipo === 'uscita_contiene') ok = norm(u.uscita).indexOf(norm(c.valore)) >= 0;
+          else if (c.tipo === 'uscita_uguale') ok = norm2(u.uscita) === norm2(c.valore);
+          else if (c.tipo === 'testo_pagina') ok = norm(u.testo).indexOf(norm(c.valore)) >= 0;
+          else if (c.tipo === 'selettore') ok = !!(u.selettori && u.selettori[c.valore]);
+          if (!ok && !sp) sp = c.aiuto || (u && u.errore ? 'Il programma si è fermato con un errore: leggilo sotto l\'editor.' : '');
+          return { ok: ok, spiegazione: sp, nodo: v.r };
+        });
+      },
+      soluzioni: function () { if (d.soluzione) { ed.imposta(d.soluzione); ed.esegui(); } },
+    };
+    return ctl;
+  };
+
   // ---------- montaggio ----------
   function monta(cont, es, opz) {
     opz = opz || {};
@@ -305,11 +387,12 @@
     var chiave = es.codice ? 'vs-es-' + es.codice : null;
     if (es.consegna) cont.appendChild(el('p', 'consegna', es.consegna));
     var box = el('div', 'voci-es tipo-' + es.tipo); cont.appendChild(box);
-    var ctl = tipo(box, es.dati || {});
+    var ctl = tipo(box, es.dati || {}, es);
     var piede = el('div', 'piede-es'), esito = el('div', 'esito'); esito.setAttribute('aria-live', 'polite');
     var bVerifica = el('button', 'bottone-es', ctl.libera ? 'Confronta' : 'Controlla'), bRiprova = el('button', 'bottone-es sec', 'Riprova'), bSol = el('button', 'bottone-es sec', 'Mostra le soluzioni');
     [bVerifica, bRiprova, bSol].forEach(function (b) { b.type = 'button'; });
     bRiprova.hidden = true; bSol.hidden = true;
+    if (ctl.palestra) { bVerifica.hidden = true; bSol.hidden = !ctl.haSoluzione; }
     piede.appendChild(bVerifica); piede.appendChild(bRiprova); piede.appendChild(bSol);
     cont.appendChild(esito); cont.appendChild(piede);
     var prec = chiave && leggi(chiave);

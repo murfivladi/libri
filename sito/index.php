@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/inc/pubblico.php';
+if (sito_corso()) { require __DIR__ . '/scuola.php'; exit; }     // sito di un corso: la home è il corso
 
 $q = trim($_GET['q'] ?? '');
 $sc = trim($_GET['collana'] ?? '');
