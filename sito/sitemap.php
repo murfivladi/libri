@@ -7,6 +7,7 @@ $u = fn(string $loc, string $mod = '') => print('<url><loc>' . e($b . $loc) . '<
 $u('index.php');
 $u('collane.php');
 $u('privacy.php');
+$u('laboratorio.php');
 foreach (db()->query("SELECT slug FROM pagine WHERE visibile = 1 AND slug != 'privacy'") as $p) $u('pagina.php?s=' . $p['slug']);
 foreach (db()->query('SELECT slug FROM collane WHERE visibile = 1') as $c) $u('collana.php?s=' . $c['slug']);
 foreach (db()->query('SELECT slug, aggiornato FROM libri l WHERE ' . sql_visibile('l')) as $l) $u('libro.php?s=' . $l['slug'], $l['aggiornato']);

@@ -62,10 +62,12 @@ sito con il programma, un quiz e un gioco. Ogni parte aggiunge un pezzo; al capi
 
 ## Sul sito di Vlad Editore
 - Una pagina «Bottega Digitale» con un editor per HTML/CSS/JS (anteprima dal vivo) e uno per Python (Pyodide, gira nel browser).
-- Ogni esercizio al computer ha un codice breve (es. **BD-07-03**) e un QR che apre l'esercizio già pronto.
+- Ogni esercizio online ha un codice breve **BD-<capitolo><numero>** (es. **BD-703** = capitolo 7, esercizio 3; **BD-1201** = capitolo 12) e un QR che apre l'esercizio già pronto.
+- Palestra libera: `laboratorio.php` (Python e HTML/CSS/JS).
 
 ## Prossimi passi
-1. Vlad approva o cambia titolo, personaggi e indice.
-2. Foglio personaggi (immagini) → approvazione.
-3. Capitolo 1 completo, in stile nuovo.
-4. Editor sul sito per i primi esercizi.
+1. ✅ Piano approvato da Vlad.
+2. ✅ Schede dei personaggi (`riferimenti/`); le pose le genera Vlad dai prompt in `prompt-pose.md`.
+3. ✅ Capitolo 1 completo, a colori e in bianco e nero.
+4. ✅ Sul sito: esercizi «passi» e «codice», laboratorio di codice.
+5. Capitolo 2 «Sequenze, cicli e condizioni».

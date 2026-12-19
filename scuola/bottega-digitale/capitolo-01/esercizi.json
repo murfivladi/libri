@@ -1,0 +1,399 @@
+{
+ "versione": 1,
+ "esercizi": [
+  {
+   "codice": "BD-101",
+   "pagina": 10,
+   "titolo": "Vero o falso sugli algoritmi",
+   "consegna": "Decidi se ogni frase è vera o falsa.",
+   "tipo": "vf",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Un algoritmo può avere istruzioni infinite.",
+      "vero": false,
+      "spiegazione": "Un algoritmo è FINITO: prima o poi arriva alla fine."
+     },
+     {
+      "testo": "Una ricetta di cucina è un algoritmo.",
+      "vero": true,
+      "spiegazione": "Passi precisi, in ordine, per arrivare a un risultato."
+     },
+     {
+      "testo": "Il computer capisce da solo che cosa volevi dire.",
+      "vero": false,
+      "spiegazione": "Il computer fa SOLO quello che gli dici: non indovina."
+     },
+     {
+      "testo": "L'esecutore può essere anche una persona.",
+      "vero": true,
+      "spiegazione": "Esecutore = chi segue le istruzioni: persona, robot o computer."
+     },
+     {
+      "testo": "In un algoritmo l'ordine dei passi non conta.",
+      "vero": false,
+      "spiegazione": "Conta eccome: un buon algoritmo è ORDINATO."
+     },
+     {
+      "testo": "Un bug è un errore in un algoritmo o in un programma.",
+      "vero": true,
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-102",
+   "pagina": 10,
+   "titolo": "È un algoritmo?",
+   "consegna": "Trascina ogni elemento nel gruppo giusto.",
+   "tipo": "gruppi",
+   "dati": {
+    "gruppi": [
+     {
+      "nome": "È un algoritmo",
+      "elementi": [
+       "le istruzioni per montare un armadio",
+       "i passi per fare la divisione in colonna",
+       "la ricetta della pasta alla Norma",
+       "le regole per allacciare le scarpe"
+      ]
+     },
+     {
+      "nome": "Non è un algoritmo",
+      "elementi": [
+       "una poesia sul mare",
+       "la foto di una granita"
+      ]
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-103",
+   "pagina": 10,
+   "titolo": "Metti in ordine i passi",
+   "consegna": "Metti i passi di ogni algoritmo nell'ordine giusto con le frecce ↑ ↓.",
+   "tipo": "passi",
+   "dati": {
+    "sequenze": [
+     {
+      "titolo": "Algoritmo «Lavarsi i denti»",
+      "passi": [
+       "prendi lo spazzolino e il dentifricio",
+       "metti il dentifricio sullo spazzolino",
+       "spazzola i denti per due minuti",
+       "sciacqua la bocca con l'acqua",
+       "lava lo spazzolino e rimettilo a posto"
+      ],
+      "spiegazione": ""
+     },
+     {
+      "titolo": "Algoritmo «Granita con la brioche»",
+      "passi": [
+       "prendi un bicchiere dalla pila",
+       "metti il bicchiere sotto la macchina della granita",
+       "premi il pulsante per 3 secondi",
+       "prendi una brioche dalla vetrina",
+       "metti la brioche sul piattino",
+       "dai il bicchiere e il piattino al cliente"
+      ],
+      "spiegazione": ""
+     },
+     {
+      "titolo": "Algoritmo «Telefonare alla nonna»",
+      "passi": [
+       "prendi il telefono",
+       "cerca il numero della nonna",
+       "premi il pulsante verde",
+       "parla con la nonna",
+       "saluta e chiudi"
+      ],
+      "spiegazione": "Prima si chiama, poi si parla!"
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-104",
+   "pagina": 10,
+   "titolo": "Quale qualità manca?",
+   "consegna": "Scegli la qualità che manca a ogni istruzione.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "«Aggiungi zucchero quanto basta.»",
+      "opzioni": [
+       "precisa",
+       "finita",
+       "ordinata",
+       "eseguibile"
+      ],
+      "giusta": 0,
+      "spiegazione": "«Quanto basta» non è preciso: quanti cucchiaini?"
+     },
+     {
+      "testo": "«Ripeti: salta sul posto.» (senza dire quando fermarsi)",
+      "opzioni": [
+       "precisa",
+       "finita",
+       "ordinata",
+       "eseguibile"
+      ],
+      "giusta": 1,
+      "spiegazione": "Non finisce mai: manca la fine."
+     },
+     {
+      "testo": "«Robot, prepara il caffè leggendo nel pensiero del cliente.»",
+      "opzioni": [
+       "precisa",
+       "finita",
+       "ordinata",
+       "eseguibile"
+      ],
+      "giusta": 3,
+      "spiegazione": "Nessun robot sa leggere nel pensiero."
+     },
+     {
+      "testo": "«Chiudi la porta. Esci dalla stanza.»",
+      "opzioni": [
+       "precisa",
+       "finita",
+       "ordinata",
+       "eseguibile"
+      ],
+      "giusta": 2,
+      "spiegazione": "Prima esci, poi chiudi la porta!"
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-105",
+   "pagina": 13,
+   "titolo": "Dove arriva Granitino?",
+   "consegna": "Granitino parte dalla freccia (in basso a sinistra) e guarda a destra. Segui i comandi: AVANTI, AVANTI, AVANTI, SINISTRA, AVANTI, AVANTI, AVANTI.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "In quale casella arriva? (guarda la griglia a pagina 13)",
+      "opzioni": [
+       "A",
+       "B",
+       "C"
+      ],
+      "giusta": 2,
+      "spiegazione": "Tre caselle a destra, poi gira verso l'alto e sale di tre: casella C."
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-106",
+   "pagina": 13,
+   "titolo": "Le forme del diagramma di flusso",
+   "consegna": "Che cosa vuol dire ogni forma?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "ovale",
+      "opzioni": [
+       "inizio o fine",
+       "un'azione da fare",
+       "una domanda (sì / no)",
+       "dati che entrano o escono"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "rettangolo",
+      "opzioni": [
+       "inizio o fine",
+       "un'azione da fare",
+       "una domanda (sì / no)",
+       "dati che entrano o escono"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "rombo",
+      "opzioni": [
+       "inizio o fine",
+       "un'azione da fare",
+       "una domanda (sì / no)",
+       "dati che entrano o escono"
+      ],
+      "giusta": 2,
+      "spiegazione": "Il rombo lo usi nel capitolo 2."
+     },
+     {
+      "testo": "parallelogramma",
+      "opzioni": [
+       "inizio o fine",
+       "un'azione da fare",
+       "una domanda (sì / no)",
+       "dati che entrano o escono"
+      ],
+      "giusta": 3,
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-107",
+   "pagina": 13,
+   "titolo": "Il comando nuovo",
+   "consegna": "Quale algoritmo riporta Granitino nella casella di partenza, guardando ancora a destra?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Scegli l'algoritmo giusto.",
+      "opzioni": [
+       "AVANTI, AVANTI, DESTRA, DESTRA, AVANTI, AVANTI",
+       "AVANTI, AVANTI, INDIETRO, INDIETRO",
+       "AVANTI, DESTRA, AVANTI, DESTRA"
+      ],
+      "giusta": 1,
+      "spiegazione": "Con DESTRA, DESTRA torna al posto giusto ma guarda a sinistra!"
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-108",
+   "pagina": 14,
+   "titolo": "Il programma di Amira",
+   "consegna": "Premi ▶ Esegui. Poi aggiungi alla fine una riga che fa dire a Granitino \"Torno al lavoro\" e premi di nuovo ▶ Esegui. Quando funziona, premi Controlla.",
+   "tipo": "codice",
+   "dati": {
+    "linguaggio": "python",
+    "iniziale": "# Algoritmo di Granitino\nprint(\"Prendo un bicchiere\")\nprint(\"Riempio il bicchiere di granita\")\nprint(\"Metto la brioche sul piattino\")\nprint(\"Buona colazione!\")\n",
+    "soluzione": "# Algoritmo di Granitino\nprint(\"Prendo un bicchiere\")\nprint(\"Riempio il bicchiere di granita\")\nprint(\"Metto la brioche sul piattino\")\nprint(\"Buona colazione!\")\nprint(\"Torno al lavoro\")\n",
+    "controlli": [
+     {
+      "tipo": "uscita_contiene",
+      "valore": "Buona colazione!",
+      "messaggio": "Granitino serve ancora la colazione (le righe di Amira ci sono ancora).",
+      "aiuto": "Non cancellare le righe di Amira: aggiungi la tua alla fine."
+     },
+     {
+      "tipo": "uscita_contiene",
+      "valore": "Torno al lavoro",
+      "messaggio": "Alla fine Granitino dice «Torno al lavoro».",
+      "aiuto": "Scrivi print(\"Torno al lavoro\") in una riga nuova, con le virgolette e le parentesi."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "BD-109",
+   "pagina": 15,
+   "titolo": "Verifica: scegli la risposta giusta",
+   "consegna": "Scegli la risposta giusta.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Un algoritmo è…",
+      "opzioni": [
+       "un tipo di computer",
+       "una sequenza di istruzioni per risolvere un problema",
+       "un gioco"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Chi esegue un algoritmo si chiama…",
+      "opzioni": [
+       "esecutore",
+       "programmatore",
+       "input"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Nel diagramma di flusso l'azione si disegna con…",
+      "opzioni": [
+       "l'ovale",
+       "il rombo",
+       "il rettangolo"
+      ],
+      "giusta": 2,
+      "spiegazione": ""
+     },
+     {
+      "testo": "I dati che entrano in un algoritmo sono…",
+      "opzioni": [
+       "l'output",
+       "l'input",
+       "il bug"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     },
+     {
+      "testo": "«Metti un po' di sale» non va bene perché l'istruzione non è…",
+      "opzioni": [
+       "precisa",
+       "finita",
+       "eseguibile"
+      ],
+      "giusta": 0,
+      "spiegazione": ""
+     },
+     {
+      "testo": "Un programma è…",
+      "opzioni": [
+       "un disegno",
+       "un algoritmo scritto in un linguaggio per computer",
+       "un errore"
+      ],
+      "giusta": 1,
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "BD-110",
+   "pagina": 14,
+   "titolo": "Palestra: inventa il tuo algoritmo",
+   "consegna": "Scrivi in Python il tuo algoritmo per Granitino: una riga print() per ogni passo. Premi ▶ Esegui per vederlo.",
+   "tipo": "codice",
+   "dati": {
+    "linguaggio": "python",
+    "iniziale": "# Il mio algoritmo per Granitino\nprint(\"Passo 1: ...\")\n",
+    "controlli": []
+   },
+   "livello": 3,
+   "extra": 1
+  }
+ ]
+}

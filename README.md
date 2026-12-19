@@ -13,6 +13,13 @@ Libri di fantascienza e fantasy, scritti da Vlad con l'aiuto dell'AI.
 | 4  | Il Custode e l'Isola dell'Immortale | fantasy / fiabe russe | completo (10 capitoli, PDF in `libro-04/build/`) |
 | 5  | Il Custode e l'Inverno Eterno | fantasy / finale della serie | completo (10 capitoli, PDF in `libro-05/build/`) |
 
+## Scuola (Vlad Editore Scuola)
+
+| Libro | Materia | Stato |
+|-------|---------|-------|
+| Chi fa cosa? | grammatica italiana | capitolo 1 (`scuola/chi-fa-cosa/`) |
+| Bottega Digitale | informatica e programmazione | capitolo 1, PDF a colori e in bianco e nero (`scuola/bottega-digitale/`) |
+
 ## Come lavoriamo
 
 - `libro-NN/scheda.md`: idea, personaggi, mondo

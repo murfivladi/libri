@@ -28,6 +28,7 @@ intestazione('Scuola', '', 'Vlad Editore Scuola: libri scolastici gratuiti con e
 <div class="griglia-classi">
   <a class="carta-classe" href="studente.php"><b>🎒 Sono uno studente</b><small class="meta">Entra nella tua classe con il codice del prof: i compiti e i tuoi risultati.</small></a>
   <a class="carta-classe" href="prof.php"><b>🍎 Sono un prof</b><small class="meta">Crea le classi, assegna i compiti, guarda risultati, errori comuni e progressi.</small></a>
+  <a class="carta-classe" href="laboratorio.php"><b>⌨ Laboratorio di codice</b><small class="meta">Scrivi e prova programmi in Python e pagine in HTML, CSS e JavaScript, direttamente nel browser.</small></a>
 </div>
 
 <h2 class="sezione">I libri</h2>

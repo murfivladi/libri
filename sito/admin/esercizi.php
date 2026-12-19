@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'extra' => empty($x['extra']) ? 0 : 1, 'livello' => max(1, min(3, (int)($x['livello'] ?? 1))), 'aggiornato' => date('Y-m-d H:i:s')];
             $st = db()->prepare('SELECT id FROM esercizi WHERE codice = ?'); $st->execute([$codice]); $esiste = (int)$st->fetchColumn();
             if (!$esiste && codice_usato($codice)) { $saltati[] = $codice; continue; }       // codice usato da un audio/video
-            if ($tipo !== 'aperta' && punti_esercizio($r) === 0) { $saltati[] = $codice; continue; }
+            if (punti_esercizio($r) === 0 && !esercizio_senza_punti_ok($tipo, $dati)) { $saltati[] = $codice; continue; }
             if ($esiste) { $set = implode(', ', array_map(fn($k) => "$k = :$k", array_keys($r))); db()->prepare("UPDATE esercizi SET $set WHERE id = :id")->execute($r + ['id' => $esiste]); $agg++; }
             else { $r['ordine'] = $nuovi + $agg; db()->prepare('INSERT INTO esercizi (' . implode(',', array_keys($r)) . ') VALUES (:' . implode(',:', array_keys($r)) . ')')->execute($r); $nuovi++; }
         }
@@ -72,8 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     elseif (!codice_valido($codice)) $err = 'Il codice deve essere fatto così: lettere, trattino, numero (es. CFC-12).';
     elseif (codice_usato($codice, $pid)) $err = "Il codice $codice è già usato da un altro esercizio o contenuto.";
     $dati = pulisci_dati_esercizio($tipo, json_decode((string)($_POST['dati'] ?? '{}'), true));
-    if (!$err && $tipo !== 'aperta' && punti_esercizio(['tipo' => $tipo, 'dati' => json_encode($dati)]) === 0) $err = 'L\'esercizio è vuoto: aggiungi almeno una domanda o una frase completa (e, se serve, segna le parole o le risposte giuste).';
+    if (!$err && !in_array($tipo, ['aperta', 'codice'], true) && punti_esercizio(['tipo' => $tipo, 'dati' => json_encode($dati)]) === 0) $err = 'L\'esercizio è vuoto: aggiungi almeno una domanda o una frase completa (e, se serve, segna le parole o le risposte giuste).';
     if (!$err && $tipo === 'aperta' && empty($dati['domande'])) $err = 'Aggiungi almeno una domanda.';
+    if (!$err && $tipo === 'codice' && !punti_esercizio(['tipo' => $tipo, 'dati' => json_encode($dati)]) && !esercizio_senza_punti_ok($tipo, $dati)) $err = 'Scrivi almeno il codice di partenza (o la soluzione).';
     $r = [
         'codice' => $codice, 'libro_id' => $lid, 'pagina' => max(0, (int)($_POST['pagina'] ?? 0)), 'titolo' => mb_substr(trim((string)($_POST['titolo'] ?? '')), 0, 200),
         'consegna' => mb_substr(trim((string)($_POST['consegna'] ?? '')), 0, 2000), 'tipo' => $tipo, 'dati' => json_encode($dati, JSON_UNESCAPED_UNICODE),
@@ -144,6 +145,7 @@ if ($id || $nuovo) {
   <button class="bottone pericolo piccolo" name="azione" value="elimina" data-conferma="Eliminare questo esercizio?">🗑 Elimina</button>
 </form>
 <?php endif; ?>
+<script src="../assets/codice.js"></script>
 <script src="../assets/esercizi.js"></script>
 <script src="../assets/editor-esercizi.js"></script>
 <?php

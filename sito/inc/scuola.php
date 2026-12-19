@@ -13,6 +13,15 @@ const TIPI_ESERCIZIO = [
     'ordina' => ['↔', 'Riordina la frase', 'Trascina le parole in disordine per formare la frase giusta.'],
     'gruppi' => ['🗂', 'Trascina nei gruppi', 'Trascina ogni elemento nel gruppo giusto.'],
     'aperta' => ['💬', 'Scrivi tu', 'Risposta libera, poi confronti con un esempio.'],
+    'passi' => ['🔢', 'Metti in ordine i passi', 'I passi di un algoritmo arrivano mescolati: mettili nell\'ordine giusto.'],
+    'codice' => ['⌨', 'Scrivi il codice', 'Editor di codice (HTML/CSS/JavaScript o Python) con ▶ Esegui e controlli automatici.'],
+];
+// Esercizi «codice»: linguaggi e controlli automatici (un punto per controllo; senza controlli è una palestra libera).
+const LINGUAGGI_CODICE = ['web' => 'HTML · CSS · JavaScript', 'python' => 'Python'];
+const CONTROLLI_CODICE = [
+    'uscita_contiene' => 'Python: l\'uscita contiene…', 'uscita_uguale' => 'Python: l\'uscita è esattamente…',
+    'testo_pagina' => 'Web: nella pagina compare il testo…', 'selettore' => 'Web: nella pagina c\'è l\'elemento (selettore CSS)…',
+    'contiene_codice' => 'Nel codice c\'è…',
 ];
 const TIPI_CONTENUTO = ['audio' => ['🔊', 'Audio'], 'video' => ['🎬', 'Video'], 'immagine' => ['🖼', 'Immagine']];
 const TIPI_MEDIA = [
@@ -91,8 +100,17 @@ function punti_esercizio(array $e): int {
         case 'tocca': $n = 0; foreach ($d['frasi'] ?? [] as $f) $n += count($f['segni'] ?? []); return $n;
         case 'ordina': return count($d['frasi'] ?? []);
         case 'gruppi': $n = 0; foreach ($d['gruppi'] ?? [] as $g) $n += count($g['elementi'] ?? []); return $n;
+        case 'passi': return count($d['sequenze'] ?? []);
+        case 'codice': return count($d['controlli'] ?? []);
     }
     return 0;
+}
+
+// Un esercizio senza punteggio è comunque valido? («Scrivi tu» con domande, «codice» palestra libera con codice di partenza)
+function esercizio_senza_punti_ok(string $tipo, array $dati): bool {
+    if ($tipo === 'aperta') return !empty($dati['domande']);
+    if ($tipo === 'codice') return trim((string)($dati['iniziale'] ?? '')) !== '' || trim((string)($dati['soluzione'] ?? '')) !== '';
+    return false;
 }
 
 // Pulisce i dati che arrivano dall'editor: solo i campi previsti, testi corti, niente HTML (il player usa textContent).
@@ -146,6 +164,26 @@ function pulisci_dati_esercizio(string $tipo, $d): array {
             foreach (array_slice($d['gruppi'] ?? [], 0, 8) as $g) {
                 $el = array_values(array_filter(array_map(fn($x) => $s($x, 200), array_slice((array)($g['elementi'] ?? []), 0, 40)), 'strlen'));
                 if ($s($g['nome'] ?? '', 80) !== '' && $el) $out['gruppi'][] = ['nome' => $s($g['nome'], 80), 'elementi' => $el];
+            }
+            break;
+        case 'passi':
+            foreach (array_slice($d['sequenze'] ?? [], 0, 30) as $q) {
+                $p = array_values(array_filter(array_map(fn($x) => $s($x, 300), array_slice((array)($q['passi'] ?? []), 0, 20)), 'strlen'));
+                if (count($p) >= 2) $out['sequenze'][] = ['titolo' => $s($q['titolo'] ?? '', 300), 'passi' => $p, 'spiegazione' => $s($q['spiegazione'] ?? '')];
+            }
+            break;
+        case 'codice':
+            // il codice si salva così com'è (è testo: il player lo mette in una textarea e lo esegue solo nell'iframe isolato o nel worker)
+            $out['linguaggio'] = ($d['linguaggio'] ?? '') === 'python' ? 'python' : 'web';
+            $out['iniziale'] = mb_substr(str_replace("\r", '', (string)($d['iniziale'] ?? '')), 0, 20000);
+            $out['soluzione'] = mb_substr(str_replace("\r", '', (string)($d['soluzione'] ?? '')), 0, 20000);
+            $out['ingresso'] = mb_substr(str_replace("\r", '', (string)($d['ingresso'] ?? '')), 0, 2000);
+            $out['controlli'] = [];
+            foreach (array_slice($d['controlli'] ?? [], 0, 20) as $c) {
+                $t = (string)($c['tipo'] ?? '');
+                $v = mb_substr(str_replace("\r", '', (string)($c['valore'] ?? '')), 0, 2000);
+                if (!isset(CONTROLLI_CODICE[$t]) || trim($v) === '') continue;
+                $out['controlli'][] = ['tipo' => $t, 'valore' => $v, 'messaggio' => $s($c['messaggio'] ?? '', 300), 'aiuto' => $s($c['aiuto'] ?? '', 500)];
             }
             break;
         case 'aperta':

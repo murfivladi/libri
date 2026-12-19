@@ -160,3 +160,43 @@ body.incorporato .contenuto-apri { padding:16px 16px 28px; max-width:none; }
 .video-classe { margin:0; background:var(--sc-carta); border:1px solid var(--sc-linea); border-radius:12px; overflow:hidden; }
 .video-classe video { width:100%; display:block; background:#000; aspect-ratio:16/9; }
 .video-classe figcaption { padding:8px 10px; font-family:system-ui,sans-serif; }
+
+/* ---------- «passi» (metti in ordine i passi di un algoritmo) ---------- */
+.lista-passi { list-style:decimal; margin:6px 0 0; padding-left:28px; display:grid; gap:6px; }
+.passo-es { display:flex; align-items:center; gap:6px; padding:6px 8px; border:2px solid var(--sc-linea); border-radius:10px; background:var(--sc-carta); cursor:grab; }
+.passo-es .testo-passo { flex:1; }
+.passo-es .sposta { font:700 1rem system-ui,sans-serif; width:34px; height:34px; border-radius:8px; border:1px solid var(--sc-linea); background:#fff; cursor:pointer; }
+.passo-es.giusta { border-color:#2e7d32; background:#e8f5e9; }
+.passo-es.sbagliata { border-color:#c62828; background:#ffebee; }
+.bloccato .passo-es .sposta { visibility:hidden; }
+
+/* ---------- editor del codice (esercizi «codice» e laboratorio) ---------- */
+.vs-codice { border:2px solid #2a2d48; border-radius:12px; overflow:hidden; background:#1d1f33; margin:8px 0 12px; }
+.barra-codice { display:flex; align-items:center; gap:8px; padding:8px 10px; background:#2a2d48; }
+.etichetta-ling { flex:1; color:#9aa0d6; font:700 .8rem ui-monospace,"JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.5px; }
+.barra-codice .bottone-es { padding:7px 14px; font-size:.95rem; }
+.barra-codice .bottone-es.esegui { background:#19a463; border-color:#12804c; }
+.barra-codice .bottone-es.piccolo { background:transparent; color:#cfd3ff; border-color:#4a4f7a; }
+.area-codice { display:flex; position:relative; }
+.numeri-righe { margin:0; padding:12px 8px; min-width:38px; text-align:right; color:#6f74a3; font:14px/1.55 ui-monospace,"JetBrains Mono",monospace; overflow:hidden; user-select:none; background:#1d1f33; }
+.testo-codice { flex:1; min-height:220px; resize:vertical; border:0; outline:0; padding:12px 12px 12px 6px; background:#1d1f33; color:#e9ebff; font:14px/1.55 ui-monospace,"JetBrains Mono",monospace; tab-size:4; white-space:pre; overflow:auto; caret-color:#ffcc66; }
+.testo-codice:focus { box-shadow:inset 0 0 0 2px #6c4bd8; }
+.ingresso-box { background:#24273f; color:#cfd3ff; padding:6px 10px; font:.9rem system-ui,sans-serif; }
+.ingresso-box textarea { width:100%; margin-top:6px; background:#1d1f33; color:#e9ebff; border:1px solid #4a4f7a; border-radius:6px; font:14px ui-monospace,monospace; padding:6px; }
+.uscita-codice { margin:0; padding:12px; min-height:60px; max-height:320px; overflow:auto; background:#fff; color:#1d2030; border-top:2px dashed #9aa0d6; font:14px/1.5 ui-monospace,"JetBrains Mono",monospace; white-space:pre-wrap; }
+.uscita-codice.in-corso { color:#636a7e; font-style:italic; }
+.uscita-codice .errore-py { color:#c62828; display:block; }
+.titolo-anteprima { background:#2a2d48; color:#9aa0d6; font:700 .75rem ui-monospace,monospace; text-transform:uppercase; padding:4px 10px; }
+.anteprima-web { display:block; width:100%; height:300px; border:0; background:#fff; }
+.errori-web { color:#c62828; }
+.vs-esercizio.verificato .vs-codice { opacity:.85; }
+
+/* ---------- laboratorio.php ---------- */
+.lab-schede { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.lab-schede button { font:600 1rem system-ui,sans-serif; padding:9px 16px; border-radius:10px; border:2px solid var(--sc-linea); background:var(--sc-carta); cursor:pointer; }
+.lab-schede button[aria-selected="true"] { border-color:#6c4bd8; background:#efeafd; color:#3b2a8a; }
+.lab-esempi { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:6px 0; font-size:.95rem; }
+.lab-esempi button { font:inherit; padding:5px 10px; border-radius:999px; border:1px solid var(--sc-linea); background:#fff; cursor:pointer; }
+.lab-testata { display:flex; gap:16px; align-items:center; }
+.lab-testata img { height:110px; }
+@media (max-width:640px) { .lab-testata img { display:none; } .testo-codice { min-height:180px; font-size:13px; } }

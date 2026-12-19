@@ -322,6 +322,23 @@ chk "importa: esercizi del capitolo caricati" "$(sql "SELECT COUNT(*) FROM eserc
 chk "importa: punti come nel PDF (CFC-8: 18)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"CFC-8\"")->fetch());')" 18
 chk "esporta: JSON" "$(curl -s -b "$J" "$B/admin/esercizi.php?esporta=$LID" | conta '"codice": "CFC-15"')" 1
 
+# «Bottega Digitale»: esercizi del capitolo 1 (passi, codice Python) e laboratorio di codice
+Tk=$(tok "admin/esercizi.php")
+post admin/esercizi.php -F csrf=$Tk -F azione=importa -F libro_id=$LID -F "file=@$REPO/scuola/bottega-digitale/capitolo-01/esercizi.json" >/dev/null
+chk "bottega: 10 esercizi importati" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice LIKE 'BD-%'")" 10
+chk "bottega: punti dei passi (3 sequenze)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-103\"")->fetch());')" 3
+chk "bottega: punti del codice (2 controlli)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-108\"")->fetch());')" 2
+chk "bottega: palestra senza controlli accettata" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice = 'BD-110'")" 1
+for c in BD-103 BD-108; do chk "apri $c" "$(code "apri.php?c=$c")" 200; senza_errori "apri $c"; done
+chk "apri BD-108: carica l'editor del codice" "$(conta 'assets/codice.js' < "$T/out.html")" 1
+chk "laboratorio.php" "$(code laboratorio.php)" 200; senza_errori laboratorio.php
+chk "scuola.php: link al laboratorio" "$(curl -s "$B/scuola.php" | conta 'href="laboratorio.php"')" 1
+chk "admin: editor dei nuovi tipi" "$(curl -s -b "$J" "$B/admin/esercizi.php?nuovo=1" | grep -cE 'value="(passi|codice)"')" 2
+chk "soluzioni prof: passi e codice" "$(php -r 'require "inc/classi.php"; foreach (["BD-103","BD-108"] as $c) echo count(soluzione_righe(db()->query("SELECT * FROM esercizi WHERE codice = \"$c\"")->fetch()));')" 33
+if [ -z "${SENZA_BROWSER:-}" ]; then
+  BASE="$B" node "$REPO/sito/tests/codice-browser.js" && ok=$((ok+1)) || { ko=$((ko+1)); echo "FAIL: test del codice nel browser"; }
+fi
+
 # lo studente cancella il suo profilo; il prof elimina il suo account
 Tk=$(tokj "$JS" studente.php)
 postj "$JS" "studente.php?a=cancella" -d "csrf=$Tk" >/dev/null

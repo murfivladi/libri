@@ -176,6 +176,8 @@ function etichette_voci(array $e): array {
             }
             break;
         case 'gruppi': foreach ($d['gruppi'] ?? [] as $g) foreach ($g['elementi'] as $x) $o[] = $x . ' → ' . $g['nome']; break;
+        case 'passi': foreach ($d['sequenze'] ?? [] as $q) $o[] = $q['titolo'] !== '' ? (string)$q['titolo'] : implode(' → ', array_slice($q['passi'], 0, 3)) . '…'; break;
+        case 'codice': foreach ($d['controlli'] ?? [] as $c) $o[] = ($c['messaggio'] !== '' ? $c['messaggio'] : (CONTROLLI_CODICE[$c['tipo']] ?? $c['tipo'])) . ' «' . $c['valore'] . '»'; break;
     }
     return $o;
 }
@@ -227,6 +229,11 @@ function soluzione_righe(array $e): array {
         case 'ordina': foreach ($d['frasi'] ?? [] as $f) $o[] = (string)$f['testo']; break;
         case 'aperta': foreach ($d['domande'] ?? [] as $q) $o[] = $q['testo'] . ($q['esempio'] !== '' ? ' → es.: ' . $q['esempio'] : ''); break;
         case 'gruppi': foreach ($d['gruppi'] ?? [] as $g) $o[] = $g['nome'] . ': ' . implode(', ', $g['elementi']); break;
+        case 'passi': foreach ($d['sequenze'] ?? [] as $q) $o[] = ($q['titolo'] !== '' ? $q['titolo'] . ': ' : '') . implode(' → ', $q['passi']); break;
+        case 'codice':
+            foreach ($d['controlli'] ?? [] as $c) $o[] = ($c['messaggio'] !== '' ? $c['messaggio'] : (CONTROLLI_CODICE[$c['tipo']] ?? $c['tipo'])) . ' «' . $c['valore'] . '»';
+            if (trim((string)($d['soluzione'] ?? '')) !== '') $o[] = 'Soluzione possibile: ' . $d['soluzione'];
+            break;
         case 'tocca':
             foreach ($d['frasi'] ?? [] as $f) {
                 $w = preg_split('/\s+/u', trim((string)$f['testo'])); $segni = (array)($f['segni'] ?? []);

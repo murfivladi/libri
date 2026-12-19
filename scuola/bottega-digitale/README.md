@@ -1,0 +1,20 @@
+# «Bottega Digitale» · informatica e programmazione per la scuola media
+
+- `decisioni.md` le scelte di Vlad · `piano.md` il piano dei 12 capitoli
+- `personaggi.json`, `riferimenti/` schede dei personaggi · `prompt-pose.md` prompt per le pose (le genera Vlad)
+- `pose/*.jpg` pose di Vlad → `python3 scuola/bottega-digitale/scontorna.py` → `figure/*.png` (sfondo trasparente)
+- `stile.css` stile del libro: **a colori** e **bianco e nero economico** (classe `bn` sul `<body>`: niente fondi pieni, immagini in grigio)
+- `capitolo-NN/capitolo.html` il testo · `capitolo-NN/esercizi.py` → `esercizi.json` (versioni online, codici BD-NNN)
+
+## Creare i PDF (due versioni)
+```
+NODE_PATH=$(npm root -g) node scuola/bottega-digitale/build.js capitolo-01/capitolo.html [cartella-anteprime]
+```
+- `build/bottega-digitale-capitolo-01.pdf` a colori → per il sito (lettore online)
+- `build/bottega-digitale-capitolo-01-bn.pdf` bianco e nero → per stampare a casa o a scuola
+Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto c'è un riquadro tratteggiato).
+
+## Sul sito
+1. Admin → Nuovo libro: titolo **Bottega Digitale** (sigla dei codici: BD), Sezione **Scuola**, PDF **a colori**.
+2. Admin → Esercizi → Importa: `capitolo-01/esercizi.json`, scegliendo il libro.
+3. Laboratorio di codice: `laboratorio.php` (già nel sito, link da `scuola.php`).
