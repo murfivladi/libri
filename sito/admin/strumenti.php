@@ -27,6 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Content-Disposition: attachment; filename="backup-' . date('Y-m-d-His') . '.sqlite"');
             header('Content-Length: ' . filesize($tmp));
             readfile($tmp); @unlink($tmp); exit;
+        case 'trasloco':   // il sito principale ha cambiato indirizzo: aggiorna gli indirizzi dei file nel database
+            try {
+                $n = cambia_indirizzo_file((string)($_POST['vecchio'] ?? ''), (string)($_POST['nuovo'] ?? ''));
+                registra('Trasloco: indirizzo dei file cambiato', trim($_POST['vecchio'] ?? '') . ' → ' . trim($_POST['nuovo'] ?? '') . " ($n campi)");
+                flash("Indirizzi dei file aggiornati: $n campi cambiati.");
+            } catch (InvalidArgumentException $e) { flash($e->getMessage(), 'errore'); }
+            break;
         case 'csv':
             esporta_csv($pdo->query('SELECT * FROM libri WHERE eliminato IS NULL ORDER BY ordine, numero, id')->fetchAll(), 'catalogo-' . date('Y-m-d') . '.csv');
         case 'json':
@@ -130,6 +137,13 @@ admin_testata('Strumenti', 'strumenti');
     <button class="bottone sec" name="azione" value="csv">Esporta catalogo CSV</button>
     <button class="bottone sec" name="azione" value="json">Esporta catalogo JSON</button></form>
   <p class="muto">Il backup contiene libri, collane, pagine e impostazioni (non i PDF e le immagini: quelli sono nella cartella <code>uploads/</code>, copiala via FTP).</p>
+</div>
+<div class="pannello"><h2 style="margin-top:0">🚚 Trasloco: il sito ha cambiato indirizzo</h2>
+  <p class="muto">Dopo aver spostato il sito principale su un indirizzo nuovo (e copiato via FTP la cartella <code>uploads/</code>), cambia qui gli indirizzi dei file salvati nel database: copertine, PDF, audio, video, logo. Prima scarica un backup! Poi aggiorna l'indirizzo dei file anche in <a href="database.php">Database</a> su ogni sito che usa questo database.</p>
+  <form method="post"><?= csrf_campo() ?>
+    <label>Indirizzo vecchio <input type="url" name="vecchio" required placeholder="https://vladinc.ru/libri"></label>
+    <label>Indirizzo nuovo <input type="url" name="nuovo" required value="<?= e(file_base()) ?>" placeholder="https://nuovodominio.it/libri"></label>
+    <button class="bottone" name="azione" value="trasloco" data-conferma="Cambiare l'indirizzo dei file in tutto il database? Hai scaricato il backup?">Cambia gli indirizzi</button></form>
 </div>
 <div class="pannello"><h2 style="margin-top:0">Importa da CSV</h2>
   <form method="post" enctype="multipart/form-data"><?= csrf_campo() ?>

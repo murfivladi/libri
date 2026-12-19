@@ -143,6 +143,25 @@ function file_usato(string $cartella, string $valore): bool {
     return false;
 }
 
+// Campi del database che contengono file caricati (indirizzi interi quando c'è file_url_base).
+const CAMPI_FILE = [['libri', 'copertina'], ['collane', 'banner'], ['libri', 'pdf'], ['libri', 'pdf_ru'], ['libri', 'pdf_stampa'],
+                    ['contenuti', 'file'], ['lavagne', 'video'], ['lavori_ai', 'risultato'], ['impostazioni', 'valore']];
+// Trasloco con cambio di indirizzo: «https://vecchio/uploads/…» diventa «https://nuovo/uploads/…» in tutto il database.
+// Restituisce quanti campi sono cambiati. I file vanno copiati a mano (FTP) nella cartella uploads del sito nuovo.
+function cambia_indirizzo_file(string $vecchio, string $nuovo): int {
+    $vecchio = rtrim(trim($vecchio), '/'); $nuovo = rtrim(trim($nuovo), '/');
+    foreach ([$vecchio, $nuovo] as $u) if (!preg_match('#^https?://[^\s/]+#i', $u)) throw new InvalidArgumentException('Gli indirizzi devono cominciare con https://');
+    if (strcasecmp($vecchio, $nuovo) === 0) return 0;
+    $da = $vecchio . '/uploads/'; $a = $nuovo . '/uploads/';
+    $n = 0;
+    foreach (CAMPI_FILE as [$t, $c]) {
+        $st = db()->prepare("UPDATE $t SET $c = REPLACE($c, ?, ?) WHERE INSTR($c, ?) > 0");    // INSTR: uguale in SQLite e MySQL
+        $st->execute([$da, $a, $da]);
+        $n += $st->rowCount();
+    }
+    return $n;
+}
+
 // Elimina il file solo se è nostro e nessun altro record lo usa.
 function elimina_file(string $cartella, string $valore): void {
     if ($valore === '' || !e_nostro($valore) || file_usato($cartella, $valore)) return;

@@ -93,6 +93,18 @@ db()->exec("UPDATE libri SET pubblicato = 1, pubblica_il = '2999-01-01 00:00:00'
 db()->exec("UPDATE libri SET pubblicato = 1 WHERE slug = 'b'");
 prova('programmato non visibile', ['b'], db()->query('SELECT slug FROM libri l WHERE ' . sql_visibile('l'))->fetchAll(PDO::FETCH_COLUMN));
 
+// trasloco: cambia l'indirizzo dei file in tutto il database
+db()->prepare('INSERT INTO libri (slug, titolo, copertina, pdf, pdf_stampa) VALUES (?,?,?,?,?)')->execute(['t1', 'T1', 'https://vecchio.it/libri/uploads/cover/a.jpg', 'https://vecchio.it/libri/uploads/pdf/b.pdf', 'c.pdf']);
+db()->prepare('INSERT INTO libri (slug, titolo, copertina) VALUES (?,?,?)')->execute(['t2', 'T2', 'https://altro.it/libri/uploads/cover/x.jpg']);
+imposta('logo_grande', 'https://vecchio.it/libri/uploads/cover/logo.png');
+prova('trasloco: campi cambiati (copertina, pdf, logo)', 3, cambia_indirizzo_file('https://vecchio.it/libri/', 'https://nuovo.it'));
+prova('trasloco: copertina e pdf', 'https://nuovo.it/uploads/cover/a.jpg|https://nuovo.it/uploads/pdf/b.pdf|c.pdf', implode('|', db()->query("SELECT copertina, pdf, pdf_stampa FROM libri WHERE slug = 't1'")->fetch(PDO::FETCH_NUM)));
+prova('trasloco: file di un altro sito intatto', 'https://altro.it/libri/uploads/cover/x.jpg', db()->query("SELECT copertina FROM libri WHERE slug = 't2'")->fetchColumn());
+prova('trasloco: logo nelle impostazioni', 'https://nuovo.it/uploads/cover/logo.png', db()->query("SELECT valore FROM impostazioni WHERE chiave = 'logo_grande'")->fetchColumn());
+prova('trasloco: stesso indirizzo, niente da fare', 0, cambia_indirizzo_file('https://nuovo.it', 'https://nuovo.it/'));
+$err = ''; try { cambia_indirizzo_file('vecchio.it', 'https://nuovo.it'); } catch (InvalidArgumentException $e) { $err = 'ok'; }
+prova('trasloco: indirizzo senza https rifiutato', 'ok', $err);
+
 // traduzioni russe complete
 exec('php ' . escapeshellarg(__DIR__ . '/chiavi_ru.php'), $outRu, $rcRu);
 prova('traduzioni russe complete', 0, $rcRu);

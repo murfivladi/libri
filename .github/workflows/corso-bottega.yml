@@ -1,18 +1,20 @@
 # Sito del corso «Bottega Digitale». Per un sito nuovo copia questo file (es. corso-matematica.yml)
 # e cambia solo le due righe segnate con ◀ (oppure:  bash .github/nuovo-corso.sh MATEMATICA "Matematica facile").
 # Poi nel repository crea la variabile <SIGLA>_FTP_DIR (es. MATEMATICA_FTP_DIR = ./matematicafacile.it/www/).
+# Trasloco su un altro hosting: segreti <SIGLA>_FTP_HOST/PORT/USER/PASS e variabile <SIGLA>_FTP_DIR.
 name: 'Corso · Bottega Digitale'                 # ◀ nome che vedi in Actions
 
 on:
   push:
     branches: [claude/laughing-hamilton-4o6jud]  # ramo di pubblicazione
-    paths: ['sito/**', '.github/workflows/modello-corso.yml']
+    paths: ['sito/**', '.github/workflows/modello-sito.yml']
   workflow_dispatch:                             # e a mano: Actions → questo workflow → Run workflow
 
 jobs:
   pubblica:
-    uses: ./.github/workflows/modello-corso.yml
+    uses: ./.github/workflows/modello-sito.yml
     with:
       sigla: BOTTEGA                             # ◀ sigla: BOTTEGA_FTP_DIR, BOTTEGA_FTP_HOST…
       nome: Bottega Digitale
+      tipo: corso
     secrets: inherit

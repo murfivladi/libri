@@ -64,7 +64,7 @@ Senza `data/config.php` il sito usa SQLite (un solo sito, tutto in locale: va be
 ## Sito di un corso (es. «Bottega Digitale» su un dominio suo)
 Lo stesso codice fa anche da sito **indipendente** di un corso: dominio suo, database suo, file suoi, admin, prof e studenti suoi.
 - **Admin → Impostazioni → Tipo di sito → «Sito di un corso»** (oppure `'tipo_sito' => 'corso'` in `data/config.php`): la home diventa il corso (personaggi, «Hai un codice dal libro?», studenti, prof, laboratorio, il libro); niente catalogo dei romanzi, niente collane (`collane.php` e `scuola.php` portano alla home), solo italiano. Nome, titoli e colori predefiniti sono quelli di Bottega Digitale e si cambiano in Impostazioni e Aspetto. I libri nuovi sono già in Sezione «Scuola».
-- Messa online: crea il dominio e la cartella sull'hosting, poi nel repository la variabile **`BOTTEGA_FTP_DIR`** (es. `./bottegadigitale.it/www/`). Il workflow **`corso-bottega.yml`** («Corso · Bottega Digitale») usa il modello **`modello-corso.yml`**: fa i test e carica lì lo stesso codice, da solo a ogni push sul ramo di pubblicazione o a mano da Actions → Run workflow. Su un altro hosting aggiungi i segreti `BOTTEGA_FTP_HOST`, `BOTTEGA_FTP_PORT`, `BOTTEGA_FTP_USER`, `BOTTEGA_FTP_PASS` (e se serve la variabile `BOTTEGA_FTP_PROTOCOL` = `ftp`); senza, usa gli `FTP_*` della casa editrice.
+- Messa online: crea il dominio e la cartella sull'hosting, poi nel repository la variabile **`BOTTEGA_FTP_DIR`** (es. `./bottegadigitale.it/www/`). Il workflow **`corso-bottega.yml`** («Corso · Bottega Digitale») usa il modello **`modello-sito.yml`**: fa i test e carica lì lo stesso codice, da solo a ogni push sul ramo di pubblicazione o a mano da Actions → Run workflow. Su un altro hosting aggiungi i segreti `BOTTEGA_FTP_HOST`, `BOTTEGA_FTP_PORT`, `BOTTEGA_FTP_USER`, `BOTTEGA_FTP_PASS` (e se serve la variabile `BOTTEGA_FTP_PROTOCOL` = `ftp`); senza, usa gli `FTP_*` della casa editrice.
 - **Altri siti, quanti vuoi**: `bash .github/nuovo-corso.sh SIGLA "Nome del sito"` crea `.github/workflows/corso-sigla.yml` (o copia `corso-bottega.yml` e cambia nome e sigla), poi crea la variabile `SIGLA_FTP_DIR`. Ogni sito ha database, file e admin suoi.
 - Primo avvio: apri `https://dominio/admin/` e crea la password (database SQLite nuovo, oppure MySQL da Admin → Database con un database **diverso** da quello della casa editrice), scegli «Sito di un corso», crea il codice per i prof (Admin → Scuola), aggiungi il libro (PDF a colori + PDF bianco e nero per la stampa) e importa gli `esercizi.json` dei capitoli.
 - Test: `bash sito/tests/corso.sh`.
@@ -100,7 +100,22 @@ CON_BROWSER=1 … bash sito/tests/duesiti.sh    # in più: il secondario apre PD
 Su GitHub li esegue `.github/workflows/test-sito.yml` (PHP 8.3 e 8.0, MySQL 8 come servizio); il deploy parte solo se unit, end-to-end e due siti passano.
 
 ## Deploy automatico
-Ogni push sul branch `claude/laughing-hamilton-4o6jud` che cambia `sito/` avvia `.github/workflows/deploy-sito.yml`: prima i test, poi il caricamento via FTP **nelle due cartelle** con le stesse credenziali.
-Secrets: `FTP_HOST`, `FTP_PORT`, `FTP_USER`, `FTP_PASS`. Variabili opzionali: `FTP_PROTOCOL` (`ftps` di default, oppure `ftp`), `FTP_DIR_PRINCIPALE` (default `./vladinc.ru/www/libri/`) e `FTP_DIR_SECONDARIO` (default `./libri.vladinc.ru/www/`).
+Tutti i siti usano un solo modello, **`.github/workflows/modello-sito.yml`** (test, poi caricamento via FTP). Ogni sito ha un file corto che lo chiama, con una **SIGLA**:
+- `sito-vlad-editore.yml` («Sito · Vlad Editore»): `PRINCIPALE` (vladinc.ru/libri, ha i file) e poi `SECONDARIO` (libri.vladinc.ru);
+- `corso-bottega.yml` («Corso · Bottega Digitale»): `BOTTEGA`; altri corsi con `bash .github/nuovo-corso.sh SIGLA "Nome"`.
+
+Partono a ogni push sul branch `claude/laughing-hamilton-4o6jud` che cambia `sito/`, o a mano da Actions → Run workflow.
+Per ogni SIGLA il modello cerca (Settings → Secrets and variables → Actions): variabile `<SIGLA>_FTP_DIR` (cartella sull'hosting), variabile `<SIGLA>_FTP_PROTOCOL` (`ftps` o `ftp`), segreti `<SIGLA>_FTP_HOST`, `<SIGLA>_FTP_PORT`, `<SIGLA>_FTP_USER`, `<SIGLA>_FTP_PASS`. Se mancano usa quelli comuni: segreti `FTP_HOST`, `FTP_PORT`, `FTP_USER`, `FTP_PASS` e variabile `FTP_PROTOCOL`; per la casa editrice anche le vecchie variabili `FTP_DIR_PRINCIPALE` (default `./vladinc.ru/www/libri/`) e `FTP_DIR_SECONDARIO` (default `./libri.vladinc.ru/www/`).
+
+## Trasloco su un altro hosting
+Esempio: il sito principale va su un hosting nuovo. Il codice non cambia: cambiano solo le impostazioni su GitHub.
+1. **Prima, sul sito vecchio**: Admin → Strumenti → 💾 backup; con un programma FTP (es. FileZilla) scarica la cartella `uploads/` e il file `data/config.php` (e `data/sito.sqlite` se il sito usa SQLite).
+2. **Sul nuovo hosting** crea la cartella del sito (PHP 8 con pdo_sqlite o pdo_mysql, gd, curl).
+3. **Su GitHub** crea i segreti `PRINCIPALE_FTP_HOST`, `PRINCIPALE_FTP_PORT`, `PRINCIPALE_FTP_USER`, `PRINCIPALE_FTP_PASS` e la variabile `PRINCIPALE_FTP_DIR` (es. `./nuovodominio.it/www/`). Poi Actions → «Sito · Vlad Editore» → Run workflow: il codice va sul nuovo hosting. Il secondario resta dov'è (o si sposta allo stesso modo con `SECONDARIO_…`).
+4. **Carica via FTP** sul nuovo hosting `uploads/` e `data/` (config e database). Il database MySQL sul VPS non si sposta: basta che il nuovo hosting possa collegarsi (controlla in Admin → Database → Prova la connessione).
+5. **Se cambia anche l'indirizzo** (dominio): sul nuovo sito Admin → Database → aggiorna «indirizzo dei file» e «indirizzo ufficiale»; poi Admin → Strumenti → 🚚 Trasloco: vecchio indirizzo → nuovo (cambia copertine, PDF, audio, video e logo in tutto il database). Sul sito secondario aggiorna l'indirizzo dei file in Admin → Database.
+6. Punta il dominio al nuovo hosting. Quando tutto va, cancella i vecchi segreti `FTP_*` se non servono più a nessun sito.
+Un sito di corso trasloca allo stesso modo, con la sua SIGLA (es. `BOTTEGA_FTP_…`).
+
 Il deploy non tocca mai `data/config.php`, i database SQLite e la cartella `uploads/`.
 `.htaccess` usa `ErrorDocument 404 /404.php`, che funziona se il sito sta nella radice del dominio o sottodominio (per vladinc.ru/libri Apache mostra la sua pagina 404 per gli indirizzi non-PHP).
