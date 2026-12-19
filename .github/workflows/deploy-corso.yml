@@ -1,0 +1,80 @@
+name: Pubblica il sito del corso (Bottega Digitale)
+
+# Sito indipendente del corso «Bottega Digitale»: dominio suo, database suo, file suoi.
+# Usa lo stesso codice di sito/ (in Admin → Impostazioni il sito è «Sito di un corso»).
+# Serve la variabile del repository FTP_DIR_CORSO, la cartella del dominio sull'hosting (es. ./bottegadigitale.it/www/).
+# FTP: segreti CORSO_FTP_HOST, CORSO_FTP_PORT, CORSO_FTP_USER, CORSO_FTP_PASS; se mancano usa gli FTP_* della casa editrice
+# (stesso hosting). Protocollo: variabile CORSO_FTP_PROTOCOL, poi FTP_PROTOCOL, altrimenti ftps.
+# Il file data/config.php, il database SQLite e la cartella uploads del corso non vengono mai toccati.
+# Si avvia da solo a ogni push sul ramo di pubblicazione che tocca il sito, oppure a mano (Actions → questo workflow → Run workflow).
+
+on:
+  push:
+    branches: [claude/laughing-hamilton-4o6jud]
+    paths:
+      - 'sito/**'
+      - 'scuola/bottega-digitale/capitolo-*/esercizi.json'
+      - '.github/workflows/deploy-corso.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-corso
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, gd, curl, fileinfo, mbstring, iconv
+
+      # Se un test fallisce il sito del corso NON viene caricato.
+      - name: Controllo sintassi PHP
+        run: find sito -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test di unità
+        run: php sito/tests/unit.php
+      - name: Test del sito di un corso e della sezione Scuola
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-reportlab
+          bash sito/tests/corso.sh
+          SENZA_BROWSER=1 bash sito/tests/scuola.sh
+
+      - name: Manca la cartella del corso?
+        if: ${{ vars.FTP_DIR_CORSO == '' }}
+        run: |
+          echo "::warning::Sito del corso non caricato: crea la variabile del repository FTP_DIR_CORSO (Settings → Secrets and variables → Actions → Variables), es. ./bottegadigitale.it/www/"
+
+      - name: Carica sul sito del corso
+        if: ${{ vars.FTP_DIR_CORSO != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.CORSO_FTP_HOST || secrets.FTP_HOST }}
+          port: ${{ secrets.CORSO_FTP_PORT || secrets.FTP_PORT }}
+          username: ${{ secrets.CORSO_FTP_USER || secrets.FTP_USER }}
+          password: ${{ secrets.CORSO_FTP_PASS || secrets.FTP_PASS }}
+          protocol: ${{ vars.CORSO_FTP_PROTOCOL || vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ vars.FTP_DIR_CORSO }}
+          local-dir: ./sito/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            data/*.sqlite
+            data/config.php
+            data/reset-*.txt
+            uploads/pdf/**
+            uploads/cover/**
+            uploads/thumb/**
+            uploads/media/**
+            tests/**
+            README.md
+            ADMIN.md
+            importa.php
+            gazzettona/**

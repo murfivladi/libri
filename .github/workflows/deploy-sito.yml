@@ -5,9 +5,7 @@ name: Pubblica il sito su FTP
 #   ./libri.vladinc.ru/www   -> sito secondario (stesso database, i file stanno sul principale)
 # Le cartelle si possono cambiare con le variabili del repository FTP_DIR_PRINCIPALE e FTP_DIR_SECONDARIO.
 # Il file data/config.php (database e ruolo di ciascun sito) e la cartella uploads non vengono mai toccati.
-# Sito del corso «Bottega Digitale» (dominio suo, database suo): si carica solo se esiste la variabile del repository
-# FTP_DIR_CORSO (es. ./bottegadigitale.it/www/). Se sta su un altro hosting, crea i segreti CORSO_FTP_HOST, CORSO_FTP_PORT,
-# CORSO_FTP_USER e CORSO_FTP_PASS; altrimenti usa gli stessi FTP_* della casa editrice.
+# Il sito del corso «Bottega Digitale» ha il suo workflow: deploy-corso.yml.
 
 on:
   push:
@@ -67,8 +65,6 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q python3-reportlab
           SENZA_BROWSER=1 bash sito/tests/scuola.sh
-      - name: Test del sito di un corso (Bottega Digitale)
-        run: bash sito/tests/corso.sh
 
       - name: Carica sul sito principale (vladinc.ru/libri)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -121,30 +117,3 @@ jobs:
             README.md
             ADMIN.md
             importa.php
-
-      - name: Carica sul sito del corso (Bottega Digitale, dominio suo)
-        if: ${{ vars.FTP_DIR_CORSO != '' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.CORSO_FTP_HOST || secrets.FTP_HOST }}
-          port: ${{ secrets.CORSO_FTP_PORT || secrets.FTP_PORT }}
-          username: ${{ secrets.CORSO_FTP_USER || secrets.FTP_USER }}
-          password: ${{ secrets.CORSO_FTP_PASS || secrets.FTP_PASS }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          server-dir: ${{ vars.FTP_DIR_CORSO }}
-          local-dir: ./sito/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            data/*.sqlite
-            data/config.php
-            data/reset-*.txt
-            uploads/pdf/**
-            uploads/cover/**
-            uploads/thumb/**
-            uploads/media/**
-            tests/**
-            README.md
-            ADMIN.md
-            importa.php
-            gazzettona/**
