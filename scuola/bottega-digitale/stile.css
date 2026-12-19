@@ -1,0 +1,237 @@
+/* «Bottega Digitale» · Vlad Editore Scuola · informatica e programmazione per la scuola media.
+   Pagine A4. Ogni <section class="pagina"> è una pagina; .pari = sinistra, .dispari = destra.
+   Due versioni dallo stesso HTML (build.js):
+     - a colori (sito, lettore online)            → <body>
+     - bianco e nero economica (stampa a casa)     → <body class="bn">: niente fondi pieni, poco inchiostro.
+   Colori delle parti: 1 viola, 2 blu, 3 arancione, 4 verde (variabile --parte sul <body>: data-parte="1".."4"). */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  --p1: #6c4bd8; --p1c: #efeafd;
+  --p2: #1f6fd1; --p2c: #e6f0fc;
+  --p3: #f0782a; --p3c: #fdeee3;
+  --p4: #1f9d5c; --p4c: #e3f5ec;
+  --parte: var(--p1); --parte-c: var(--p1c);
+  --def: #128c8c; --def-c: #e2f4f3;          /* Definizione · Zia Pina */
+  --bug: #e0383e; --bug-c: #fde6e6;          /* Trova il bug! · Bug */
+  --app: #8a3ffc; --app-c: #f2ebff;          /* PER approfondire · Amira */
+  --sap: #f2b705; --sap-c: #fff5d4;          /* Lo sapevi? · Leo */
+  --pensa: #1f6fd1; --pensa-c: #e6f0fc;      /* Pensa come un computer · Rocco */
+  --design: #e64b8b; --design-c: #fde8f1;    /* Occhio al design · Nina */
+  --es: #19a463; --es-c: #e5f6ed;            /* ESERCIZI */
+  --notte: #1d1f33; --notte-2: #2a2d48;      /* codice */
+  --testo: #1d2030; --muto: #636a7e; --linea: #d5d9e4;
+  --serif: "Bitstream Charter", Charter, Georgia, serif;
+  --sans: Inter, "Liberation Sans", Arial, sans-serif;
+  --titoli: "Inter Display", Inter, sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font: 10.8pt/1.45 var(--serif); color: var(--testo);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #8a8f99;
+}
+body[data-parte="2"] { --parte: var(--p2); --parte-c: var(--p2c); }
+body[data-parte="3"] { --parte: var(--p3); --parte-c: var(--p3c); }
+body[data-parte="4"] { --parte: var(--p4); --parte-c: var(--p4c); }
+
+.pagina { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: #fff; break-after: page; padding: 18mm 16mm 20mm 19mm; }
+.pagina.pari { padding: 18mm 19mm 20mm 16mm; }
+@media screen { .pagina { margin: 8mm auto; box-shadow: 0 4px 20px #0005; } }
+h1, h2, h3, h4 { margin: 0; line-height: 1.12; font-family: var(--titoli); }
+p { margin: 0 0 2.2mm; }
+.sans { font-family: var(--sans); }
+code, .m { font-family: var(--mono); font-size: .88em; background: var(--parte-c); padding: 0 1mm; border-radius: 1mm; }
+b.c { color: var(--parte); }
+
+/* ---------- pixel nell'angolo e piede ---------- */
+.pixel { position: absolute; top: 0; right: 0; width: 30mm; height: 14mm;
+  background:
+    linear-gradient(var(--parte), var(--parte)) 100% 0 / 30mm 5mm no-repeat,
+    linear-gradient(var(--parte), var(--parte)) 100% 5mm / 15mm 5mm no-repeat,
+    linear-gradient(var(--parte), var(--parte)) 100% 10mm / 5mm 4mm no-repeat,
+    linear-gradient(var(--parte-c), var(--parte-c)) calc(100% - 15mm) 5mm / 5mm 5mm no-repeat,
+    linear-gradient(var(--parte-c), var(--parte-c)) calc(100% - 5mm) 10mm / 5mm 4mm no-repeat; }
+.pari .pixel { right: auto; left: 0; transform: scaleX(-1); }
+.piede { position: absolute; bottom: 9mm; left: 19mm; right: 16mm; display: flex; justify-content: space-between; align-items: center;
+  font: 600 8.8pt var(--sans); color: var(--muto); }
+.pari .piede { left: 16mm; right: 19mm; flex-direction: row-reverse; }
+.piede .cap b { color: var(--parte); }
+.piede .num { display: inline-block; min-width: 8mm; height: 8mm; line-height: 8mm; text-align: center; background: var(--parte); color: #fff;
+  font: 800 10.5pt var(--mono); margin-left: 2mm; }
+.pari .piede .cap { display: flex; align-items: center; gap: 1.2mm; }
+.pari .piede .cap .num { order: -1; margin-right: 1mm; }
+.pari .piede .num { margin: 0; }
+.piede .sez { font-family: var(--mono); font-size: 8pt; letter-spacing: .3px; }
+.piede .sez::before { content: "> "; color: var(--parte); font-weight: 800; }
+
+/* ---------- apertura (doppia pagina) ---------- */
+.pagina.apertura { padding: 0; }
+.apertura .pixel { display: none; }
+.testata { position: relative; height: 40mm; background: var(--parte); color: #fff; padding: 9mm 18mm 0 19mm; overflow: hidden; }
+.testata::after { content: ""; position: absolute; right: 0; bottom: 0; width: 60mm; height: 15mm;
+  background:
+    linear-gradient(#fff, #fff) 0 10mm / 10mm 5mm no-repeat, linear-gradient(#fff, #fff) 10mm 5mm / 10mm 10mm no-repeat,
+    linear-gradient(#fff, #fff) 20mm 10mm / 10mm 5mm no-repeat, linear-gradient(#fff, #fff) 30mm 0 / 30mm 15mm no-repeat; opacity: .16; }
+.testata .parte { font: 700 9pt var(--mono); letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
+.testata .n { position: absolute; right: 18mm; top: 7mm; font: 800 44pt var(--mono); opacity: .9; }
+.testata h1 { font-size: 27pt; font-weight: 800; margin-top: 2mm; }
+.testata .sotto { font: italic 12pt var(--serif); margin-top: 1.5mm; opacity: .95; }
+.scena { position: relative; height: 118mm; margin: 0; background: linear-gradient(#fff, var(--parte-c)); overflow: hidden; }
+.scena > img { position: absolute; bottom: 4mm; }
+.scena svg.fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nuvola { position: absolute; background: #fff; border: .5mm solid var(--testo); border-radius: 5mm; padding: 2mm 3mm; font: 600 9.3pt/1.3 var(--sans); max-width: 48mm; z-index: 2; }
+.nuvola::after { content: ""; position: absolute; left: 6mm; bottom: -2.6mm; width: 4mm; height: 4mm; background: #fff; border: solid var(--testo); border-width: 0 .5mm .5mm 0; transform: rotate(45deg); }
+.nuvola.dx::after { left: auto; right: 6mm; }
+.nuvola.su::after { bottom: auto; top: -2.6mm; transform: rotate(-135deg); }
+.intro { padding: 6mm 18mm 0 19mm; }
+.intro p { font-size: 11.8pt; line-height: 1.5; margin-bottom: 3mm; }
+.intro { padding-top: 8mm; }
+.obiettivi { margin: 3mm 18mm 0 19mm; border: .6mm solid var(--parte); padding: 3mm 4mm; }
+.obiettivi h3 { font: 800 9pt var(--mono); color: var(--parte); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2mm; }
+.obiettivi .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 5mm; font: 9.6pt/1.3 var(--sans); }
+.obiettivi .griglia div { display: flex; gap: 2mm; }
+.obiettivi .griglia b { flex: none; width: 5mm; height: 5mm; background: var(--parte); color: #fff; font: 800 8pt/5mm var(--mono); text-align: center; }
+.apertura .piede { left: 19mm; right: 18mm; }
+
+/* ---------- mappa del capitolo ---------- */
+.mappa { border: .6mm solid var(--parte); background: #fff; padding: 4mm; }
+.mappa h3 { font: 800 9.5pt var(--mono); color: var(--parte); text-transform: uppercase; margin-bottom: 3mm; }
+.mappa svg { width: 100%; height: auto; display: block; }
+.mappa svg text { font-family: var(--sans); }
+svg .riempi { fill: var(--parte-c); } svg .tratto { stroke: var(--parte); } svg .pieno { fill: var(--parte); }
+svg .testo-p { fill: var(--parte); }
+
+/* ---------- titoli delle unità ---------- */
+.unita { display: flex; align-items: center; gap: 3mm; margin: 0 0 3.5mm; }
+.unita .n { flex: none; width: 10mm; height: 10mm; background: var(--parte); color: #fff; font: 800 15pt/10mm var(--mono); text-align: center; }
+.unita h2 { font-size: 18pt; font-weight: 800; color: var(--testo); }
+.unita h2 small { display: block; font: italic 10pt var(--serif); color: var(--muto); margin-top: .8mm; }
+h3.sotto { font: 800 11.5pt var(--titoli); color: var(--parte); margin: 4mm 0 2mm; }
+h3.sotto::before { content: "■ "; font-size: 8pt; vertical-align: 1.5px; }
+.inizio { font: 800 10pt var(--mono); color: var(--parte); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2mm; }
+.inizio span { color: var(--testo); }
+
+/* ---------- colonne ---------- */
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.due.larga { grid-template-columns: 1.35fr 1fr; }
+.con-figura { display: flex; gap: 5mm; align-items: flex-end; }
+.con-figura > img { flex: none; }
+.con-figura > div { flex: 1; }
+img.fig { display: block; }
+
+/* ---------- box ---------- */
+.box { position: relative; border: .5mm solid var(--c); background: var(--cc); padding: 4.5mm 4mm 3mm; margin: 4mm 0 3.5mm; font-size: 10.3pt; }
+.box > .tit { position: absolute; top: -3mm; left: 3mm; background: var(--c); color: #fff; font: 800 8.6pt/1 var(--mono); padding: 1.3mm 2.5mm; text-transform: uppercase; letter-spacing: .4px; }
+.box > .chi { position: absolute; right: -2mm; bottom: -1mm; height: 26mm; }
+.box.ha-chi { padding-right: 22mm; }
+.box p:last-child { margin-bottom: 0; }
+.box.def { --c: var(--def); --cc: var(--def-c); }
+.box.def .parola { font: 800 11pt var(--titoli); color: var(--def); }
+.box.bug { --c: var(--bug); --cc: var(--bug-c); }
+.box.app { --c: var(--app); --cc: var(--app-c); }
+.box.sap { --c: var(--sap); --cc: var(--sap-c); }
+.box.sap > .tit { color: var(--testo); }
+.box.pensa { --c: var(--pensa); --cc: var(--pensa-c); }
+.box.design { --c: var(--design); --cc: var(--design-c); }
+.box ul, .box ol { margin: 1mm 0 1.5mm; padding-left: 5mm; }
+
+/* ---------- codice ---------- */
+.codice { background: var(--notte); color: #e9ebff; font: 9.3pt/1.55 var(--mono); padding: 3mm 3.5mm 3mm 0; margin: 2.5mm 0 3.5mm; border-radius: 1.5mm; counter-reset: riga; position: relative; }
+.codice .riga { display: block; padding-left: 11mm; position: relative; white-space: pre; }
+.codice .riga::before { counter-increment: riga; content: counter(riga); position: absolute; left: 0; width: 7.5mm; text-align: right; color: #6f74a3; }
+.codice .lingua { position: absolute; right: 2.5mm; top: 1.8mm; font: 700 7pt var(--mono); color: #9aa0d6; text-transform: uppercase; letter-spacing: .5px; }
+.codice .k { color: #ff8fd1; font-weight: 700; } .codice .s { color: #b6f09c; } .codice .n { color: #ffcc66; }
+.codice .f { color: #7fd6ff; } .codice .c { color: #8d92be; font-style: italic; } .codice .t { color: #ff9e7a; }
+.uscita { background: #fff; border: .5mm dashed var(--muto); font: 9pt/1.5 var(--mono); padding: 2mm 3mm; margin: -1.5mm 0 3mm; }
+.uscita::before { content: "▶ USCITA"; display: block; font: 800 7pt var(--mono); color: var(--muto); margin-bottom: .5mm; }
+.pseudo { border-left: 1.5mm solid var(--parte); background: var(--parte-c); font: 9.6pt/1.6 var(--mono); padding: 2.5mm 4mm; margin: 2.5mm 0 3.5mm; }
+.pseudo ol { margin: 0; padding-left: 6mm; }
+.pseudo .kw { font-weight: 800; color: var(--parte); }
+
+/* ---------- esercizi ---------- */
+.esercizi { position: relative; }
+.esercizi-tit { display: inline-block; background: var(--es); color: #fff; font: 800 10pt var(--mono); letter-spacing: 1.5px; padding: 1.5mm 3mm; margin-bottom: 3mm; }
+.esercizi-tit span { font-weight: 500; letter-spacing: 0; opacity: .9; }
+.es { position: relative; margin: 0 0 3.8mm; padding-left: 9mm; font-family: var(--sans); font-size: 10pt; }
+.es > .num { position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; background: var(--es); color: #fff; font: 800 9.5pt/6.5mm var(--mono); text-align: center; }
+.es .cons { font-weight: 700; margin-bottom: 1.5mm; }
+.es .liv { color: var(--es); letter-spacing: -1px; font-size: 8pt; margin-left: 1mm; }
+.es .liv i { color: var(--linea); font-style: normal; }
+.es .digitale { float: right; display: flex; align-items: center; gap: 1.5mm; margin: 0 0 1mm 3mm; font: 600 7pt/1.2 var(--mono); color: var(--muto); text-align: right; }
+.es .digitale b { display: block; font-size: 8.5pt; color: var(--testo); }
+.qr { display: inline-block; width: 13mm; height: 13mm; }
+.qr canvas, .qr img { width: 100% !important; height: 100% !important; display: block; }
+.es ol, .es ul { margin: 0; padding-left: 5mm; }
+.es li { margin-bottom: .8mm; }
+.riga-scrivi { display: block; border-bottom: .3mm solid var(--muto); height: 7mm; }
+.spazio { display: inline-block; min-width: 22mm; border-bottom: .3mm solid var(--muto); }
+.scelte { display: flex; flex-wrap: wrap; gap: 1mm 5mm; }
+.scelte span::before { content: "☐ "; font-size: 11pt; }
+.vf { display: grid; gap: 1mm; }
+.vf .q { display: flex; justify-content: space-between; gap: 4mm; border-bottom: .2mm dotted var(--linea); }
+.vf .q::after { content: "V ☐   F ☐"; white-space: pre; font: 700 9pt var(--mono); flex: none; }
+.passi { display: grid; gap: 1.2mm; }
+.passi div { border: .3mm solid var(--linea); padding: 1.2mm 2mm 1.2mm 10mm; position: relative; }
+.passi div::before { content: ""; position: absolute; left: 2mm; top: 1mm; width: 5mm; height: 5mm; border: .3mm solid var(--muto); }
+.punti { font: 700 8.5pt var(--mono); color: var(--muto); text-align: right; }
+
+/* griglia del robot */
+.griglia-robot { display: block; margin: 1mm 0; }
+.griglia-robot rect.cella { fill: #fff; stroke: #9aa1b5; stroke-width: .6; }
+.griglia-robot .muro { fill: var(--testo); }
+
+/* ---------- laboratorio, verifica, consegna ---------- */
+.lab { border: .7mm solid var(--parte); padding: 4mm; margin-bottom: 4mm; }
+.lab-tit { font: 800 13pt var(--titoli); color: var(--parte); margin-bottom: 2mm; }
+.lab-tit::before { content: "</> "; font-family: var(--mono); }
+.passo { display: flex; gap: 3mm; margin-bottom: 2mm; font-family: var(--sans); font-size: 10pt; }
+.passo > b { flex: none; width: 6mm; height: 6mm; border-radius: 50%; background: var(--parte); color: #fff; text-align: center; font: 800 9pt/6mm var(--mono); }
+.verifica-tit { background: var(--testo); color: #fff; font: 800 13pt var(--mono); padding: 2.5mm 4mm; margin-bottom: 4mm; display: flex; justify-content: space-between; }
+.consegna { border: .7mm dashed var(--parte); padding: 4mm; background: var(--parte-c); }
+.consegna h3 { font: 800 13pt var(--titoli); color: var(--parte); margin-bottom: 2mm; }
+.autoval { width: 100%; border-collapse: collapse; font: 9.5pt var(--sans); margin-top: 2mm; }
+.autoval td, .autoval th { border: .3mm solid var(--linea); padding: 1.5mm 2mm; }
+.autoval th { background: var(--parte-c); text-align: left; }
+.autoval td.f { width: 11mm; text-align: center; font-size: 12pt; }
+table.semplice { border-collapse: collapse; width: 100%; font: 9.6pt var(--sans); margin: 2mm 0 3mm; }
+table.semplice th, table.semplice td { border: .3mm solid var(--linea); padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+table.semplice th { background: var(--parte-c); }
+
+/* ================= VERSIONE BIANCO E NERO (stampa economica) =================
+   Regole: niente fondi pieni grandi, colori → grigi, linee sottili, immagini in scala di grigi e schiarite. */
+body.bn {
+  --p1: #222; --p2: #222; --p3: #222; --p4: #222; --parte: #222; --parte-c: #fff;
+  --def: #222; --bug: #222; --app: #222; --sap: #222; --pensa: #222; --design: #222; --es: #222;
+  --def-c: #fff; --bug-c: #fff; --app-c: #fff; --sap-c: #fff; --pensa-c: #fff; --design-c: #fff; --es-c: #fff;
+  --testo: #111; --muto: #555; --linea: #bbb;
+}
+.bn img { filter: grayscale(1) contrast(1.05) brightness(1.08); }
+.bn .pixel { background:
+    linear-gradient(#222, #222) 100% 0 / 30mm .8mm no-repeat,
+    linear-gradient(#222, #222) 100% 0 / .8mm 14mm no-repeat; }
+.bn .testata { background: #fff; color: #111; border-bottom: 1mm solid #111; }
+.bn .testata::after { display: none; }
+.bn .scena { background: #fff; border-bottom: .3mm solid #999; }
+.bn .scena svg.fondo { filter: grayscale(1); opacity: .55; }
+.bn .piede .num { background: #fff; color: #111; border: .4mm solid #111; }
+.bn .obiettivi .griglia b, .bn .unita .n, .bn .es > .num, .bn .passo > b { background: #fff; color: #111; border: .4mm solid #111; line-height: calc(100% - .8mm); }
+.bn .unita .n { line-height: 9.2mm; } .bn .es > .num { line-height: 5.7mm; } .bn .passo > b { line-height: 5.2mm; } .bn .obiettivi .griglia b { line-height: 4.2mm; }
+.bn .box { border-width: .35mm; }
+.bn .box > .tit { background: #fff; color: #111; border: .35mm solid #111; }
+.bn .box.sap, .bn .box.app { border-style: dashed; }
+.bn .esercizi-tit { background: #fff; color: #111; border: .4mm solid #111; }
+.bn .codice { background: #fff; color: #111; border: .35mm solid #111; border-left-width: 1.5mm; }
+.bn .codice .riga::before { color: #888; }
+.bn .codice .k { color: #000; } .bn .codice .s, .bn .codice .n, .bn .codice .f, .bn .codice .t { color: #111; }
+.bn .codice .s { font-style: italic; } .bn .codice .c { color: #666; }
+.bn .codice .lingua { color: #555; }
+.bn .pseudo { border-left-width: 1mm; }
+.bn .verifica-tit { background: #fff; color: #111; border: .5mm solid #111; }
+.bn .consegna { background: #fff; }
+.bn code, .bn .m { background: none; border: .25mm solid #999; }
+.bn svg .riempi { fill: #fff; } .bn svg .pieno { fill: #444; }
+.bn .griglia-robot .muro { fill: #777; }
+.bn .nuvola { border-width: .35mm; }
+.bn svg image, .bn .griglia-robot { filter: grayscale(1); }
+/* posa non ancora disegnata: segnaposto tratteggiato (build.js lo mette al posto dell'immagine che manca) */
+.manca-posa { position: absolute; bottom: 4mm; border: .5mm dashed #999; background: #fff8; display: flex; align-items: center; justify-content: center;
+  font: 700 8pt var(--mono); color: #888; text-align: center; padding: 2mm; }
