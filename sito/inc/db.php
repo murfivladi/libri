@@ -13,6 +13,10 @@ const TESTO_PRIVACY = "Questo sito non usa cookie di profilazione, non usa strum
     . "## Registri del server\n\nIl servizio di hosting può registrare l'indirizzo IP dei visitatori per motivi di sicurezza, secondo la propria informativa.\n\n"
     . "## Contatti\n\nPer qualsiasi domanda sui tuoi dati puoi scrivere all'indirizzo email indicato in fondo alla pagina.";
 
+const TESTO_CHI_SIAMO = "**Vlad Editore** è la casa editrice fondata da Vlad a Taormina - Trappitello, in Sicilia.\n\nPubblichiamo libri di fantascienza e fantasy, scritti da Vlad con l'aiuto dell'intelligenza artificiale.";
+// Testo per il sito di un corso: sostituisce quello della casa editrice se l'admin non l'ha ancora cambiato.
+const TESTO_CHI_SIAMO_CORSO = "**Bottega Digitale** è un corso di informatica e programmazione per la scuola media, scritto a Taormina, in Sicilia.\n\nIl libro si legge online; gli esercizi, il laboratorio di codice e l'area per i prof e le classi sono gratuiti e funzionano direttamente nel browser.";
+
 // ---------- configurazione ----------
 function percorso_config(): string { return getenv('LIBRI_CONFIG') ?: RADICE . '/data/config.php'; }
 
@@ -261,8 +265,7 @@ function migra(PDO $p): void {
     $p->exec("UPDATE libri SET aggiornato = creato WHERE aggiornato = ''");
 
     $ins = $p->prepare(sql_insert_ignore() . ' INTO pagine (slug,titolo,contenuto,visibile,nel_menu,ordine) VALUES (?,?,?,1,?,?)');
-    $ins->execute(['chi-siamo', 'Chi siamo',
-        "**Vlad Editore** è la casa editrice fondata da Vlad a Taormina - Trappitello, in Sicilia.\n\nPubblichiamo libri di fantascienza e fantasy, scritti da Vlad con l'aiuto dell'intelligenza artificiale.", 1, 10]);
+    $ins->execute(['chi-siamo', 'Chi siamo', TESTO_CHI_SIAMO, 1, 10]);
     $ins->execute(['privacy', 'Privacy', TESTO_PRIVACY, 0, 20]);
 
     semina_ru($p);

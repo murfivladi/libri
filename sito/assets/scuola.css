@@ -200,3 +200,8 @@ body.incorporato .contenuto-apri { padding:16px 16px 28px; max-width:none; }
 .lab-testata { display:flex; gap:16px; align-items:center; }
 .lab-testata img { height:110px; }
 @media (max-width:640px) { .lab-testata img { display:none; } .testo-codice { min-height:180px; font-size:13px; } }
+/* sito di un corso (es. Bottega Digitale): la home è il corso */
+.corso-hero { background:linear-gradient(120deg,#2a1f5c 0%,#4b37b8 60%,#f2b705 150%); justify-content:space-between; padding-bottom:0; }
+.corso-hero > div { flex:1 1 320px; padding-bottom:30px; }
+.corso-hero .corso-slogan { font-weight:800; font-size:1.25rem; margin-bottom:8px; color:#ffd65c; }
+.corso-hero img { width:min(520px,92vw); background:none; padding:0; border-radius:0; align-self:flex-end; }

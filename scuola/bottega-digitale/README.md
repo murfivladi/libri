@@ -19,3 +19,7 @@ Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto
 2. Admin → Esercizi → Importa: `capitolo-01/esercizi.json`, `capitolo-02/esercizi.json`… (uno per capitolo), scegliendo il libro.
 3. Il PDF bianco e nero lo scaricano **solo i prof** (Area prof → «🖨 Stampa», cioè `stampa.php?s=slug`); studenti e visitatori ricevono 403.
 4. Laboratorio di codice: `laboratorio.php` (già nel sito, link da `scuola.php`).
+
+## Sito tutto suo
+Il corso può avere un sito indipendente, su un dominio suo: vedi «Sito di un corso» in `sito/README.md`
+(Admin → Impostazioni → Tipo di sito → «Sito di un corso», variabile `FTP_DIR_CORSO` per il deploy).

@@ -8,6 +8,7 @@ function lingua(?string $forza = null): string {
     if ($forza !== null && in_array($forza, LINGUE, true)) $l = $forza;
     if ($l !== null) return $l;
     if (strpos((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/admin/') !== false) return $l = 'it';   // l'admin resta in italiano
+    if (function_exists('sito_corso') && sito_corso()) return $l = 'it';                                 // il sito di un corso è solo in italiano
     $r = (string)($_GET['lang'] ?? '');
     if (in_array($r, LINGUE, true)) {
         $l = $r;

@@ -5,7 +5,7 @@ require __DIR__ . '/../inc/libri.php';
 $id = (int)($_GET['id'] ?? 0);
 $vuoto = ['titolo' => '', 'sottotitolo' => '', 'slug' => '', 'autore' => impost('autore_predefinito'), 'collana_id' => (int)($_GET['collana'] ?? 0), 'numero' => 0, 'genere' => '',
           'titolo_ru' => '', 'sottotitolo_ru' => '', 'genere_ru' => '', 'trama_ru' => '', 'meta_ru' => '', 'lingua' => 'it', 'anno' => (int)date('Y'), 'pagine_n' => 0, 'isbn' => '', 'tags' => '', 'trama' => '', 'meta' => '', 'note' => '', 'copertina' => '', 'pdf' => '', 'pdf_ru' => '', 'pdf_stampa' => '',
-          'sezione' => ($_GET['sezione'] ?? '') === 'scuola' ? 'scuola' : 'narrativa', 'pubblicato' => 0, 'evidenza' => 0, 'pubblica_il' => '', 'token' => '', 'letture' => 0, 'download' => 0, 'creato' => '', 'aggiornato' => '', 'eliminato' => null];
+          'sezione' => (($_GET['sezione'] ?? '') === 'scuola' || sito_corso()) ? 'scuola' : 'narrativa', 'pubblicato' => 0, 'evidenza' => 0, 'pubblica_il' => '', 'token' => '', 'letture' => 0, 'download' => 0, 'creato' => '', 'aggiornato' => '', 'eliminato' => null];
 $l = $id ? carica_libro($id) : $vuoto;
 if (!$l) { flash('Libro non trovato.', 'errore'); torna('libri.php'); }
 $errore = '';

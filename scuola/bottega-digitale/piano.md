@@ -71,5 +71,5 @@ sito con il programma, un quiz e un gioco. Ogni parte aggiunge un pezzo; al capi
 3. ✅ Capitolo 1 completo, a colori e in bianco e nero.
 4. ✅ Sul sito: esercizi «passi» e «codice», laboratorio di codice.
 5. ✅ Capitolo 2 «Sequenze, cicli e condizioni» (pagine 17–28, esercizi BD-201…BD-212).
-6. Sito indipendente del corso (dominio proprio).
+6. ✅ Sito indipendente del corso: modalità «Sito di un corso» (dominio e database propri, deploy con `FTP_DIR_CORSO`).
 7. Capitolo 3 «Dati, numeri e logica».

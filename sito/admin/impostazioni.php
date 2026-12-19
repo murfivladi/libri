@@ -4,6 +4,17 @@ require __DIR__ . '/_admin.php';
 $campi_testo = ['nome_sito', 'slogan', 'sottoslogan', 'footer', 'email', 'autore_predefinito', 'messaggio_manutenzione', 'slogan_ru', 'sottoslogan_ru', 'footer_ru', 'messaggio_manutenzione_ru'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verifica();
+    $tipo = ($_POST['tipo_sito'] ?? '') === 'corso' ? 'corso' : 'editore';
+    if (!isset(config()['tipo_sito']) && isset($_POST['tipo_sito']) && $tipo !== (impost('tipo_sito') === 'corso' ? 'corso' : 'editore')) {
+        // cambia solo il tipo: gli altri campi del modulo avevano i valori del tipo vecchio (nome, titoli, colori predefiniti)
+        imposta('tipo_sito', $tipo);
+        // la pagina «Chi siamo» ancora com'era all'inizio prende il testo del tipo nuovo
+        db()->prepare("UPDATE pagine SET contenuto = ? WHERE slug = 'chi-siamo' AND contenuto = ?")
+            ->execute($tipo === 'corso' ? [TESTO_CHI_SIAMO_CORSO, TESTO_CHI_SIAMO] : [TESTO_CHI_SIAMO, TESTO_CHI_SIAMO_CORSO]);
+        registra('Tipo di sito', $tipo);
+        flash($tipo === 'corso' ? 'Ora è il sito di un corso. Controlla nome, titoli e testi qui sotto.' : 'Ora è il sito di una casa editrice.');
+        torna('impostazioni.php');
+    }
     foreach ($campi_testo as $k) imposta($k, trim($_POST[$k] ?? ''));
     imposta('per_pagina', (string)max(3, min(60, (int)($_POST['per_pagina'] ?? 12))));
     imposta('ordine_catalogo', in_array($_POST['ordine_catalogo'] ?? '', ['numero', 'recenti', 'titolo', 'manuale'], true) ? $_POST['ordine_catalogo'] : 'numero');
@@ -16,8 +27,17 @@ admin_testata('Impostazioni', 'impostazioni');
 ?>
 <form method="post" data-avvisa>
 <?= csrf_campo() ?>
+<div class="pannello"><h2 style="margin-top:0">Tipo di sito</h2>
+  <?php if (isset(config()['tipo_sito'])): ?><p>Deciso in <code>data/config.php</code>: <b><?= config()['tipo_sito'] === 'corso' ? 'sito di un corso' : 'casa editrice' ?></b>.</p>
+  <?php else: ?><label><select name="tipo_sito">
+    <option value="editore" <?= impost('tipo_sito') !== 'corso' ? 'selected' : '' ?>>Casa editrice: catalogo dei libri, collane, sezione Scuola, italiano e russo</option>
+    <option value="corso" <?= impost('tipo_sito') === 'corso' ? 'selected' : '' ?>>Sito di un corso (es. Bottega Digitale): la home è il corso, con laboratorio, studenti e prof; solo italiano</option>
+  </select></label>
+  <p class="meta">Per un corso su un dominio suo: carica il sito in una cartella nuova (database nuovo), crea la password dell'admin, scegli qui «Sito di un corso» e aggiungi il libro con Sezione «Scuola». Nome, titoli e colori del corso si cambiano qui sotto e in Aspetto.</p>
+  <?php endif; ?>
+</div>
 <div class="pannello"><h2 style="margin-top:0">Il sito</h2><div class="form-griglia">
-  <label>Nome della casa editrice <input type="text" name="nome_sito" value="<?= e(impost('nome_sito')) ?>"></label>
+  <label>Nome del sito (casa editrice o corso) <input type="text" name="nome_sito" value="<?= e(impost('nome_sito')) ?>"></label>
   <label>Autore predefinito (per i nuovi libri) <input type="text" name="autore_predefinito" value="<?= e(impost('autore_predefinito')) ?>"></label>
   <label class="largo">Titolo grande in home <input type="text" name="slogan" value="<?= e(impost('slogan')) ?>"></label>
   <label class="largo">Frase sotto il titolo <input type="text" name="sottoslogan" value="<?= e(impost('sottoslogan')) ?>"></label>

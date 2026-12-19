@@ -61,6 +61,13 @@ Senza `data/config.php` il sito usa SQLite (un solo sito, tutto in locale: va be
 - **Privacy**: se apri le classi aggiorna il testo della pagina Privacy (dati dei prof: nome ed email; studenti: nickname e risultati; cookie `studente`).
 - Test: `bash sito/tests/scuola.sh` (con Playwright prova anche lettore, finestra, trascinamento, editor e `codice-browser.js`, che scarica Pyodide: `SENZA_PYTHON=1` per saltarlo; `SENZA_BROWSER=1` per saltarli; serve `python3-reportlab` per il PDF di prova).
 
+## Sito di un corso (es. «Bottega Digitale» su un dominio suo)
+Lo stesso codice fa anche da sito **indipendente** di un corso: dominio suo, database suo, file suoi, admin, prof e studenti suoi.
+- **Admin → Impostazioni → Tipo di sito → «Sito di un corso»** (oppure `'tipo_sito' => 'corso'` in `data/config.php`): la home diventa il corso (personaggi, «Hai un codice dal libro?», studenti, prof, laboratorio, il libro); niente catalogo dei romanzi, niente collane (`collane.php` e `scuola.php` portano alla home), solo italiano. Nome, titoli e colori predefiniti sono quelli di Bottega Digitale e si cambiano in Impostazioni e Aspetto. I libri nuovi sono già in Sezione «Scuola».
+- Messa online: crea il dominio e la cartella sull'hosting, poi nel repository la variabile **`FTP_DIR_CORSO`** (es. `./bottegadigitale.it/www/`); il deploy carica lì lo stesso codice. Su un altro hosting aggiungi i segreti `CORSO_FTP_HOST`, `CORSO_FTP_PORT`, `CORSO_FTP_USER`, `CORSO_FTP_PASS`.
+- Primo avvio: apri `https://dominio/admin/` e crea la password (database SQLite nuovo, oppure MySQL da Admin → Database con un database **diverso** da quello della casa editrice), scegli «Sito di un corso», crea il codice per i prof (Admin → Scuola), aggiungi il libro (PDF a colori + PDF bianco e nero per la stampa) e importa gli `esercizi.json` dei capitoli.
+- Test: `bash sito/tests/corso.sh`.
+
 ## Italiano e russo
 - Tutto il sito pubblico è bilingue: **menu, pagine, lettore, account, errori, email e privacy**. La lingua si sceglie con l'interruttore **IT | RU** in alto (`?lang=ru`), si ricorda in un cookie (`lingua`, un anno) e, alla prima visita, segue la lingua del browser. Le pagine hanno `hreflang` e indirizzo canonico per lingua.
 - Testi dell'interfaccia: `t('testo italiano')` in `inc/lingua.php`; le traduzioni russe stanno in `inc/ru.php` (la chiave è il testo italiano). `php sito/tests/chiavi_ru.php` (e `unit.php`) controllano che non ne manchi nessuna.

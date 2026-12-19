@@ -44,6 +44,19 @@ const IMPOSTAZIONI_PREDEFINITE = [
     'smtp_host' => '', 'smtp_porta' => '587', 'smtp_cifratura' => 'tls', 'smtp_utente' => '', 'smtp_password' => '',
     'email_mittente' => '', 'nome_mittente' => '',
 ];
+// Sito di un corso (es. «Bottega Digitale» su un dominio suo, con il suo database): stesso codice, ma la home è il corso,
+// niente catalogo dei romanzi, niente collane e solo italiano. Si sceglie in Admin → Impostazioni (o con 'tipo_sito' => 'corso' in data/config.php).
+const IMPOSTAZIONI_CORSO = [
+    'nome_sito' => 'Bottega Digitale', 'slogan' => 'Informatica e programmazione per la scuola media',
+    'sottoslogan' => 'Leggi il libro, fai gli esercizi e scrivi codice vero, direttamente nel browser.',
+    'footer' => 'Taormina · Sicilia', 'colore_blu' => '#2a1f5c', 'colore_oro' => '#f2b705', 'mostra_evidenza' => '0',
+];
+function sito_corso(): bool {
+    static $c = null;
+    if ($c !== null) return $c;
+    if (isset(config()['tipo_sito'])) return $c = config()['tipo_sito'] === 'corso';
+    try { return $c = impost('tipo_sito') === 'corso'; } catch (Throwable $e) { return $c = false; }
+}
 function &impost_cache(): ?array { static $cache = null; return $cache; }
 // Impostazione di testo nella lingua corrente (se in russo e c'è la versione «_ru», altrimenti l'italiano).
 function impost_l(string $k): string { return lingua() === 'ru' && trim(impost($k . '_ru')) !== '' ? impost($k . '_ru') : impost($k); }
@@ -51,7 +64,10 @@ function impost(string $k): string {
     $cache =& impost_cache();
     if ($cache === null) {
         $cache = IMPOSTAZIONI_PREDEFINITE;
-        foreach (db()->query('SELECT chiave, valore FROM impostazioni') as $r) $cache[$r['chiave']] = $r['valore'];
+        $salvate = [];
+        foreach (db()->query('SELECT chiave, valore FROM impostazioni') as $r) $salvate[$r['chiave']] = $r['valore'];
+        $corso = ($salvate['tipo_sito'] ?? '') === 'corso' || (config()['tipo_sito'] ?? '') === 'corso';
+        $cache = array_merge($cache, $corso ? IMPOSTAZIONI_CORSO : [], $salvate);
     }
     return (string)($cache[$k] ?? '');
 }
@@ -176,15 +192,19 @@ function intestazione(string $titolo, string $prefisso = '', string $descrizione
                . ($descr ? '<meta property="og:description" content="' . e($descr) . '">' : '')
                . '<meta property="og:url" content="' . e($url) . '"><meta property="og:image" content="' . e($img) . '">'
                . '<meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="' . e($url) . '">'
-               . '<link rel="alternate" hreflang="it" href="' . e($conlang('it')) . '"><link rel="alternate" hreflang="ru" href="' . e($conlang('ru')) . '"><link rel="alternate" hreflang="x-default" href="' . e($conlang('it')) . '">'
+               . (sito_corso() ? '' : '<link rel="alternate" hreflang="it" href="' . e($conlang('it')) . '"><link rel="alternate" hreflang="ru" href="' . e($conlang('ru')) . '"><link rel="alternate" hreflang="x-default" href="' . e($conlang('it')) . '">')
                . '<link rel="alternate" type="application/rss+xml" title="' . e(t('Novità')) . '" href="feed.php"><link rel="sitemap" type="application/xml" href="sitemap.php">';
     }
     $d = $descr ? '<meta name="description" content="' . e($descr) . '">' : '';
     echo "<!doctype html><html lang=\"" . lingua() . "\"><head><meta charset=\"utf-8\">
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
 <title>$t</title>$d$extra<link rel=\"icon\" type=\"image/png\" href=\"" . e(asset_emblema($prefisso)) . "\"><link rel=\"stylesheet\" href=\"{$prefisso}assets/stile.css\">" . implode('', array_map(fn($c) => '<link rel="stylesheet" href="' . e($prefisso . $c) . '">', $og['css'] ?? [])) . stile_tema($prefisso) . "</head><body>
-<header class=\"testata\"><a class=\"marchio\" href=\"{$prefisso}index.php\"><img src=\"" . e(asset_emblema($prefisso)) . "\" alt=\"\" width=\"44\" height=\"44\"><span>" . e(strtoupper($nome)) . "</span></a><nav><a href=\"{$prefisso}index.php\">" . e(t('Catalogo')) . "</a>";
-    if (!$prefisso) {
+<header class=\"testata\"><a class=\"marchio\" href=\"{$prefisso}index.php\"><img src=\"" . e(asset_emblema($prefisso)) . "\" alt=\"\" width=\"44\" height=\"44\"><span>" . e(strtoupper($nome)) . "</span></a><nav><a href=\"{$prefisso}index.php\">" . e(sito_corso() ? 'Il corso' : t('Catalogo')) . "</a>";
+    if (!$prefisso && sito_corso()) {
+        echo '<a href="laboratorio.php">⌨ Laboratorio</a><a href="studente.php">🎒 Studenti</a><a href="prof.php">🍎 Prof</a>';
+        foreach (db()->query('SELECT slug, titolo FROM pagine WHERE visibile = 1 AND nel_menu = 1 ORDER BY ordine, id') as $p)
+            echo '<a href="pagina.php?s=' . e($p['slug']) . '">' . e($p['titolo']) . '</a>';
+    } elseif (!$prefisso) {
         if (db()->query('SELECT 1 FROM collane WHERE visibile = 1 LIMIT 1')->fetchColumn()) echo '<a href="collane.php">' . e(t('Collane')) . '</a>';
         if (function_exists('sezione_scuola_attiva') && sezione_scuola_attiva()) echo '<a href="scuola.php">🎒 ' . e(t('Scuola')) . '</a>';
         foreach (db()->query('SELECT slug, titolo, titolo_ru FROM pagine WHERE visibile = 1 AND nel_menu = 1 ORDER BY ordine, id') as $p)
@@ -214,9 +234,9 @@ function asset_personalizzato(string $chiave, string $predefinito, int $larghezz
     if ($f !== '') return con_prefisso(miniatura($f, $larghezza), $prefisso);
     return $prefisso . $predefinito;
 }
-function asset_emblema(string $prefisso = ''): string { return asset_personalizzato('logo_emblema', 'assets/emblema.png', 256, $prefisso); }
+function asset_emblema(string $prefisso = ''): string { return asset_personalizzato('logo_emblema', sito_corso() ? 'assets/corso/emblema.png' : 'assets/emblema.png', 256, $prefisso); }
 function asset_logo(string $prefisso = ''): string { return asset_personalizzato('logo_grande', 'assets/logo.png', 900, $prefisso); }
-function asset_banner(string $prefisso = ''): string { return asset_personalizzato('banner_home', 'assets/hero.jpg', 1920, $prefisso); }
+function asset_banner(string $prefisso = ''): string { return asset_personalizzato('banner_home', sito_corso() ? 'assets/corso/banner.jpg' : 'assets/hero.jpg', 1920, $prefisso); }
 function colore_valido(string $c, string $default): string { return preg_match('/^#[0-9a-fA-F]{6}$/', $c) ? $c : $default; }
 function stile_tema(string $prefisso = ''): string {
     $blu = colore_valido(impost('colore_blu'), '#0b1a36');

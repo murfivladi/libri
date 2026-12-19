@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pw = (string)($_POST['password'] ?? '');
             if (codice_prof() === '') $errore = 'La registrazione dei prof è chiusa.';
             elseif (!limite_ok('prof-reg:' . ip_client(), 10, 3600)) $errore = 'Troppi tentativi: riprova più tardi.';
-            elseif (!hash_equals(strtoupper(codice_prof()), strtoupper(trim((string)($_POST['codice'] ?? ''))))) $errore = 'Il codice per i prof non è giusto. Chiedilo a Vlad Editore.';
+            elseif (!hash_equals(strtoupper(codice_prof()), strtoupper(trim((string)($_POST['codice'] ?? ''))))) $errore = 'Il codice per i prof non è giusto. Chiedilo a ' . impost('nome_sito') . '.';
             elseif (mb_strlen($nome) < 2 || mb_strlen($nome) > 80) $errore = 'Scrivi il tuo nome (come vuoi farti chiamare).';
             elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errore = 'Email non valida.';
             elseif (strlen($pw) < 10) $errore = 'La password deve avere almeno 10 caratteri.';
@@ -117,7 +117,7 @@ if (!$p):
   <?php if ($errore): ?><p class="errore"><?= e($errore) ?></p><?php endif; ?>
   <form method="post" action="prof.php?a=<?= $reg ? 'registrati' : 'accedi' ?>" class="form-scuola"><?= csrf_campo() ?>
     <?php if ($reg): ?>
-      <p class="meta">Per registrarti serve il <b>codice per i prof</b> che ti ha dato Vlad Editore.</p>
+      <p class="meta">Per registrarti serve il <b>codice per i prof</b> che ti ha dato <?= e(impost('nome_sito')) ?>.</p>
       <label>Codice per i prof <input type="text" name="codice" required class="mono" autocomplete="off" value="<?= e($_POST['codice'] ?? '') ?>"></label>
       <label>Il tuo nome <small>(es. Prof. Rossi)</small><input type="text" name="nome" required maxlength="80" value="<?= e($_POST['nome'] ?? '') ?>"></label>
     <?php endif; ?>

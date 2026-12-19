@@ -1,6 +1,7 @@
 <?php
 // Pagina pubblica di una collana: immagine, descrizione, i libri in ordine e «inizia dal primo».
 require __DIR__ . '/inc/pubblico.php';
+if (sito_corso()) { header('Location: index.php', true, 301); exit; }   // il sito di un corso non ha collane
 
 $st = db()->prepare('SELECT * FROM collane WHERE slug = ? AND visibile = 1');
 $st->execute([(string)($_GET['s'] ?? '')]);
