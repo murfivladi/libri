@@ -136,8 +136,19 @@ $libri = db()->query("SELECT id, slug, titolo FROM libri WHERE sezione = 'scuola
 $titolo_libro = array_column($libri, 'titolo', 'id');
 $menu = function (string $att) use ($p) { ?>
   <div class="testata-studente"><div><h1>🍎 <?= e($p['nome']) ?></h1><p class="meta">Area prof · <?= e($p['email']) ?></p></div>
-    <p class="schede-mini"><a href="prof.php"<?= $att === 'home' ? ' class="att"' : '' ?>>Le mie classi</a><a href="prof.php?a=lavagna"<?= $att === 'lavagna' ? ' class="att"' : '' ?>>🎬 Video</a><a href="prof.php?a=soluzioni"<?= $att === 'soluzioni' ? ' class="att"' : '' ?>>Soluzioni</a><a href="prof.php?a=account"<?= $att === 'account' ? ' class="att"' : '' ?>>Account</a></p></div>
+    <p class="schede-mini"><a href="prof.php"<?= $att === 'home' ? ' class="att"' : '' ?>>Le mie classi</a><a href="prof.php?a=lavagna"<?= $att === 'lavagna' ? ' class="att"' : '' ?>>🎬 Video</a><a href="prof.php?a=soluzioni"<?= $att === 'soluzioni' ? ' class="att"' : '' ?>>Soluzioni</a><a href="prof.php?a=stampa"<?= $att === 'stampa' ? ' class="att"' : '' ?>>🖨 Stampa</a><a href="prof.php?a=account"<?= $att === 'account' ? ' class="att"' : '' ?>>Account</a></p></div>
 <?php };
+
+// ---------- PDF per la stampa (bianco e nero, solo prof) ----------
+if ($a === 'stampa'):
+    $menu('stampa');
+    $st = db()->query("SELECT slug, titolo, pdf_stampa FROM libri WHERE sezione = 'scuola' AND pdf_stampa != '' AND " . sql_visibile() . ' ORDER BY ordine, numero, id'); $da_stampare = $st->fetchAll(); ?>
+  <div class="pannello-scuola"><h2>🖨 PDF per la stampa</h2>
+    <p class="meta">Versione in <b>bianco e nero economica</b> dei libri: niente fondi colorati, poco inchiostro. È riservata ai prof: puoi stamparla e fotocopiarla per le tue classi. I QR code e i codici degli esercizi funzionano anche su carta.</p>
+    <?php if (!$da_stampare): ?><p class="meta">Per ora nessun libro ha la versione per la stampa.</p>
+    <?php else: ?><ul class="elenco-contenuti"><?php foreach ($da_stampare as $l): ?><li><a class="bottone arancio" href="stampa.php?s=<?= e($l['slug']) ?>">⬇ <?= e($l['titolo']) ?> · bianco e nero (PDF)</a></li><?php endforeach; ?></ul><?php endif; ?>
+  </div>
+<?php piede(); exit; endif;
 
 // ---------- soluzioni ----------
 if ($a === 'soluzioni'):

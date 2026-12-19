@@ -127,7 +127,7 @@ function schema(): array {
     return [
         'libri' => [
             'id' => 'pk', 'slug' => 'slug', 'titolo' => 's', 'collana' => 's', 'numero' => 'int', 'genere' => 's', 'trama' => 'txt',
-            'copertina' => 'url', 'pdf' => 'url', 'pdf_ru' => 'url', 'pubblicato' => 'int', 'creato' => 'creato',
+            'copertina' => 'url', 'pdf' => 'url', 'pdf_ru' => 'url', 'pdf_stampa' => 'url', 'pubblicato' => 'int', 'creato' => 'creato',
             'sottotitolo' => 's', 'autore' => 's', 'lingua' => 's:it', 'anno' => 'int', 'pagine_n' => 'int', 'isbn' => 's',
             'tags' => 'txt', 'collana_id' => 'int', 'evidenza' => 'int', 'pubblica_il' => 'dt', 'ordine' => 'int',
             'note' => 'txt', 'meta' => 'txt', 'titolo_ru' => 's', 'sottotitolo_ru' => 's', 'trama_ru' => 'txt', 'meta_ru' => 'txt', 'genere_ru' => 's', 'token' => 's', 'letture' => 'int', 'download' => 'int', 'eliminato' => 'dtnull', 'aggiornato' => 'dt',

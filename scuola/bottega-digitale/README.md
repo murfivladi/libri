@@ -15,6 +15,7 @@ NODE_PATH=$(npm root -g) node scuola/bottega-digitale/build.js capitolo-01/capit
 Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto c'è un riquadro tratteggiato).
 
 ## Sul sito
-1. Admin → Nuovo libro: titolo **Bottega Digitale** (sigla dei codici: BD), Sezione **Scuola**, PDF **a colori**.
+1. Admin → Nuovo libro: titolo **Bottega Digitale** (sigla dei codici: BD), Sezione **Scuola**, PDF **a colori**; nel riquadro «🖨 PDF per la stampa» carica il PDF **bianco e nero** (`-bn.pdf`).
 2. Admin → Esercizi → Importa: `capitolo-01/esercizi.json`, scegliendo il libro.
-3. Laboratorio di codice: `laboratorio.php` (già nel sito, link da `scuola.php`).
+3. Il PDF bianco e nero lo scaricano **solo i prof** (Area prof → «🖨 Stampa», cioè `stampa.php?s=slug`); studenti e visitatori ricevono 403.
+4. Laboratorio di codice: `laboratorio.php` (già nel sito, link da `scuola.php`).

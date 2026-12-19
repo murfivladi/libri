@@ -4,7 +4,7 @@ require __DIR__ . '/../inc/libri.php';
 
 $id = (int)($_GET['id'] ?? 0);
 $vuoto = ['titolo' => '', 'sottotitolo' => '', 'slug' => '', 'autore' => impost('autore_predefinito'), 'collana_id' => (int)($_GET['collana'] ?? 0), 'numero' => 0, 'genere' => '',
-          'titolo_ru' => '', 'sottotitolo_ru' => '', 'genere_ru' => '', 'trama_ru' => '', 'meta_ru' => '', 'lingua' => 'it', 'anno' => (int)date('Y'), 'pagine_n' => 0, 'isbn' => '', 'tags' => '', 'trama' => '', 'meta' => '', 'note' => '', 'copertina' => '', 'pdf' => '', 'pdf_ru' => '',
+          'titolo_ru' => '', 'sottotitolo_ru' => '', 'genere_ru' => '', 'trama_ru' => '', 'meta_ru' => '', 'lingua' => 'it', 'anno' => (int)date('Y'), 'pagine_n' => 0, 'isbn' => '', 'tags' => '', 'trama' => '', 'meta' => '', 'note' => '', 'copertina' => '', 'pdf' => '', 'pdf_ru' => '', 'pdf_stampa' => '',
           'sezione' => ($_GET['sezione'] ?? '') === 'scuola' ? 'scuola' : 'narrativa', 'pubblicato' => 0, 'evidenza' => 0, 'pubblica_il' => '', 'token' => '', 'letture' => 0, 'download' => 0, 'creato' => '', 'aggiornato' => '', 'eliminato' => null];
 $l = $id ? carica_libro($id) : $vuoto;
 if (!$l) { flash('Libro non trovato.', 'errore'); torna('libri.php'); }
@@ -26,13 +26,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cop = salva_file('copertina', 'cover', TIPI_IMMAGINE, 8 * 1024 * 1024);
         $pdf = salva_file('pdf', 'pdf', TIPI_PDF, 100 * 1024 * 1024);
         $pdf_ru = salva_file('pdf_ru', 'pdf', TIPI_PDF, 100 * 1024 * 1024);
-        $copertina = $l['copertina']; $pdf_att = $l['pdf']; $pdf_ru_att = $l['pdf_ru'];
+        $pdf_st = salva_file('pdf_stampa', 'pdf', TIPI_PDF, 100 * 1024 * 1024);
+        $copertina = $l['copertina']; $pdf_att = $l['pdf']; $pdf_ru_att = $l['pdf_ru']; $pdf_st_att = $l['pdf_stampa'] ?? '';
         if (!empty($_POST['togli_copertina'])) $copertina = '';
         if (!empty($_POST['togli_pdf'])) $pdf_att = '';
         if ($cop) $copertina = $cop;
         if ($pdf) $pdf_att = $pdf;
         if (!empty($_POST['togli_pdf_ru'])) $pdf_ru_att = '';
         if ($pdf_ru) $pdf_ru_att = $pdf_ru;
+        if (!empty($_POST['togli_pdf_stampa'])) $pdf_st_att = '';
+        if ($pdf_st) $pdf_st_att = $pdf_st;
 
         $cid = (int)($_POST['collana_id'] ?? 0);
         if (trim($_POST['nuova_collana'] ?? '') !== '') $cid = collana_id_per_nome($_POST['nuova_collana']);
@@ -52,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'titolo_ru' => trim($_POST['titolo_ru'] ?? ''), 'sottotitolo_ru' => trim($_POST['sottotitolo_ru'] ?? ''), 'genere_ru' => trim($_POST['genere_ru'] ?? ''),
             'trama_ru' => trim($_POST['trama_ru'] ?? ''), 'meta_ru' => trim($_POST['meta_ru'] ?? ''),
             'tags' => normalizza_tags($_POST['tags'] ?? ''), 'trama' => trim($_POST['trama'] ?? ''), 'meta' => trim($_POST['meta'] ?? ''),
-            'note' => trim($_POST['note'] ?? ''), 'copertina' => $copertina, 'pdf' => $pdf_att, 'pdf_ru' => $pdf_ru_att,
+            'note' => trim($_POST['note'] ?? ''), 'copertina' => $copertina, 'pdf' => $pdf_att, 'pdf_ru' => $pdf_ru_att, 'pdf_stampa' => $pdf_st_att,
             'pubblicato' => ($_POST['stato'] ?? '') === 'pubblicato' ? 1 : 0, 'evidenza' => empty($_POST['evidenza']) ? 0 : 1,
             'pubblica_il' => $pubblica_il, 'aggiornato' => date('Y-m-d H:i:s'),
             'sezione' => ($_POST['sezione'] ?? '') === 'scuola' ? 'scuola' : 'narrativa',
@@ -64,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($copertina !== $l['copertina']) elimina_file('cover', $l['copertina']);
             if ($pdf_att !== $l['pdf']) elimina_file('pdf', $l['pdf']);
             if ($pdf_ru_att !== $l['pdf_ru']) elimina_file('pdf', $l['pdf_ru']);
+            if ($pdf_st_att !== ($l['pdf_stampa'] ?? '')) elimina_file('pdf', $l['pdf_stampa'] ?? '');
             registra('Libro modificato', $titolo);
         } else {
             $dati['token'] = nuovo_token();
@@ -152,6 +156,14 @@ if ($id && $l['eliminato']) echo '<p class="errore">Questo libro è nel cestino 
       <label style="font-weight:400"><span><input type="checkbox" name="togli_pdf_ru" value="1"> Togli il PDF in russo</span></label><?php endif; ?>
     <label>PDF in russo <input type="file" name="pdf_ru" accept="application/pdf"></label>
     <label>…oppure da URL <input type="text" name="pdf_ru_url" placeholder="https://…/kniga.pdf"></label>
+  </div>
+  <div>
+    <h3 style="margin-top:0">🖨 PDF per la stampa <small class="muto">(libri scolastici, facoltativo)</small></h3>
+    <p class="muto" style="margin-top:0">Versione in bianco e nero economica. La scaricano <b>solo i prof</b> registrati (Area prof → Stampa); il pubblico non la vede.</p>
+    <?php if (!empty($l['pdf_stampa'])): ?><p>📄 PDF per la stampa<?php $dim_st = dimensione_file($l['pdf_stampa'], 'pdf'); echo $dim_st ? ': <b>' . e(formatta_byte($dim_st)) . '</b>' : ''; ?></p>
+      <label style="font-weight:400"><span><input type="checkbox" name="togli_pdf_stampa" value="1"> Togli il PDF per la stampa</span></label><?php endif; ?>
+    <label>PDF per la stampa <input type="file" name="pdf_stampa" accept="application/pdf"></label>
+    <label>…oppure da URL <input type="text" name="pdf_stampa_url" placeholder="https://…/libro-bn.pdf"></label>
   </div>
 </div>
 <p class="muto">Se carichi un nuovo file, sostituisce quello attuale. Se scegli sia un file sia un URL, vince il file.</p></div>

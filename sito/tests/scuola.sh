@@ -339,6 +339,17 @@ if [ -z "${SENZA_BROWSER:-}" ]; then
   BASE="$B" node "$REPO/sito/tests/codice-browser.js" && ok=$((ok+1)) || { ko=$((ko+1)); echo "FAIL: test del codice nel browser"; }
 fi
 
+# PDF per la stampa in bianco e nero: solo i prof (e l'admin) lo scaricano
+chk "admin: campo PDF per la stampa" "$(curl -s -b "$J" "$B/admin/libro.php?id=$LID" | conta 'name="pdf_stampa"')" 1
+php -r 'require "inc/bootstrap.php"; db()->exec("UPDATE libri SET pdf_stampa = pdf WHERE id = " . (int)$argv[1]);' "$LID"
+chk "stampa: anonimo respinto" "$(curl -s -o /dev/null -w '%{http_code}' "$B/stampa.php?s=$SLUG")" 403
+chk "stampa: studente respinto" "$(curl -s -b "$JS" -o /dev/null -w '%{http_code}' "$B/stampa.php?s=$SLUG")" 403
+chk "stampa: il prof scarica il PDF" "$(curl -s -b "$JP" "$B/stampa.php?s=$SLUG" | head -c 4)" "%PDF"
+chk "stampa: come allegato" "$(curl -s -b "$JP" -D - -o /dev/null "$B/stampa.php?s=$SLUG" | grep -ci 'content-disposition: attachment')" 1
+chk "stampa: elencato nell'area prof" "$(curl -s -b "$JP" "$B/prof.php?a=stampa" | conta "stampa.php?s=$SLUG")" 1
+chk "stampa: libro inesistente" "$(curl -s -b "$JP" -o /dev/null -w '%{http_code}' "$B/stampa.php?s=nessuno")" 404
+chk "stampa: niente link pubblici" "$(curl -s "$B/libro.php?s=$SLUG" | conta 'stampa.php')" 0
+
 # lo studente cancella il suo profilo; il prof elimina il suo account
 Tk=$(tokj "$JS" studente.php)
 postj "$JS" "studente.php?a=cancella" -d "csrf=$Tk" >/dev/null
