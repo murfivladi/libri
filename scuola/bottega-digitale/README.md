@@ -4,6 +4,7 @@
 - `personaggi.json`, `riferimenti/` schede dei personaggi · `prompt-pose.md` prompt per le pose (le genera Vlad)
 - `pose/*.jpg` pose di Vlad → `python3 scuola/bottega-digitale/scontorna.py` → `figure/*.png` (sfondo trasparente)
 - `stile.css` stile del libro: **a colori** e **bianco e nero economico** (classe `bn` sul `<body>`: niente fondi pieni, immagini in grigio)
+- `inizio/inizio.html` copertina, seconda di copertina e pagine 1–5 (frontespizio, colophon, indice, come funziona il libro, personaggi) · `fine/fine.html` terza e quarta di copertina · `inizio/copertina.css` il loro stile
 - `capitolo-NN/capitolo.html` il testo · `capitolo-NN/esercizi.py` → `esercizi.json` (versioni online, codici BD-NNN)
 
 ## Creare i PDF (due versioni)
@@ -12,6 +13,12 @@ NODE_PATH=$(npm root -g) node scuola/bottega-digitale/build.js capitolo-02/capit
 ```
 - `build/bottega-digitale-capitolo-01.pdf` a colori → per il sito (lettore online)
 - `build/bottega-digitale-capitolo-01-bn.pdf` bianco e nero → per stampare a casa o a scuola
+**Libro intero** (copertina + pagine iniziali + tutti i capitoli + quarta, i capitoli nuovi entrano da soli):
+```
+bash scuola/bottega-digitale/libro.sh
+```
+→ `build/bottega-digitale.pdf` (colori) e `build/bottega-digitale-bn.pdf` (B/N). Quando esce un capitolo nuovo, aggiorna anche l'indice in `inizio/inizio.html` (numero di pagina al posto di «presto»).
+
 Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto c'è un riquadro tratteggiato).
 
 ## Sul sito
