@@ -22,4 +22,4 @@ Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto
 
 ## Sito tutto suo
 Il corso può avere un sito indipendente, su un dominio suo: vedi «Sito di un corso» in `sito/README.md`
-(Admin → Impostazioni → Tipo di sito → «Sito di un corso»; deploy con il workflow `deploy-corso.yml` e la variabile `FTP_DIR_CORSO`).
+(Admin → Impostazioni → Tipo di sito → «Sito di un corso»; deploy con il workflow `corso-bottega.yml` e la variabile `BOTTEGA_FTP_DIR`).

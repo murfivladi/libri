@@ -1,0 +1,93 @@
+name: Modello · pubblica un sito di corso
+
+# MODELLO RIUTILIZZABILE: non si avvia da solo. Lo chiamano i file «corso-*.yml» (uno per ogni sito),
+# che si copiano quante volte si vuole: in ogni copia cambiano solo il nome e la SIGLA.
+# Per la SIGLA (es. BOTTEGA) il modello cerca nel repository (Settings → Secrets and variables → Actions):
+#   variabile  <SIGLA>_FTP_DIR        cartella del sito sull'hosting, es. ./bottegadigitale.it/www/   (obbligatoria)
+#   variabile  <SIGLA>_FTP_PROTOCOL   ftps (predefinito) oppure ftp                                     (facoltativa)
+#   segreti    <SIGLA>_FTP_HOST, <SIGLA>_FTP_PORT, <SIGLA>_FTP_USER, <SIGLA>_FTP_PASS                   (facoltativi)
+# Se i segreti <SIGLA>_FTP_* mancano usa quelli della casa editrice (FTP_HOST, FTP_PORT, FTP_USER, FTP_PASS): stesso hosting.
+# Ogni sito ha il suo database, la sua cartella uploads e il suo data/config.php: il caricamento non li tocca mai.
+# Il tipo di sito (corso), il nome e i colori si scelgono dopo, in Admin → Impostazioni del sito stesso.
+
+on:
+  workflow_call:
+    inputs:
+      sigla:
+        description: 'Sigla del sito in MAIUSCOLO (lettere, cifre, _): dà il nome a variabili e segreti'
+        required: true
+        type: string
+      nome:
+        description: 'Nome del sito, solo per i messaggi'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  pubblica:
+    name: ${{ inputs.nome || inputs.sigla }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: corso-${{ inputs.sigla }}
+      cancel-in-progress: false
+    steps:
+      - name: Controllo della sigla
+        env:
+          SIGLA: ${{ inputs.sigla }}
+        run: |
+          if ! [[ "$SIGLA" =~ ^[A-Z][A-Z0-9_]{1,30}$ ]]; then
+            echo "::error::Sigla «$SIGLA» non valida: solo lettere MAIUSCOLE, cifre e _ (es. BOTTEGA)."; exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, gd, curl, fileinfo, mbstring, iconv
+
+      # Se un test fallisce il sito NON viene caricato.
+      - name: Controllo sintassi PHP
+        run: find sito -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test di unità
+        run: php sito/tests/unit.php
+      - name: Test del sito di un corso e della sezione Scuola
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-reportlab
+          bash sito/tests/corso.sh
+          SENZA_BROWSER=1 bash sito/tests/scuola.sh
+
+      - name: Manca la cartella sull'hosting?
+        if: ${{ vars[format('{0}_FTP_DIR', inputs.sigla)] == '' }}
+        run: echo "::warning::${{ inputs.nome || inputs.sigla }} non caricato. Crea la variabile del repository ${{ inputs.sigla }}_FTP_DIR (Settings → Secrets and variables → Actions → Variables), es. ./miodominio.it/www/"
+
+      - name: Carica sull'hosting
+        if: ${{ vars[format('{0}_FTP_DIR', inputs.sigla)] != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets[format('{0}_FTP_HOST', inputs.sigla)] || secrets.FTP_HOST }}
+          port: ${{ secrets[format('{0}_FTP_PORT', inputs.sigla)] || secrets.FTP_PORT }}
+          username: ${{ secrets[format('{0}_FTP_USER', inputs.sigla)] || secrets.FTP_USER }}
+          password: ${{ secrets[format('{0}_FTP_PASS', inputs.sigla)] || secrets.FTP_PASS }}
+          protocol: ${{ vars[format('{0}_FTP_PROTOCOL', inputs.sigla)] || vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ vars[format('{0}_FTP_DIR', inputs.sigla)] }}
+          local-dir: ./sito/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            data/*.sqlite
+            data/config.php
+            data/reset-*.txt
+            uploads/pdf/**
+            uploads/cover/**
+            uploads/thumb/**
+            uploads/media/**
+            tests/**
+            README.md
+            ADMIN.md
+            importa.php
+            gazzettona/**
