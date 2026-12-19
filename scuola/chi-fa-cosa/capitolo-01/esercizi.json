@@ -1,0 +1,505 @@
+{
+ "versione": 1,
+ "esercizi": [
+  {
+   "codice": "CFC-1-01",
+   "pagina": 9,
+   "titolo": "Cerchia i nomi",
+   "consegna": "Scegli «nome» e tocca tutti i nomi.",
+   "tipo": "tocca",
+   "dati": {
+    "categorie": [
+     {
+      "nome": "nome",
+      "colore": "#1565c0"
+     }
+    ],
+    "frasi": [
+     {
+      "testo": "Mia canta una canzone nella palestra della scuola.",
+      "segni": {
+       "0": "nome",
+       "3": "nome",
+       "5": "nome",
+       "7": "nome"
+      },
+      "spiegazione": "«Mia» è un nome proprio di persona."
+     },
+     {
+      "testo": "Virgola dorme sui vocabolari della biblioteca.",
+      "segni": {
+       "0": "nome",
+       "3": "nome",
+       "5": "nome"
+      },
+      "spiegazione": ""
+     },
+     {
+      "testo": "A Taormina il teatro antico guarda il mare e il vulcano.",
+      "segni": {
+       "1": "nome",
+       "3": "nome",
+       "7": "nome",
+       "10": "nome"
+      },
+      "spiegazione": "«antico» dice com'è il teatro: è un aggettivo."
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-02",
+   "pagina": 9,
+   "titolo": "Trova l'intruso",
+   "consegna": "In ogni gruppo una parola fa un lavoro diverso: quale?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "banco · zaino · corre · lavagna",
+      "opzioni": [
+       "banco",
+       "zaino",
+       "corre",
+       "lavagna"
+      ],
+      "giusta": 2,
+      "spiegazione": "«corre» è un verbo, le altre sono nomi."
+     },
+     {
+      "testo": "rosso · allegro · Etna · piccolo",
+      "opzioni": [
+       "rosso",
+       "allegro",
+       "Etna",
+       "piccolo"
+      ],
+      "giusta": 2,
+      "spiegazione": "«Etna» è un nome proprio, le altre sono aggettivi."
+     },
+     {
+      "testo": "il · una · gli · sopra",
+      "opzioni": [
+       "il",
+       "una",
+       "gli",
+       "sopra"
+      ],
+      "giusta": 3,
+      "spiegazione": "«sopra» è una preposizione (o un avverbio), le altre sono articoli."
+     },
+     {
+      "testo": "ieri · bene · sempre · io",
+      "opzioni": [
+       "ieri",
+       "bene",
+       "sempre",
+       "io"
+      ],
+      "giusta": 3,
+      "spiegazione": "«io» è un pronome, le altre sono avverbi."
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-03",
+   "pagina": 11,
+   "titolo": "Colapesce: nomi e verbi",
+   "consegna": "Tocca i nomi in blu e i verbi in rosso.",
+   "tipo": "tocca",
+   "dati": {
+    "categorie": [
+     {
+      "nome": "nome",
+      "colore": "#1565c0"
+     },
+     {
+      "nome": "verbo",
+      "colore": "#c62828"
+     }
+    ],
+    "frasi": [
+     {
+      "testo": "Conosceva ogni grotta e ogni corrente, e tornava a riva con conchiglie, coralli e storie incredibili.",
+      "segni": {
+       "0": "verbo",
+       "2": "nome",
+       "5": "nome",
+       "7": "verbo",
+       "9": "nome",
+       "11": "nome",
+       "12": "nome",
+       "14": "nome"
+      },
+      "spiegazione": "«incredibili» dice come sono le storie: è un aggettivo."
+     },
+     {
+      "testo": "Un giorno il re volle metterlo alla prova.",
+      "segni": {
+       "1": "nome",
+       "3": "nome",
+       "4": "verbo",
+       "5": "verbo",
+       "7": "nome"
+      },
+      "spiegazione": "«metterlo» = mettere + lo: un verbo con un pronome attaccato. Il verbo è «mettere»."
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-04",
+   "pagina": 13,
+   "titolo": "Variabile o invariabile?",
+   "consegna": "Trascina ogni parola nel gruppo giusto.",
+   "tipo": "gruppi",
+   "dati": {
+    "gruppi": [
+     {
+      "nome": "variabile",
+      "elementi": [
+       "ragazzo",
+       "allegro",
+       "noi",
+       "canta",
+       "la"
+      ]
+     },
+     {
+      "nome": "invariabile",
+      "elementi": [
+       "sotto",
+       "perché",
+       "uffa!",
+       "sempre",
+       "e"
+      ]
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-05",
+   "pagina": 14,
+   "titolo": "Chi ha mangiato la merenda?",
+   "consegna": "Scegli la parte del discorso giusta per ogni indizio.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Il colpevole ha quattro zampe: «zampe» è un…",
+      "opzioni": [
+       "nome",
+       "verbo",
+       "aggettivo"
+      ],
+      "giusta": 0
+     },
+     {
+      "testo": "Porta gli occhiali rotondi: «rotondi» è un…",
+      "opzioni": [
+       "avverbio",
+       "aggettivo",
+       "nome"
+      ],
+      "giusta": 1
+     },
+     {
+      "testo": "Abbaia forte: «forte» qui è un…",
+      "opzioni": [
+       "aggettivo",
+       "avverbio",
+       "verbo"
+      ],
+      "giusta": 1,
+      "spiegazione": "Dice come abbaia: accompagna il verbo, quindi è un avverbio."
+     },
+     {
+      "testo": "Allora il colpevole è…",
+      "opzioni": [
+       "Virgola",
+       "Salvatore",
+       "Luce"
+      ],
+      "giusta": 2,
+      "spiegazione": "Quattro zampe, occhiali, abbaia: è Luce!"
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-06",
+   "pagina": 16,
+   "titolo": "Comune o proprio?",
+   "consegna": "Trascina ogni nome nel gruppo giusto.",
+   "tipo": "gruppi",
+   "dati": {
+    "gruppi": [
+     {
+      "nome": "comune",
+      "elementi": [
+       "vulcano",
+       "compagno",
+       "città",
+       "gatto"
+      ]
+     },
+     {
+      "nome": "proprio",
+      "elementi": [
+       "Riccardo",
+       "Messina",
+       "Virgola",
+       "Etna"
+      ]
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-07",
+   "pagina": 16,
+   "titolo": "Aggettivi e nomi",
+   "consegna": "Vero o falso?",
+   "tipo": "vf",
+   "dati": {
+    "domande": [
+     {
+      "testo": "In «un sorriso allegro» l'aggettivo è «allegro».",
+      "vero": true
+     },
+     {
+      "testo": "In «due occhi curiosi» l'aggettivo «curiosi» si riferisce a «due».",
+      "vero": false,
+      "spiegazione": "Si riferisce a «occhi»: per questo è maschile plurale."
+     },
+     {
+      "testo": "«vecchia» e «rosso» sono aggettivi qualificativi.",
+      "vero": true
+     },
+     {
+      "testo": "In «Questo arancino» la parola «questo» è un pronome.",
+      "vero": false,
+      "spiegazione": "Accompagna il nome: è un aggettivo dimostrativo."
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-08",
+   "pagina": 17,
+   "titolo": "Cerchia i verbi",
+   "consegna": "Tocca i verbi: attenzione a quelli fatti di due parole, toccali tutte e due!",
+   "tipo": "tocca",
+   "dati": {
+    "categorie": [
+     {
+      "nome": "verbo",
+      "colore": "#c62828"
+     }
+    ],
+    "frasi": [
+     {
+      "testo": "Luce ha mangiato la merenda e poi è scappata.",
+      "segni": {
+       "1": "verbo",
+       "2": "verbo",
+       "7": "verbo",
+       "8": "verbo"
+      },
+      "spiegazione": "«ha mangiato» e «è scappata» sono verbi di due parole."
+     },
+     {
+      "testo": "La prof spiega e noi scriviamo sul quaderno.",
+      "segni": {
+       "2": "verbo",
+       "5": "verbo"
+      },
+      "spiegazione": ""
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-09",
+   "pagina": 19,
+   "titolo": "P, C o A?",
+   "consegna": "Che cosa è la parola evidenziata?",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "Reyana va A danza il martedì.",
+      "opzioni": [
+       "preposizione",
+       "congiunzione",
+       "avverbio"
+      ],
+      "giusta": 0
+     },
+     {
+      "testo": "Simone fa domande PERCHÉ è curioso.",
+      "opzioni": [
+       "preposizione",
+       "congiunzione",
+       "avverbio"
+      ],
+      "giusta": 1
+     },
+     {
+      "testo": "Alice alza SEMPRE la mano per prima.",
+      "opzioni": [
+       "preposizione",
+       "congiunzione",
+       "avverbio"
+      ],
+      "giusta": 2
+     },
+     {
+      "testo": "Il quaderno DI Manuela è ordinatissimo.",
+      "opzioni": [
+       "preposizione",
+       "congiunzione",
+       "avverbio"
+      ],
+      "giusta": 0
+     },
+     {
+      "testo": "Aurora disegna E Matilde colora.",
+      "opzioni": [
+       "preposizione",
+       "congiunzione",
+       "avverbio"
+      ],
+      "giusta": 1
+     }
+    ]
+   },
+   "livello": 1,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-10",
+   "pagina": 19,
+   "titolo": "Analisi grammaticale",
+   "consegna": "Trascina ogni parola sotto la sua parte del discorso.",
+   "tipo": "gruppi",
+   "dati": {
+    "gruppi": [
+     {
+      "nome": "interiezione",
+      "elementi": [
+       "Oh"
+      ]
+     },
+     {
+      "nome": "articolo",
+      "elementi": [
+       "il"
+      ]
+     },
+     {
+      "nome": "aggettivo",
+      "elementi": [
+       "mio"
+      ]
+     },
+     {
+      "nome": "nome",
+      "elementi": [
+       "gatto",
+       "divano"
+      ]
+     },
+     {
+      "nome": "verbo",
+      "elementi": [
+       "dorme"
+      ]
+     },
+     {
+      "nome": "avverbio",
+      "elementi": [
+       "tranquillamente"
+      ]
+     },
+     {
+      "nome": "preposizione",
+      "elementi": [
+       "sul"
+      ]
+     }
+    ]
+   },
+   "livello": 3,
+   "extra": 0
+  },
+  {
+   "codice": "CFC-1-11",
+   "pagina": 21,
+   "titolo": "Il mistero della biblioteca",
+   "consegna": "Rispondi e scopri chi ha scritto il messaggio.",
+   "tipo": "scelta",
+   "dati": {
+    "domande": [
+     {
+      "testo": "«Ho dormito qui tutta la notte. Sono rosso, ho la coda a virgola e conosco tutti gli errori.» Quanti verbi ci sono?",
+      "opzioni": [
+       "3",
+       "4",
+       "5"
+      ],
+      "giusta": 1,
+      "spiegazione": "ho dormito (un solo verbo!) · sono · ho · conosco."
+     },
+     {
+      "testo": "«qui» è un…",
+      "opzioni": [
+       "avverbio di luogo",
+       "pronome",
+       "nome"
+      ],
+      "giusta": 0
+     },
+     {
+      "testo": "«rosso» è un…",
+      "opzioni": [
+       "aggettivo qualificativo",
+       "nome",
+       "avverbio"
+      ],
+      "giusta": 0
+     },
+     {
+      "testo": "Chi ha scritto il messaggio?",
+      "opzioni": [
+       "Vlad",
+       "Virgola",
+       "Luce"
+      ],
+      "giusta": 1
+     }
+    ]
+   },
+   "livello": 2,
+   "extra": 0
+  }
+ ]
+}
