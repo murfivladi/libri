@@ -8,7 +8,7 @@
 
 ## Creare i PDF (due versioni)
 ```
-NODE_PATH=$(npm root -g) node scuola/bottega-digitale/build.js capitolo-01/capitolo.html [cartella-anteprime]
+NODE_PATH=$(npm root -g) node scuola/bottega-digitale/build.js capitolo-02/capitolo.html [cartella-anteprime]   (un capitolo alla volta)
 ```
 - `build/bottega-digitale-capitolo-01.pdf` a colori → per il sito (lettore online)
 - `build/bottega-digitale-capitolo-01-bn.pdf` bianco e nero → per stampare a casa o a scuola
@@ -16,6 +16,6 @@ Lo script controlla l'impaginazione ed elenca le pose che mancano (al loro posto
 
 ## Sul sito
 1. Admin → Nuovo libro: titolo **Bottega Digitale** (sigla dei codici: BD), Sezione **Scuola**, PDF **a colori**; nel riquadro «🖨 PDF per la stampa» carica il PDF **bianco e nero** (`-bn.pdf`).
-2. Admin → Esercizi → Importa: `capitolo-01/esercizi.json`, scegliendo il libro.
+2. Admin → Esercizi → Importa: `capitolo-01/esercizi.json`, `capitolo-02/esercizi.json`… (uno per capitolo), scegliendo il libro.
 3. Il PDF bianco e nero lo scaricano **solo i prof** (Area prof → «🖨 Stampa», cioè `stampa.php?s=slug`); studenti e visitatori ricevono 403.
 4. Laboratorio di codice: `laboratorio.php` (già nel sito, link da `scuola.php`).

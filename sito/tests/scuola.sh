@@ -329,6 +329,10 @@ chk "bottega: 10 esercizi importati" "$(sql "SELECT COUNT(*) FROM esercizi WHERE
 chk "bottega: punti dei passi (3 sequenze)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-103\"")->fetch());')" 3
 chk "bottega: punti del codice (2 controlli)" "$(php -r 'require "inc/scuola.php"; echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"BD-108\"")->fetch());')" 2
 chk "bottega: palestra senza controlli accettata" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice = 'BD-110'")" 1
+post admin/esercizi.php -F csrf=$Tk -F azione=importa -F libro_id=$LID -F "file=@$REPO/scuola/bottega-digitale/capitolo-02/esercizi.json" >/dev/null
+chk "bottega cap. 2: 12 esercizi importati" "$(sql "SELECT COUNT(*) FROM esercizi WHERE codice LIKE 'BD-2%'")" 12
+chk "bottega cap. 2: punti (gruppi 6, codice 2 e 3, verifica 6)" "$(php -r 'require "inc/scuola.php"; foreach (["BD-205","BD-209","BD-210","BD-211"] as $c) echo punti_esercizio(db()->query("SELECT * FROM esercizi WHERE codice = \"$c\"")->fetch()), " ";')" "6 2 3 6 "
+for c in BD-204 BD-208 BD-210; do chk "apri $c" "$(code "apri.php?c=$c")" 200; senza_errori "apri $c"; done
 for c in BD-103 BD-108; do chk "apri $c" "$(code "apri.php?c=$c")" 200; senza_errori "apri $c"; done
 chk "apri BD-108: carica l'editor del codice" "$(conta 'assets/codice.js' < "$T/out.html")" 1
 chk "laboratorio.php" "$(code laboratorio.php)" 200; senza_errori laboratorio.php
