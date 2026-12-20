@@ -1,0 +1,145 @@
+/* «Bottega Digitale» · copertina, pagine iniziali (1–5) e quarta di copertina.
+   Usato da inizio/inizio.html e fine/fine.html, sopra ../stile.css. Versione B/N con body.bn come nel resto del libro. */
+
+/* ---------- copertina e quarta (a pagina piena) ---------- */
+.pagina.copertina, .pagina.quarta { padding: 0; color: #fff;
+  background:
+    radial-gradient(circle at 85% 18%, #8f72ff55 0, transparent 55mm),
+    radial-gradient(circle at 10% 90%, #1f6fd155 0, transparent 70mm),
+    linear-gradient(160deg, #2a1f5c 0%, #3b2a86 55%, #4a33a8 100%); }
+.cop-pixel { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background:
+    linear-gradient(var(--p3), var(--p3)) 182mm 20mm / 8mm 8mm no-repeat,
+    linear-gradient(var(--p4), var(--p4)) 190mm 28mm / 8mm 8mm no-repeat,
+    linear-gradient(var(--p2), var(--p2)) 174mm 28mm / 8mm 8mm no-repeat,
+    linear-gradient(#f2b705, #f2b705) 198mm 12mm / 8mm 8mm no-repeat,
+    linear-gradient(#ffffff22, #ffffff22) 0 0 / 10mm 10mm; }
+.copertina .cop-pixel { background-image:
+    linear-gradient(var(--p3), var(--p3)), linear-gradient(var(--p4), var(--p4)), linear-gradient(var(--p2), var(--p2)), linear-gradient(#f2b705, #f2b705),
+    linear-gradient(90deg, #ffffff10 .3mm, transparent .3mm), linear-gradient(#ffffff10 .3mm, transparent .3mm);
+  background-size: 8mm 8mm, 8mm 8mm, 8mm 8mm, 8mm 8mm, 10mm 10mm, 10mm 10mm;
+  background-position: 182mm 20mm, 190mm 28mm, 174mm 28mm, 198mm 12mm, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat; opacity: 1; }
+.cop-alto { position: relative; padding: 16mm 18mm 0; }
+.cop-editore { display: inline-block; font: 800 9.5pt var(--mono); letter-spacing: 1.5px; text-transform: uppercase; background: #fff; color: #2a1f5c; padding: 1.6mm 3mm; }
+.cop-codice { margin-top: 16mm; font: 600 12pt var(--mono); color: #c9c2ff; }
+.cop-codice .k { color: #7fd6ff; } .cop-codice .s { color: #b6f09c; }
+.cursore { display: inline-block; width: 2.6mm; height: 4.6mm; background: #f2b705; vertical-align: -1mm; margin-left: 1mm; }
+.copertina h1 { font: 900 64pt/0.95 var(--titoli); letter-spacing: -1.5px; margin-top: 5mm; }
+.copertina h1::after { content: ""; display: block; width: 46mm; height: 3mm; margin-top: 6mm;
+  background: linear-gradient(90deg, var(--p1) 0 25%, var(--p2) 25% 50%, var(--p3) 50% 75%, var(--p4) 75%); }
+.copertina h1 { color: #fff; }
+.cop-sotto { font: 600 16pt/1.3 var(--sans); margin-top: 6mm; color: #ece9ff; }
+.cop-temi { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 7mm; max-width: 150mm; }
+.cop-temi span { font: 700 9pt var(--mono); padding: 1.4mm 2.6mm; border: .4mm solid var(--c); background: #ffffff10; color: #fff; }
+.cop-temi span::before { content: ""; display: inline-block; width: 2.4mm; height: 2.4mm; background: var(--c); margin-right: 1.5mm; vertical-align: 0; }
+.cop-gruppo { position: absolute; left: 0; right: 0; bottom: 22mm; height: 110mm; display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+.cop-gruppo::before { content: ""; position: absolute; left: 14mm; right: 14mm; bottom: 0; top: 8mm; border-radius: 60mm 60mm 0 0; background: linear-gradient(#f6f3ff, #e6e0ff);
+  box-shadow: 0 0 0 2.5mm #ffffff22; }
+.cop-gruppo::after { content: ""; position: absolute; left: 14mm; right: 14mm; bottom: 0; height: 7mm; background: #d7cff7; }
+.cop-gruppo img { position: relative; z-index: 1; margin: 0 -4mm 3mm; }
+.cop-gruppo img[alt="Bug"] { margin-left: 2mm; align-self: flex-end; margin-bottom: 2mm; }
+.cop-basso { position: absolute; left: 0; right: 0; bottom: 0; height: 22mm; background: #f2b705; color: #2a1f5c; display: flex; align-items: center; justify-content: space-between; padding: 0 18mm;
+  font: 800 11pt var(--sans); }
+.cop-qr { background: #fff; padding: 1mm; display: block; }
+.cop-qr > span { display: block; width: 15mm; height: 15mm; }
+.cop-qr canvas, .cop-qr img { width: 100% !important; height: 100% !important; display: block; }
+
+/* ---------- seconda e terza di copertina ---------- */
+.pagina.seconda { background: var(--p1c); }
+.appartiene { display: flex; gap: 6mm; align-items: center; border: .7mm dashed var(--p1); background: #fff; padding: 6mm; margin-top: 30mm; }
+.appartiene > div { flex: 1; }
+.appartiene h2 { font: 800 15pt var(--titoli); color: var(--p1); margin-bottom: 4mm; }
+.appartiene .riga-scrivi { height: 11mm; margin-bottom: 5mm; }
+.muto-c { color: var(--muto); }
+
+/* ---------- frontespizio ---------- */
+.frontespizio { display: flex; flex-direction: column; }
+.fr-centro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.fr-editore { font: 800 9pt var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--muto); margin-bottom: 10mm; }
+.frontespizio h1 { font: 900 40pt var(--titoli); color: var(--p1); letter-spacing: -.5px; }
+.fr-sotto { font: italic 15pt var(--serif); margin-top: 4mm; }
+.fr-linea { width: 60mm; height: 2.2mm; margin: 10mm auto; background: linear-gradient(90deg, var(--p1) 0 25%, var(--p2) 25% 50%, var(--p3) 50% 75%, var(--p4) 75%); }
+.fr-parti { font: 600 10.5pt/1.7 var(--sans); color: var(--muto); }
+.fr-fondo { text-align: center; font: 700 10pt var(--sans); color: var(--testo); padding-bottom: 4mm; }
+
+/* ---------- colophon ---------- */
+.colophon { display: flex; flex-direction: column; justify-content: flex-end; }
+.col-blocco { font: 9pt/1.5 var(--sans); padding-bottom: 14mm; max-width: 140mm; }
+.col-blocco p { margin-bottom: 3mm; }
+
+/* ---------- titolo delle pagine iniziali ---------- */
+.tit-iniziale { font: 900 26pt var(--titoli); color: var(--p1); margin: 4mm 0 6mm; }
+.tit-iniziale::after { content: ""; display: block; width: 30mm; height: 2mm; margin-top: 3mm;
+  background: linear-gradient(90deg, var(--p1) 0 25%, var(--p2) 25% 50%, var(--p3) 50% 75%, var(--p4) 75%); }
+
+/* ---------- indice ---------- */
+.ind-parte { font: 800 10pt var(--mono); text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--c); padding: 1.6mm 3mm; margin: 5mm 0 2mm; }
+.ind-parte span { opacity: .8; margin-right: 2mm; }
+.ind-cap { display: flex; align-items: baseline; gap: 3mm; font: 700 11.5pt var(--sans); padding: 1.2mm 0; }
+.ind-cap b { flex: none; width: 8mm; font: 800 11pt var(--mono); color: var(--p1); }
+.ind-cap i { flex: 1; border-bottom: .4mm dotted var(--linea); }
+.ind-cap em { font: 800 11pt var(--mono); font-style: normal; }
+.ind-cap.futuro { color: var(--muto); font-weight: 600; }
+.ind-cap.futuro em { font: 600 8.5pt var(--mono); text-transform: uppercase; letter-spacing: .5px; }
+.ind-sub { font: 9pt/1.4 var(--sans); color: var(--muto); padding: 0 12mm 1.5mm 11mm; }
+
+/* ---------- guida ---------- */
+.guida-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+.guida-box .box { margin: 3.5mm 0 1.5mm; min-height: 23mm; font-size: 9.6pt; }
+.guida-box .box > .chi { height: 21mm; }
+.guida-online .qr { width: 16mm; height: 16mm; }
+.guida-online .digitale { display: flex; align-items: center; gap: 1.5mm; font: 600 7pt/1.2 var(--mono); color: var(--muto); text-align: right; }
+.guida-online .digitale b { display: block; font-size: 8.5pt; color: var(--testo); }
+.liv { color: var(--es); letter-spacing: -1px; font-size: 8pt; }
+.liv i { color: var(--linea); font-style: normal; }
+
+/* ---------- personaggi ---------- */
+.pers-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 6mm; margin-top: 6mm; }
+.pers { display: flex; gap: 3mm; align-items: flex-end; border-bottom: .4mm solid var(--p1c); padding-bottom: 2mm; }
+.pers img { flex: none; height: 56mm; width: 32mm; object-fit: contain; object-position: bottom; }
+.pers img.piccolo { height: 20mm; margin-bottom: 4mm; }
+.pers h3 { font: 800 13pt var(--titoli); color: var(--p1); margin-bottom: 1mm; }
+.pers h3 small { display: block; font: 600 8.5pt var(--mono); color: var(--muto); margin-top: .5mm; }
+.pers p { font: 9.4pt/1.4 var(--sans); margin: 0; }
+
+/* ---------- quarta di copertina ---------- */
+.quarta .q-dentro { position: relative; padding: 22mm 20mm 0; }
+.quarta h2 { font: 900 30pt var(--titoli); }
+.quarta .q-sotto { font: 600 13pt var(--sans); color: #ece9ff; margin-top: 2mm; }
+.quarta .q-testo { font: 11pt/1.55 var(--serif); margin-top: 8mm; max-width: 150mm; color: #f4f2ff; }
+.q-parti { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 8mm; }
+.q-parti div { background: #ffffff12; border-left: 2mm solid var(--c); padding: 3mm 4mm; font: 9.5pt/1.4 var(--sans); }
+.q-parti b { display: block; font: 800 10.5pt var(--titoli); margin-bottom: 1mm; }
+.q-online { display: flex; gap: 6mm; align-items: center; margin-top: 9mm; background: #fff; color: var(--testo); padding: 5mm; }
+.q-online .qr { width: 26mm; height: 26mm; flex: none; }
+.q-online p { font: 9.8pt/1.45 var(--sans); margin: 0 0 1.5mm; }
+.q-online b.t { font: 800 12pt var(--titoli); color: var(--p1); display: block; margin-bottom: 1.5mm; }
+.quarta .q-bug { position: absolute; right: 18mm; top: 18mm; height: 30mm; transform: rotate(12deg); }
+.quarta .cop-basso { justify-content: space-between; }
+
+/* ================= B/N ================= */
+.bn .pagina.copertina, .bn .pagina.quarta { background: #fff; color: #111; border: 1.2mm solid #111; }
+.bn .cop-pixel { display: none; }
+.bn .cop-editore { background: #fff; color: #111; border: .4mm solid #111; }
+.bn .cop-codice, .bn .cop-codice .k, .bn .cop-codice .s { color: #444; }
+.bn .cursore { background: #111; }
+.bn .copertina h1 { color: #111; }
+.bn .copertina h1::after, .bn .fr-linea, .bn .tit-iniziale::after { background: #111; height: 1mm; }
+.bn .cop-sotto, .bn .quarta .q-sotto, .bn .quarta .q-testo { color: #222; }
+.bn .cop-temi span { color: #111; background: #fff; border-color: #111; }
+.bn .cop-temi span::before { background: #111; }
+.bn .cop-gruppo::before { background: #fff; border: .5mm solid #111; border-bottom: 0; box-shadow: none; }
+.bn .cop-gruppo::after { background: #fff; border-top: .4mm solid #111; }
+.bn .cop-gruppo img { filter: grayscale(1) contrast(1.05) brightness(1.08); }
+.bn .cop-basso { background: #fff; color: #111; border-top: .6mm solid #111; }
+.bn .cop-qr { border: .3mm solid #111; }
+.bn .pagina.seconda { background: #fff; }
+.bn .appartiene { border-color: #111; }
+.bn .ind-parte { background: #fff; color: #111; border: .4mm solid #111; }
+.bn .pers { border-bottom-color: #bbb; }
+.bn .q-parti div { background: #fff; border-left-color: #111; border: .3mm solid #111; border-left-width: 2mm; }
+.bn .q-online { border: .4mm solid #111; }
+.q-gruppo { height: 72mm; }
+.q-gruppo::before { left: 30mm; right: 30mm; top: 6mm; border-radius: 40mm 40mm 0 0; }
+.q-gruppo::after { left: 30mm; right: 30mm; height: 5mm; }

@@ -1,0 +1,37 @@
+# Casa editrice Vlad Editore: sito principale (vladinc.ru/libri, ha i file) e sito secondario (libri.vladinc.ru,
+# stesso database). Usano il modello modello-sito.yml.
+# TRASLOCO del sito principale su un altro hosting: crea i segreti PRINCIPALE_FTP_HOST, PRINCIPALE_FTP_PORT,
+# PRINCIPALE_FTP_USER, PRINCIPALE_FTP_PASS e la variabile PRINCIPALE_FTP_DIR (cartella sul nuovo hosting).
+# Per il secondario lo stesso con SECONDARIO_…  Finché non ci sono, valgono FTP_* e FTP_DIR_PRINCIPALE / FTP_DIR_SECONDARIO.
+# Dopo il trasloco: guarda «Trasloco su un altro hosting» in sito/README.md (file caricati, data/config.php, indirizzo).
+name: 'Sito · Vlad Editore'
+
+on:
+  push:
+    branches: [claude/laughing-hamilton-4o6jud]  # ramo di pubblicazione
+    paths:
+      - 'sito/**'
+      - '.github/workflows/modello-sito.yml'
+      - '.github/workflows/sito-vlad-editore.yml'
+  workflow_dispatch:                             # e a mano: Actions → questo workflow → Run workflow
+
+jobs:
+  principale:
+    uses: ./.github/workflows/modello-sito.yml
+    with:
+      sigla: PRINCIPALE
+      nome: Vlad Editore (principale)
+      tipo: editore
+      cartella: ${{ vars.FTP_DIR_PRINCIPALE || './vladinc.ru/www/libri/' }}
+    secrets: inherit
+
+  secondario:
+    needs: principale                            # i test li ha già fatti il principale
+    uses: ./.github/workflows/modello-sito.yml
+    with:
+      sigla: SECONDARIO
+      nome: Vlad Editore (secondario)
+      tipo: editore
+      test: false
+      cartella: ${{ vars.FTP_DIR_SECONDARIO || './libri.vladinc.ru/www/' }}
+    secrets: inherit

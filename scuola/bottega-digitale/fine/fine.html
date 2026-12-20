@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bottega Digitale · terza e quarta di copertina</title>
+<link rel="stylesheet" href="../stile.css">
+<link rel="stylesheet" href="../inizio/copertina.css">
+</head>
+<body data-parte="1" data-sito="https://vladinc.ru/libri/">
+
+<!-- ============ TERZA DI COPERTINA · appunti ============ -->
+<section class="pagina seconda">
+  <h2 class="tit-iniziale">I miei appunti di codice</h2>
+  <p class="sans muto-c">Parole nuove, comandi da ricordare, idee per i tuoi programmi.</p>
+  <div style="margin-top:6mm">
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+    <span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span><span class="riga-scrivi" style="height:10mm"></span>
+  </div>
+  <img src="../figure/bug.png" alt="Bug" style="position:absolute;right:18mm;bottom:16mm;height:22mm">
+</section>
+
+<!-- ============ QUARTA DI COPERTINA ============ -->
+<section class="pagina quarta">
+    <img class="q-bug" src="../figure/bug.png" alt="Bug">
+  <div class="q-dentro">
+    <h2>Bottega Digitale</h2>
+    <p class="q-sotto">Informatica e programmazione per la scuola media</p>
+    <p class="q-testo">A Taormina, in una vecchia bottega di ceramiche, Nina, Rocco, Amira e Leo aprono uno studio tutto loro: costruiscono siti, giochi e programmi su ordinazione. Con l'aiuto di Zia Pina e di Bug, la coccinella-robot, imparano a pensare come un computer, a capire che cosa c'è dentro la rete e a scrivere codice vero. Capitolo dopo capitolo preparano la Festa di fine anno della scuola.</p>
+    <div class="q-parti">
+      <div style="--c:var(--p1)"><b>1 · Pensare come un computer</b>algoritmi, cicli, condizioni, dati e logica</div>
+      <div style="--c:var(--p2)"><b>2 · Dentro il computer e la rete</b>hardware, internet, sicurezza, intelligenza artificiale</div>
+      <div style="--c:var(--p3)"><b>3 · Costruire il web</b>HTML, CSS e JavaScript: la tua prima pagina vera</div>
+      <div style="--c:var(--p4)"><b>4 · Programmare con Python</b>variabili, decisioni, cicli, funzioni e un gioco</div>
+    </div>
+    <div class="q-online">
+      <span class="qr" data-qr=""></span>
+      <div>
+        <b class="t">Il libro continua online</b>
+        <p>Esercizi interattivi che si correggono da soli (codici <b>BD-…</b> stampati sul libro), un laboratorio per scrivere Python, HTML, CSS e JavaScript nel browser, classi virtuali per i prof.</p>
+        <p style="margin:0">Niente da installare, niente email per i ragazzi.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cop-gruppo q-gruppo">
+    <img src="../figure/nina.png" style="height:56mm" alt="Nina">
+    <img src="../figure/leo.png" style="height:52mm" alt="Leo">
+    <img src="../figure/zia_pina.png" style="height:64mm" alt="Zia Pina">
+    <img src="../figure/amira.png" style="height:57mm" alt="Amira">
+    <img src="../figure/rocco.png" style="height:61mm" alt="Rocco">
+  </div>
+  <div class="cop-basso"><span>Vlad Editore · Scuola</span><span style="font-family:var(--mono);font-size:9pt">Taormina · 2026</span></div>
+</section>
+
+<script src="../../../sito/assets/vendor/qrcode.min.js"></script>
+<script>
+(function () {
+  var base = document.body.dataset.sito;
+  document.querySelectorAll('[data-qr]').forEach(function (el) {
+    new QRCode(el, { text: base + el.dataset.qr, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M, colorDark: '#000000', colorLight: '#ffffff' });
+  });
+})();
+</script>
+</body>
+</html>

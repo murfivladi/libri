@@ -1,0 +1,189 @@
+name: Modello · pubblica un sito
+
+# MODELLO RIUTILIZZABILE per TUTTI i siti (casa editrice e corsi): non si avvia da solo, lo chiamano i file
+# «sito-*.yml» e «corso-*.yml». Ogni sito ha una SIGLA; il modello cerca nel repository
+# (Settings → Secrets and variables → Actions):
+#   variabile  <SIGLA>_FTP_DIR        cartella del sito sull'hosting, es. ./miodominio.it/www/
+#                                     (se manca usa l'input «cartella» del file che chiama)
+#   variabile  <SIGLA>_FTP_PROTOCOL   ftps (predefinito) oppure ftp           (facoltativa; poi FTP_PROTOCOL)
+#   segreti    <SIGLA>_FTP_HOST, <SIGLA>_FTP_PORT, <SIGLA>_FTP_USER, <SIGLA>_FTP_PASS
+#                                     (facoltativi: se mancano usa FTP_HOST, FTP_PORT, FTP_USER, FTP_PASS)
+# TRASLOCO su un altro hosting = cambiare solo questi segreti e la variabile della cartella: niente codice da toccare.
+# Il caricamento non tocca mai data/config.php, i database SQLite e i file caricati (uploads).
+
+on:
+  workflow_call:
+    inputs:
+      sigla:
+        description: 'Sigla del sito in MAIUSCOLO (lettere, cifre, _): dà il nome a variabili e segreti'
+        required: true
+        type: string
+      nome:
+        description: 'Nome del sito, per i messaggi'
+        required: false
+        type: string
+        default: ''
+      tipo:
+        description: 'editore (casa editrice: tutti i test, anche MySQL) oppure corso'
+        required: false
+        type: string
+        default: corso
+      cartella:
+        description: 'Cartella sull''hosting se manca la variabile <SIGLA>_FTP_DIR'
+        required: false
+        type: string
+        default: ''
+      test:
+        description: 'Fare i test prima di caricare (false se li ha già fatti un altro job dello stesso giro)'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-editore:
+    name: Test (casa editrice)
+    if: ${{ inputs.test && inputs.tipo == 'editore' }}
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: public.ecr.aws/docker/library/mysql:8.0   # mirror ufficiale: niente limite di download di Docker Hub
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      E2E_MYSQL_HOST: 127.0.0.1
+      E2E_MYSQL_USER: root
+      E2E_MYSQL_PASS: root
+    steps:
+      - uses: actions/checkout@v4
+      - name: MySQL - password leggibile anche da PHP senza TLS
+        run: mysql -h127.0.0.1 -uroot -proot -e "ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'root'"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, pdo_mysql, gd, curl, fileinfo, mbstring, iconv
+      - name: Controllo sintassi PHP
+        run: find sito -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test di unità
+        run: php sito/tests/unit.php
+      - name: Test end-to-end (SQLite)
+        run: bash sito/tests/e2e.sh
+      - name: Test end-to-end (MySQL)
+        run: E2E_DB=mysql bash sito/tests/e2e.sh
+      - name: Test con due siti che condividono il database
+        run: bash sito/tests/duesiti.sh
+      - name: Test della sezione Scuola e del sito di un corso
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-reportlab
+          SENZA_BROWSER=1 bash sito/tests/scuola.sh
+          bash sito/tests/corso.sh
+
+  test-corso:
+    name: Test (sito di un corso)
+    if: ${{ inputs.test && inputs.tipo != 'editore' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, gd, curl, fileinfo, mbstring, iconv
+      - name: Controllo sintassi PHP
+        run: find sito -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test di unità
+        run: php sito/tests/unit.php
+      - name: Test del sito di un corso e della sezione Scuola
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-reportlab
+          bash sito/tests/corso.sh
+          SENZA_BROWSER=1 bash sito/tests/scuola.sh
+
+  # Se un test fallisce il sito NON viene caricato.
+  carica:
+    name: Carica ${{ inputs.nome || inputs.sigla }}
+    needs: [test-editore, test-corso]
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: sito-${{ inputs.sigla }}
+      cancel-in-progress: false
+    env:
+      SIGLA: ${{ inputs.sigla }}
+      CARTELLA: ${{ vars[format('{0}_FTP_DIR', inputs.sigla)] || inputs.cartella }}
+    steps:
+      - name: Controllo sigla e cartella
+        id: chk
+        run: |
+          if ! [[ "$SIGLA" =~ ^[A-Z][A-Z0-9_]{1,30}$ ]]; then
+            echo "::error::Sigla «$SIGLA» non valida: solo lettere MAIUSCOLE, cifre e _ (es. BOTTEGA)."; exit 1
+          fi
+          if [ -z "$CARTELLA" ]; then
+            echo "::warning::${SIGLA}: non caricato. Crea la variabile del repository ${SIGLA}_FTP_DIR (Settings → Secrets and variables → Actions → Variables), es. ./miodominio.it/www/"
+            echo "vai=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "Cartella: $CARTELLA"; echo "vai=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.vai == 'si'
+
+      - name: Carica sull'hosting (casa editrice)
+        if: ${{ steps.chk.outputs.vai == 'si' && inputs.tipo == 'editore' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets[format('{0}_FTP_HOST', inputs.sigla)] || secrets.FTP_HOST }}
+          port: ${{ secrets[format('{0}_FTP_PORT', inputs.sigla)] || secrets.FTP_PORT }}
+          username: ${{ secrets[format('{0}_FTP_USER', inputs.sigla)] || secrets.FTP_USER }}
+          password: ${{ secrets[format('{0}_FTP_PASS', inputs.sigla)] || secrets.FTP_PASS }}
+          protocol: ${{ vars[format('{0}_FTP_PROTOCOL', inputs.sigla)] || vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ env.CARTELLA }}
+          local-dir: ./sito/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            data/*.sqlite
+            data/config.php
+            data/reset-*.txt
+            uploads/pdf/**
+            uploads/cover/**
+            uploads/thumb/**
+            uploads/media/**
+            tests/**
+            README.md
+            ADMIN.md
+            importa.php
+
+      - name: Carica sull'hosting (sito di un corso)
+        if: ${{ steps.chk.outputs.vai == 'si' && inputs.tipo != 'editore' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets[format('{0}_FTP_HOST', inputs.sigla)] || secrets.FTP_HOST }}
+          port: ${{ secrets[format('{0}_FTP_PORT', inputs.sigla)] || secrets.FTP_PORT }}
+          username: ${{ secrets[format('{0}_FTP_USER', inputs.sigla)] || secrets.FTP_USER }}
+          password: ${{ secrets[format('{0}_FTP_PASS', inputs.sigla)] || secrets.FTP_PASS }}
+          protocol: ${{ vars[format('{0}_FTP_PROTOCOL', inputs.sigla)] || vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ env.CARTELLA }}
+          local-dir: ./sito/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            data/*.sqlite
+            data/config.php
+            data/reset-*.txt
+            uploads/pdf/**
+            uploads/cover/**
+            uploads/thumb/**
+            uploads/media/**
+            tests/**
+            README.md
+            ADMIN.md
+            importa.php
+            gazzettona/**

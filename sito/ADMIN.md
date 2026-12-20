@@ -71,6 +71,7 @@ Entra da `/admin/login.php`. Premi `?` in qualsiasi pagina admin per le scorciat
 54. Stato del server (PHP, estensioni, limiti di upload, HTTPS, spazio)
 55. Svuota cestino, ottimizza database, azzera contatori, rigenera link di anteprima
 56. Calcola le pagine di tutti i PDF
+56b. 🚚 Trasloco: cambia l'indirizzo dei file (copertine, PDF, audio, video, logo) in tutto il database quando il sito principale cambia dominio — vedi «Trasloco su un altro hosting» in README.md
 
 ## File, attività, sicurezza
 57. Elenco dei file caricati con dimensioni e a chi appartengono
