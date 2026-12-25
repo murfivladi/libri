@@ -95,7 +95,7 @@ def frontespizio():
 def colophon():
     return (f'<section class="pagina-fissa colophon"><p class="titolo-col">{TITOLO}</p><p>Книга 1 серии «{SERIE}».</p>'
             '<p>Первое издание, Рождество 2026.</p><p>© 2026 Влад.</p><p>Vlad Editore, Таормина (Сицилия).</p>'
-            '<p>Идея и герои Влада, текст написан с помощью искусственного интеллекта.</p>'
+            '<p>Идея и герои Влада, текст и обложка сделаны с помощью искусственного интеллекта.</p>'
             '<p>Семья в этой книге настоящая. Приключения выдуманы. Почти все.</p>'
             f'<img class="emblema-piccolo" src="{LOGO}" alt=""></section>')
 

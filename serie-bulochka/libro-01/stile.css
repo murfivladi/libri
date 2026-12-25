@@ -54,7 +54,7 @@ em { font-style: italic; }
 .pagina-fissa { width: 148mm; height: 210mm; break-before: page; break-after: page; overflow: hidden; }
 
 .copertina { background: #10233f center / cover no-repeat; color: #fff4d6; text-align: center; padding: 12mm 10mm 0; }
-.copertina .testo-copertina { margin: -12mm -10mm 0; padding: 12mm 10mm 14mm; background: linear-gradient(rgba(8,20,40,0.8), rgba(8,20,40,0)); text-shadow: 0 1mm 3mm rgba(0,0,0,0.85), 0 0 2mm rgba(0,0,0,0.9); }
+.copertina .testo-copertina { margin: -12mm -10mm 0; padding: 12mm 10mm 14mm; background: linear-gradient(rgba(8,20,40,0.15), rgba(8,20,40,0)); text-shadow: 0 1mm 3mm rgba(0,0,0,0.85), 0 0 2mm rgba(0,0,0,0.9); }
 .copertina .serie-c { margin: 0 0 3mm; text-indent: 0; font-size: 8.5pt; letter-spacing: 0.3em; text-transform: uppercase; color: #e6c27a; }
 .copertina h1 { margin: 0; font-size: 30pt; line-height: 1.1; font-weight: normal; letter-spacing: 0.04em; }
 .copertina h1 small { display: block; margin-top: 3mm; font-size: 13pt; font-style: italic; letter-spacing: 0.06em; color: #f2dca6; }
